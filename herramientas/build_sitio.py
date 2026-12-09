@@ -1,0 +1,76 @@
+"""Genera temporada/index.html a partir de la plantilla y config.json.
+
+Uso: python3 -m herramientas.build_sitio [config.json] [salida.html]
+"""
+import html
+import sys
+from pathlib import Path
+
+from herramientas.config import cargar, RAIZ
+from herramientas.wa import link, TelefonoInvalido
+
+PLANTILLA = RAIZ / "herramientas" / "plantilla_landing.html"
+SALIDA = RAIZ / "temporada" / "index.html"
+PENDIENTE = "#whatsapp-pendiente"
+
+MENSAJES_WA = {
+    "pack": "Hola Jona! Vengo de la web y quiero el Pack Temporada. Mi negocio es: ",
+    "mensual": "Hola Jona! Vengo de la web y quiero saber del contenido mensual. Mi negocio es: ",
+    "calendario": "Hola Jona! Vengo de la web y quiero el Calendario de Contenidos 2027.",
+}
+
+
+def ars(n):
+    return "$" + f"{n:,.0f}".replace(",", ".")
+
+
+def link_mp_valido(url):
+    return isinstance(url, str) and url.startswith(("https://mpago.la/", "https://link.mercadopago.com.ar/",
+                                                    "https://www.mercadopago.com.ar/"))
+
+
+def valores(cfg):
+    p = cfg["productos"]
+
+    def wa(clave):
+        try:
+            return link(cfg["whatsapp"], MENSAJES_WA[clave], cfg["codigo_area_default"])
+        except TelefonoInvalido:
+            return PENDIENTE
+
+    cal_mp = p["calendario"]["link_mp"]
+    return {
+        "marca": cfg["marca"], "instagram": cfg["instagram"], "ciudad": cfg["ciudad"],
+        "url_sitio": cfg["url_sitio"], "factura": cfg["factura"],
+        "entrega": str(p["pack"]["entrega_horas_habiles"]), "cupos": str(p["pack"]["cupos_por_mes"]),
+        "precio_pack": ars(p["pack"]["precio_ars"]), "precio_mensual": ars(p["mensual"]["precio_ars"]),
+        "precio_reels": ars(p["reels"]["precio_ars"]), "precio_calendario": ars(p["calendario"]["precio_ars"]),
+        "wa_pack": wa("pack"), "wa_mensual": wa("mensual"),
+        "link_calendario": cal_mp if link_mp_valido(cal_mp) else wa("calendario"),
+        "texto_calendario": "Comprar con Mercado Pago" if link_mp_valido(cal_mp) else "Pedirlo por WhatsApp",
+    }
+
+
+def render(cfg):
+    pagina = PLANTILLA.read_text(encoding="utf-8")
+    for clave, valor in valores(cfg).items():
+        pagina = pagina.replace("{{" + clave + "}}", html.escape(valor, quote=True))
+    if "{{" in pagina:
+        faltante = pagina[pagina.index("{{"):pagina.index("{{") + 40]
+        raise ValueError(f"Placeholder sin valor en la plantilla: {faltante}")
+    return pagina
+
+
+def main(argv):
+    cfg = cargar(argv[1] if len(argv) > 1 else None)
+    salida = Path(argv[2]) if len(argv) > 2 else SALIDA
+    salida.parent.mkdir(parents=True, exist_ok=True)
+    salida.write_text(render(cfg), encoding="utf-8")
+    print(f"Sitio generado: {salida}")
+    if valores(cfg)["wa_pack"] == PENDIENTE:
+        print("Aviso: whatsapp sin completar en config.json; los botones no funcionan todavía.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

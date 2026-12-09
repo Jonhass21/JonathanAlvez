@@ -1,0 +1,7 @@
+# Datos reales del negocio: nunca al repo (es publico)
+datos/leads.csv
+datos/ventas.csv
+salida/
+__pycache__/
+.pytest_cache/
+*.pyc
