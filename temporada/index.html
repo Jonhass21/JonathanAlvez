@@ -90,6 +90,7 @@ h1 em,h2 em{font-style:normal;color:var(--vino);background:linear-gradient(trans
 .pieza{margin:0;background:#fff;color:var(--tinta);border-radius:20px;overflow:hidden;box-shadow:0 18px 40px #0004;transition:transform .25s}
 .pieza:hover{transform:translateY(-6px) rotate(-.4deg)}
 .pieza img,.pieza video{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;background:#eee}
+.pieza video{aspect-ratio:9/16}
 .pieza figcaption{padding:14px 18px;font-size:15px}
 .pieza figcaption b{display:block;font-size:16px}
 .etiqueta{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;margin-bottom:6px;background:#7A1F2B18;color:var(--vino)}
@@ -179,6 +180,11 @@ h1 em,h2 em{font-style:normal;color:var(--vino);background:linear-gradient(trans
         <img src="ejemplos/hotel_contenido.jpg" alt="Ejemplo de publicación para Hotel Selva Clara, un negocio ficticio" loading="lazy" width="810" height="1080">
         <figcaption><span class="etiqueta">Pack Temporada</span><b>Publicación para el feed</b>Hotel Selva Clara (ejemplo)</figcaption>
       </figure>
+      <figure class="pieza">
+        <video src="ejemplos/hotel_video.mp4" poster="ejemplos/hotel_video.jpg" muted loop playsinline autoplay controls preload="metadata" aria-label="Ejemplo de video para Hotel Selva Clara, un negocio ficticio"></video>
+        <figcaption><span class="etiqueta oro">Temporada llena</span><b>Video para anuncio</b>Hotel Selva Clara (ejemplo)</figcaption>
+      </figure>
+      
     </div>
     <div class="panel" role="tabpanel" id="panel-heladeria" aria-labelledby="tab-heladeria" hidden>
       <figure class="pieza">
@@ -189,6 +195,11 @@ h1 em,h2 em{font-style:normal;color:var(--vino);background:linear-gradient(trans
         <img src="ejemplos/heladeria_contenido.jpg" alt="Ejemplo de publicación para Heladería Copo Frío, un negocio ficticio" loading="lazy" width="810" height="1080">
         <figcaption><span class="etiqueta">Pack Temporada</span><b>Publicación para el feed</b>Heladería Copo Frío (ejemplo)</figcaption>
       </figure>
+      <figure class="pieza">
+        <video src="ejemplos/heladeria_video.mp4" poster="ejemplos/heladeria_video.jpg" muted loop playsinline autoplay controls preload="metadata" aria-label="Ejemplo de video para Heladería Copo Frío, un negocio ficticio"></video>
+        <figcaption><span class="etiqueta oro">Temporada llena</span><b>Video para anuncio</b>Heladería Copo Frío (ejemplo)</figcaption>
+      </figure>
+      
     </div>
     <div class="panel" role="tabpanel" id="panel-restaurante" aria-labelledby="tab-restaurante" hidden>
       <figure class="pieza">
