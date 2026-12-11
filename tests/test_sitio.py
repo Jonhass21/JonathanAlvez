@@ -61,12 +61,13 @@ def test_sin_link_mp_calendario_va_a_whatsapp():
     assert v["link_calendario"].startswith("https://wa.me/") and "WhatsApp" in v["texto_calendario"]
 
 
-def test_boton_mp_pack_solo_con_link_valido():
+def test_botones_de_pago_usan_mp_o_caen_a_whatsapp():
     c = cfg_completa()
-    assert 'href="https://mpago.la/1AbCdEf"' in render(c) and "Pagar con Mercado Pago" in render(c)
-    c["productos"]["pack"]["link_mp"] = "COMPLETAR"
     html = render(c)
-    assert "Pagar con Mercado Pago" not in html and "MP_PACK" not in html
+    assert html.count('href="https://mpago.la/1AbCdEf"') >= 3 and "Reservar mi lugar" not in html
+    c["productos"]["pack"]["link_mp"] = "COMPLETAR"
+    v = valores(c)
+    assert v["link_pago_pack"].startswith("https://wa.me/") and "WhatsApp" in v["texto_pago_pack"]
 
 
 def test_oferta_temporada_llena_va_a_whatsapp():
