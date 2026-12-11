@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sorteo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="top band"><div class="wrap">
+  <div>
+    <h1 id="title">Sorteo</h1>
+    <p class="meta" id="meta">Cargando…</p>
+  </div>
+  <div class="count" aria-live="polite">
+    <div><strong id="cFree">–</strong><span>libres</span></div>
+    <div><strong id="cTaken">–</strong><span>tomados</span></div>
+  </div>
+  <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
+</div></header>
+
+<main class="band"><div class="wrap">
+  <div id="status" class="warn" hidden></div>
+  <div id="winBox"></div>
+  <div class="tools">
+    <input type="search" id="q" placeholder="Buscar número" aria-label="Buscar número" inputmode="numeric">
+    <label class="chk"><input type="checkbox" id="onlyFree"> Solo libres</label>
+    <button id="rand" class="red" type="button">Elegir uno al azar</button>
+  </div>
+  <div class="grid" id="grid" aria-label="Números del sorteo"></div>
+  <div class="legend"><span><i></i>Libre</span><span><i class="lt"></i>Tomado</span><span><i class="lm"></i>Reservado por vos</span></div>
+  <p class="note" style="margin-top:18px">Tocá un número libre, dejá tu nombre y tu WhatsApp, y listo. El organizador te confirma cuando recibe el pago.</p>
+</div></main>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="dNum"><div class="dlg">
+  <p class="big" id="dNum">00</p>
+  <div id="dBody"></div>
+  <div class="err" id="dErr"></div>
+  <div class="row" id="dBtns"></div>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="comun.js"></script>
+<script>
+{
+const {$, esc, range, fmtDate, money, waLink, toast} = S;
+let sb = null, s = null, nums = {}, busy = false, dlgN = null;
+const MKEY = 'sorteos-mios-v1';
+const pad = n => S.pad(n, s ? s.hasta : 50);
+const mine = () => { try { return JSON.parse(localStorage.getItem(MKEY) || '{}'); } catch (e) { return {}; } };
+const setMine = m => { try { localStorage.setItem(MKEY, JSON.stringify(m)); } catch (e) {} };
+const isMine = n => !!(s && (mine()[s.id] || []).includes(n));
+const corto = nombre => { const p = String(nombre).trim().split(/\s+/); const i = p.length > 1 ? (p[p.length - 1].match(/\p{L}/u) || [''])[0] : ''; return i ? p[0] + ' ' + i.toUpperCase() + '.' : p[0]; };
+function status(m) { const e = $('status'); e.hidden = !m; e.textContent = m || ''; }
+
+function render() {
+  if (!s) return;
+  $('title').textContent = s.titulo; document.title = s.titulo;
+  const bits = [];
+  if (s.premio) bits.push('Premio: <b>' + esc(s.premio) + '</b>');
+  if (Number(s.precio) > 0) bits.push('Cada número ' + esc(money(s.precio)));
+  if (s.fecha) bits.push('Se sortea el ' + esc(fmtDate(s.fecha)));
+  $('meta').innerHTML = bits.join(' · ') || 'Elegí tu número.';
+  const all = range(s), taken = all.filter(n => nums[n]);
+  $('cFree').textContent = all.length - taken.length; $('cTaken').textContent = taken.length;
+  $('barFill').style.width = (all.length ? taken.length / all.length * 100 : 0) + '%';
+  const q = $('q').value.trim(), of = $('onlyFree').checked, closed = !s.abierto;
+  $('grid').innerHTML = all.map(n => {
+    const r = nums[n], m = r && isMine(n), win = s.ganador === n;
+    const dim = (q && !pad(n).includes(q)) || (of && r);
+    const cls = 't ' + (r ? (m ? 'mine' : 'taken') : 'free') + (win ? ' win' : '') + (dim ? ' dim' : '');
+    const lab = 'Número ' + pad(n) + (r ? ', tomado' : ', libre');
+    return '<button type="button" class="' + cls + '" data-n="' + n + '" aria-label="' + esc(lab) + '"' + ((r || closed) && !m ? ' disabled' : '') + '><span class="n">' + pad(n) + '</span><span class="w">' + (r ? esc(corto(r.nombre)) : 'libre') + '</span></button>';
+  }).join('');
+  const g = s.ganador;
+  $('winBox').innerHTML = (g !== null && g !== undefined) ? '<div class="winner">Número ganador<strong>' + esc(pad(g)) + (nums[g] ? ' · ' + esc(corto(nums[g].nombre)) : '') + '</strong></div>' : '';
+  $('rand').disabled = closed;
+  if (closed && g == null) status('Las reservas de este sorteo están cerradas.');
+}
+
+function openDlg(n) {
+  dlgN = n; $('dNum').textContent = pad(n); $('dErr').textContent = '';
+  if (nums[n] && isMine(n)) { showDone(n, nums[n].nombre); return; }
+  let last = {}; try { last = JSON.parse(localStorage.getItem('sorteos-datos') || '{}'); } catch (e) {}
+  $('dBody').innerHTML = '<p>Este número está libre.' + (Number(s.precio) > 0 ? ' Cuesta <strong>' + esc(money(s.precio)) + '</strong>.' : '') + '</p>' +
+    '<label class="fl">Nombre y apellido<input type="text" id="dName" maxlength="60" autocomplete="name"></label>' +
+    '<label class="fl">WhatsApp<input type="tel" id="dTel" maxlength="30" autocomplete="tel" placeholder="Ej: 3764 123456"></label>';
+  $('dBtns').innerHTML = '<button type="button" data-a="x">Cancelar</button><button type="button" class="red" data-a="ok">Reservar el ' + esc(pad(n)) + '</button>';
+  $('ov').classList.add('on'); $('dName').value = last.nombre || ''; $('dTel').value = last.tel || ''; $('dName').focus();
+}
+function showDone(n, nombre) {
+  $('dErr').textContent = '';
+  const pago = s.info_pago ? '<p>Para confirmarlo, pagá así:</p><div class="pago">' + esc(s.info_pago) + '</div>' : '';
+  const msg = 'Hola! Reservé el número ' + pad(n) + ' del sorteo "' + s.titulo + '" a nombre de ' + nombre + '.';
+  $('dBody').innerHTML = '<p><strong>¡Reservado a nombre de ' + esc(nombre) + '!</strong></p>' + pago +
+    (s.whatsapp ? '<p class="note">Mandale el comprobante al organizador por WhatsApp.</p>' : '<p class="note">El organizador te va a contactar para confirmar el pago.</p>');
+  $('dBtns').innerHTML = '<button type="button" data-a="x">Cerrar</button>' + (s.whatsapp ? '<a class="btn wa" target="_blank" rel="noopener" href="' + esc(waLink(s.whatsapp, msg)) + '">Avisar por WhatsApp</a>' : '');
+  $('ov').classList.add('on'); $('dBtns').querySelector('button').focus();
+}
+function closeDlg() { $('ov').classList.remove('on'); const b = document.querySelector('.t[data-n="' + dlgN + '"]'); b && b.focus(); dlgN = null; }
+
+$('dBtns').addEventListener('click', async e => {
+  const b = e.target.closest('button'); const a = b?.dataset.a; if (!a || busy) return;
+  if (a === 'x') return closeDlg();
+  const n = dlgN;
+  const nombre = $('dName').value.trim().replace(/\s+/g, ' '), tel = $('dTel').value.trim();
+  if (!nombre) { $('dErr').textContent = 'Escribí tu nombre.'; return; }
+  if (tel.replace(/\D/g, '').length < 6) { $('dErr').textContent = 'Escribí un WhatsApp válido para que te puedan contactar.'; return; }
+  try { localStorage.setItem('sorteos-datos', JSON.stringify({nombre, tel})); } catch (e) {}
+  busy = true; b.disabled = true;
+  const {error} = await sb.from('reservas').insert({sorteo_id: s.id, numero: n, nombre, telefono: tel});
+  busy = false; b.disabled = false;
+  if (error) {
+    if (error.code === '23505') { $('dErr').textContent = 'Alguien lo reservó recién. Elegí otro número.'; load(); }
+    else if (error.code === '42501') { $('dErr').textContent = 'Este sorteo ya no acepta reservas.'; load(); }
+    else $('dErr').textContent = 'No se pudo reservar. Revisá tu conexión y probá de nuevo.';
+    return;
+  }
+  const m = mine(); (m[s.id] = m[s.id] || []).push(n); setMine(m);
+  nums[n] = {nombre}; render(); showDone(n, nombre); load();
+});
+$('ov').addEventListener('click', e => { if (e.target === $('ov')) closeDlg(); });
+document.addEventListener('keydown', e => { if (!$('ov').classList.contains('on')) return; if (e.key === 'Escape') closeDlg(); if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); $('dBtns').querySelector('[data-a=ok]')?.click(); } });
+$('grid').addEventListener('click', e => { const b = e.target.closest('.t'); if (b && !b.disabled) openDlg(Number(b.dataset.n)); });
+$('q').addEventListener('input', render); $('onlyFree').addEventListener('change', render);
+$('rand').addEventListener('click', () => { const f = range(s).filter(n => !nums[n]); if (!f.length) return toast('No quedan números libres.'); openDlg(f[Math.floor(Math.random() * f.length)]); });
+
+async function load() {
+  const slug = new URLSearchParams(location.search).get('s');
+  let q = sb.from('sorteos').select('id,slug,titulo,premio,precio,desde,hasta,fecha,info_pago,whatsapp,abierto,ganador');
+  q = slug ? q.eq('slug', slug) : q.order('abierto', {ascending: false}).order('created_at', {ascending: false});
+  const r1 = await q.limit(1);
+  if (r1.error) { status('No se pudo cargar el sorteo. Revisá tu conexión.'); return; }
+  if (!r1.data.length) { $('title').textContent = 'Sorteo no encontrado'; $('meta').textContent = 'Revisá el link que te pasaron.'; status(''); return; }
+  s = r1.data[0];
+  const r2 = await sb.from('reservas').select('numero,nombre').eq('sorteo_id', s.id);
+  if (r2.error) { status('No se pudieron cargar los números.'); return; }
+  nums = {}; for (const r of r2.data) nums[r.numero] = {nombre: r.nombre};
+  if (s.abierto || s.ganador != null) status('');
+  render();
+}
+
+sb = S.client();
+if (!sb) { $('title').textContent = 'Falta configurar'; $('meta').textContent = 'Completá config.js con los datos de Supabase.'; }
+else {
+  load();
+  setInterval(() => { if (!document.hidden && !$('ov').classList.contains('on')) load(); }, 15000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+}
+}
+</script>
+</body>
+</html>
