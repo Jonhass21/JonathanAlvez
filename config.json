@@ -28,6 +28,12 @@
       "precio_ars": 90000,
       "link_mp": "COMPLETAR"
     },
+    "temporada_llena": {
+      "nombre": "Temporada llena",
+      "precio_ars": 190000,
+      "inversion_minima_ars": 50000,
+      "link_mp": "COMPLETAR"
+    },
     "calendario": {
       "nombre": "Calendario de Contenidos 2027",
       "precio_ars": 12900,
