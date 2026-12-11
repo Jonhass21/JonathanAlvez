@@ -74,7 +74,9 @@ def test_oferta_temporada_llena_va_a_whatsapp():
     c = cfg_completa()
     v = valores(c)
     assert v["wa_temporada_llena"].startswith("https://wa.me/") and "Temporada%20llena" in v["wa_temporada_llena"]
-    assert 'data-cta="temporada_llena"' in render(c)
+    html = render(c)
+    assert 'data-cta="mp_temporada_llena"' in html and "Consultar por este pack" not in html
+    assert "1 video, 1 carrusel y 1 imagen estática" in html
 
 
 def test_sin_mencion_de_factura():

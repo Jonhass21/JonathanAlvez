@@ -31,6 +31,7 @@ header.top{display:flex;justify-content:space-between;align-items:center;padding
 .pack h3{font-size:28px;letter-spacing:-.02em;margin:12px 0 4px}
 .pack .para{color:var(--gris);margin:0 0 8px}
 .pack ul.check{flex:1}
+h3.sub{font-size:22px;letter-spacing:-.01em;margin:28px 0 12px}
 .kicker{display:inline-block;background:#D9A44133;color:#7a5410;font-weight:700;font-size:14px;padding:4px 10px;border-radius:999px}
 h1{font-size:clamp(32px,5.2vw,52px);line-height:1.07;letter-spacing:-.03em;margin:14px 0}
 h2{font-size:clamp(26px,3.6vw,36px);line-height:1.15;letter-spacing:-.02em;margin:0 0 14px}
@@ -113,7 +114,6 @@ footer{padding:32px 0 90px;color:var(--gris);font-size:14px;border-top:1px solid
           <li>Inversión publicitaria por parte del cliente (mínimo {{inversion_minima}})</li>
         </ul>
         <a class="btn" style="width:100%" data-cta="mp_temporada_llena" href="{{link_pago_temporada_llena}}" target="_blank" rel="noopener">{{texto_pago_temporada_llena}}</a>
-        <a class="btn sec" style="width:100%;margin-top:10px" data-cta="temporada_llena" href="{{wa_temporada_llena}}" target="_blank" rel="noopener">Consultar por este pack</a>
       </div>
   </div>
 </div>
@@ -133,6 +133,7 @@ footer{padding:32px 0 90px;color:var(--gris);font-size:14px;border-top:1px solid
   <div class="wrap">
     <h2>Qué recibís</h2>
     <p class="lead">No son plantillas genéricas. Cada pieza se arma con información de tu negocio, tu rubro y las fechas del mes.</p>
+    <h3 class="sub">Pack Temporada</h3>
     <div class="grid2">
       <div class="tarjeta"><b>Carruseles con tu marca</b><p>8 diseños en Canva con tus colores. Los podés editar, cambiar una foto o un precio cuando quieras.</p></div>
       <div class="tarjeta"><b>Historias para 30 días</b><p>Una por día como mínimo, con encuestas, preguntas y llamados a escribir por WhatsApp.</p></div>
@@ -140,6 +141,13 @@ footer{padding:32px 0 90px;color:var(--gris);font-size:14px;border-top:1px solid
       <div class="tarjeta"><b>Calendario y textos</b><p>Un documento con qué subir cada día, el texto de cada posteo y los hashtags. Copiás y pegás.</p></div>
     </div>
     <p class="nota">¿Querés reels ya editados y animados? Sumá el extra de 3 reels animados por {{precio_reels}}.</p>
+    <h3 class="sub">Temporada llena</h3>
+    <div class="grid2">
+      <div class="tarjeta"><b>3 creativos</b><p>1 video, 1 carrusel y 1 imagen estática.</p></div>
+      <div class="tarjeta"><b>1 campaña publicitaria</b><p>Con redirección a WhatsApp.</p></div>
+      <div class="tarjeta"><b>Administración y seguimiento</b><p>De la campaña.</p></div>
+      <div class="tarjeta"><b>Inversión publicitaria</b><p>Por parte del cliente (mínimo {{inversion_minima}}).</p></div>
+    </div>
   </div>
 </section>
 
