@@ -3,6 +3,7 @@
 Uso: python3 -m herramientas.build_sitio [config.json] [salida.html]
 """
 import html
+import re
 import sys
 from pathlib import Path
 
@@ -64,8 +65,18 @@ def valores(cfg):
     }
 
 
+def videos_de_ejemplo(pagina, carpeta=None):
+    """Muestra cada video de ejemplo solo si su archivo ya está en temporada/ejemplos."""
+    carpeta = carpeta or SALIDA.parent / "ejemplos"
+
+    def bloque(m):
+        return m.group(2) if (carpeta / f"{m.group(1)}_video.mp4").exists() else ""
+
+    return re.sub(r"\n?[ \t]*<!--VIDEO:(\w+)-->(.*?)<!--/VIDEO:\1-->", bloque, pagina, flags=re.S)
+
+
 def render(cfg):
-    pagina = PLANTILLA.read_text(encoding="utf-8")
+    pagina = videos_de_ejemplo(PLANTILLA.read_text(encoding="utf-8"))
     for clave, valor in valores(cfg).items():
         pagina = pagina.replace("{{" + clave + "}}", html.escape(valor, quote=True))
     if "{{" in pagina:

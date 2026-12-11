@@ -99,3 +99,23 @@ def test_landing_en_navegador(tmp_path):
     r = subprocess.run(["node", str(RAIZ / "tests" / "revisar_sitio.js"), str(html_path), "5493764123456", capturas],
                        capture_output=True, text=True, timeout=120)
     assert r.returncode == 0, r.stderr + r.stdout
+
+
+def test_imagenes_de_ejemplo_existen():
+    import re
+    from herramientas.build_sitio import SALIDA
+    pagina = SALIDA.read_text(encoding="utf-8")
+    fotos = re.findall(r'src="(ejemplos/[^"]+\.jpg)"', pagina)
+    assert len(fotos) == 6
+    for f in fotos:
+        assert (SALIDA.parent / f).exists(), f
+    assert "negocios inventados" in pagina
+
+
+def test_videos_de_ejemplo_solo_si_hay_archivo(tmp_path):
+    from herramientas.build_sitio import videos_de_ejemplo
+    base = "a\n  <!--VIDEO:hotel-->\n<video src=\"x\"></video>\n<!--/VIDEO:hotel-->\nb"
+    assert "<video" not in videos_de_ejemplo(base, tmp_path)
+    (tmp_path / "hotel_video.mp4").write_bytes(b"0")
+    con = videos_de_ejemplo(base, tmp_path)
+    assert "<video" in con and "VIDEO:" not in con
