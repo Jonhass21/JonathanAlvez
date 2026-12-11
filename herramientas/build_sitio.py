@@ -18,6 +18,7 @@ MENSAJES_WA = {
     "pack": "Hola Jona! Vengo de la web y quiero el Pack Temporada. Mi negocio es: ",
     "mensual": "Hola Jona! Vengo de la web y quiero saber del contenido mensual. Mi negocio es: ",
     "calendario": "Hola Jona! Vengo de la web y quiero el Calendario de Contenidos 2027.",
+    "temporada_llena": "Hola Jona! Vengo de la web y quiero saber de Temporada llena. Mi negocio es: ",
 }
 
 
@@ -47,7 +48,7 @@ def valores(cfg):
         "entrega": str(p["pack"]["entrega_horas_habiles"]), "cupos": str(p["pack"]["cupos_por_mes"]),
         "precio_pack": ars(p["pack"]["precio_ars"]), "precio_mensual": ars(p["mensual"]["precio_ars"]),
         "precio_reels": ars(p["reels"]["precio_ars"]), "precio_calendario": ars(p["calendario"]["precio_ars"]),
-        "wa_pack": wa("pack"), "wa_mensual": wa("mensual"),
+        "wa_pack": wa("pack"), "wa_mensual": wa("mensual"), "wa_temporada_llena": wa("temporada_llena"),
         "link_mp_pack": pack_mp if link_mp_valido(pack_mp) else "",
         "link_calendario": cal_mp if link_mp_valido(cal_mp) else wa("calendario"),
         "texto_calendario": "Comprar con Mercado Pago" if link_mp_valido(cal_mp) else "Pedirlo por WhatsApp",
