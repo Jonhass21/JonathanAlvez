@@ -24,7 +24,7 @@ const path = require('path');
     if (ctas.length < 6) fallas.push(`${vista.nombre}: esperaba >= 6 CTAs y hay ${ctas.length}`);
     for (const c of ctas) {
       const okWa = c.href.startsWith(`https://wa.me/${numero}?text=`);
-      const okMp = c.cta === 'calendario' && c.href.startsWith('https://mpago.la/');
+      const okMp = (c.cta === 'calendario' || c.cta === 'mp_pack') && c.href.startsWith('https://mpago.la/');
       if (!okWa && !okMp) fallas.push(`${vista.nombre}: CTA ${c.cta} apunta a ${c.href}`);
       if (!c.visible) fallas.push(`${vista.nombre}: CTA ${c.cta} no visible`);
     }

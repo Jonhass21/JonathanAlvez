@@ -3,6 +3,7 @@
 Uso: python3 -m herramientas.build_sitio [config.json] [salida.html]
 """
 import html
+import re
 import sys
 from pathlib import Path
 
@@ -39,13 +40,15 @@ def valores(cfg):
             return PENDIENTE
 
     cal_mp = p["calendario"]["link_mp"]
+    pack_mp = p["pack"]["link_mp"]
     return {
         "marca": cfg["marca"], "instagram": cfg["instagram"], "ciudad": cfg["ciudad"],
-        "url_sitio": cfg["url_sitio"], "factura": cfg["factura"],
+        "url_sitio": cfg["url_sitio"],
         "entrega": str(p["pack"]["entrega_horas_habiles"]), "cupos": str(p["pack"]["cupos_por_mes"]),
         "precio_pack": ars(p["pack"]["precio_ars"]), "precio_mensual": ars(p["mensual"]["precio_ars"]),
         "precio_reels": ars(p["reels"]["precio_ars"]), "precio_calendario": ars(p["calendario"]["precio_ars"]),
         "wa_pack": wa("pack"), "wa_mensual": wa("mensual"),
+        "link_mp_pack": pack_mp if link_mp_valido(pack_mp) else "",
         "link_calendario": cal_mp if link_mp_valido(cal_mp) else wa("calendario"),
         "texto_calendario": "Comprar con Mercado Pago" if link_mp_valido(cal_mp) else "Pedirlo por WhatsApp",
     }
@@ -53,6 +56,10 @@ def valores(cfg):
 
 def render(cfg):
     pagina = PLANTILLA.read_text(encoding="utf-8")
+    # El boton de Mercado Pago del pack solo aparece si hay link valido
+    if not link_mp_valido(cfg["productos"]["pack"]["link_mp"]):
+        pagina = re.sub(r"<!--MP_PACK-->.*?<!--/MP_PACK-->\n?", "", pagina, flags=re.S)
+    pagina = pagina.replace("<!--MP_PACK-->", "").replace("<!--/MP_PACK-->", "")
     for clave, valor in valores(cfg).items():
         pagina = pagina.replace("{{" + clave + "}}", html.escape(valor, quote=True))
     if "{{" in pagina:

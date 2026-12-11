@@ -61,6 +61,18 @@ def test_sin_link_mp_calendario_va_a_whatsapp():
     assert v["link_calendario"].startswith("https://wa.me/") and "WhatsApp" in v["texto_calendario"]
 
 
+def test_boton_mp_pack_solo_con_link_valido():
+    c = cfg_completa()
+    assert 'href="https://mpago.la/1AbCdEf"' in render(c) and "Pagar con Mercado Pago" in render(c)
+    c["productos"]["pack"]["link_mp"] = "COMPLETAR"
+    html = render(c)
+    assert "Pagar con Mercado Pago" not in html and "MP_PACK" not in html
+
+
+def test_sin_mencion_de_factura():
+    assert "factura" not in render(cfg_completa()).lower()
+
+
 def test_sitio_publicado_corresponde_a_config():
     publicado = (RAIZ / "temporada" / "index.html").read_text(encoding="utf-8")
     assert publicado == render(CFG), "Corré: python3 -m herramientas.build_sitio"

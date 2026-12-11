@@ -6,7 +6,6 @@
   "whatsapp": "+5493764637951",
   "codigo_area_default": "376",
   "url_sitio": "https://jonhass21.github.io/JonathanAlvez/temporada/",
-  "factura": "Factura C",
   "tipo_cambio_ars_usd": 1650,
   "comision_mp": {"porcentaje": 6.29, "iva": 21, "_nota": "Link de pago con acreditacion al instante. Verificar en mercadopago.com.ar/costs-section"},
   "meta_usd_neto": 1000,
@@ -15,7 +14,7 @@
     "pack": {
       "nombre": "Pack Temporada",
       "precio_ars": 190000,
-      "link_mp": "COMPLETAR",
+      "link_mp": "https://mpago.la/29AtyZH",
       "cupos_por_mes": 8,
       "entrega_horas_habiles": 72
     },
