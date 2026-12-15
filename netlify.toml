@@ -30,12 +30,16 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
+# CSS y JS conservan su nombre entre versiones, así que no pueden cachearse
+# por días: un visitante que vuelve recibiría el HTML nuevo con los estilos
+# viejos y vería el sitio roto. Con must-revalidate el navegador pregunta
+# siempre y, si nada cambió, Netlify responde 304 sin volver a enviar el archivo.
 [[headers]]
   for = "/css/*"
   [headers.values]
-    Cache-Control = "public, max-age=604800"
+    Cache-Control = "public, max-age=0, must-revalidate"
 
 [[headers]]
   for = "/js/*"
   [headers.values]
-    Cache-Control = "public, max-age=604800"
+    Cache-Control = "public, max-age=0, must-revalidate"
