@@ -22,8 +22,7 @@ body{font-family:M,sans-serif;font-weight:300;color:var(--ink);position:relative
 .pk{color:var(--pink);font-weight:300}
 
 /* Qué hacemos */
-#somos{top:560px;font-size:60px}
-#pillars{left:0;right:0;top:720px;display:flex;flex-direction:column;align-items:center}
+#esp{top:600px;font-size:84px}
 .pl{display:flex;align-items:center;justify-content:flex-start;width:860px;gap:30px;font-size:84px;font-weight:200;height:150px}
 .pl i{width:26px;height:26px;border-radius:50%;display:block;flex:none}
 
@@ -64,7 +63,11 @@ body{font-family:M,sans-serif;font-weight:300;color:var(--ink);position:relative
 /* Un solo lugar */
 #dotsU{left:0;top:620px;width:1080px;height:80px}
 #dotsU i{position:absolute;top:0;width:60px;height:60px;border-radius:50%;display:block}
-#uno{top:760px;font-size:76px}
+#uno{top:770px;font-size:96px}
+#neg{top:700px;font-size:80px}
+#voz{top:900px;font-size:68px}
+#wave{left:0;right:0;top:640px;height:160px;display:flex;align-items:center;justify-content:center;gap:16px}
+#wave i{width:14px;border-radius:7px;display:block;background:var(--pink)}
 
 #end{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff}
 #end img{width:860px}
@@ -81,12 +84,12 @@ body{font-family:M,sans-serif;font-weight:300;color:var(--ink);position:relative
   <img class="abs" id="logo" src="logo.svg">
 
   <!-- Qué hacemos -->
-  <div class="abs msg" id="somos"><span class="ln">Somos tu agencia de</span></div>
-  <div class="abs" id="pillars">
-    <div class="pl"><i style="background:var(--c-novedades)"></i>Noticias</div>
-    <div class="pl"><i style="background:var(--c-gastronomia)"></i>Comunicación</div>
-    <div class="pl"><i style="background:var(--pink)"></i>Marketing digital</div>
-    <div class="pl" style="font-size:70px"><i style="background:var(--ink)"></i><span style="white-space:nowrap">Organización de <span class="pk">eventos</span></span></div>
+  <div class="abs msg" id="esp">
+    <span class="ln">Un espacio pensado</span>
+    <span class="ln">para que tengas</span>
+    <span class="ln">la <span class="pk">última data</span></span>
+    <span class="ln">de lo que pasa</span>
+    <span class="ln">en Posadas</span>
   </div>
 
   <!-- Buscador -->
@@ -99,7 +102,7 @@ body{font-family:M,sans-serif;font-weight:300;color:var(--ink);position:relative
     <div class="badge">PRIMER RESULTADO</div>
     <div class="site"><div class="fav">Ag</div><div class="dom">agendateeventos.com<small>https://agendateeventos.com</small></div></div>
     <div class="rt">Agendate eventos</div>
-    <div class="rd">Agendate: somos tu agencia de noticias, comunicación, marketing digital y organización de eventos.</div>
+    <div class="rd">Agendate eventos: la última data de lo que pasa en Posadas. Eventos, novedades, dónde ir a comer y mucho más.</div>
   </div>
   <div class="abs" id="ring"></div>
   <svg class="abs" id="cursor" viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L10 19z" fill="#2A2A2A" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg>
@@ -111,9 +114,22 @@ body{font-family:M,sans-serif;font-weight:300;color:var(--ink);position:relative
     <i style="background:var(--c-eventos)"></i><i style="background:var(--c-novedades)"></i><i style="background:var(--c-gastronomia)"></i>
   </div>
   <div class="abs msg" id="uno">
-    <span class="ln">Todo lo que pasa</span>
-    <span class="ln">en Posadas,</span>
-    <span class="ln">en <span class="pk">un solo lugar</span>.</span>
+    <span class="ln">…y mucha</span>
+    <span class="ln"><span class="pk">data más</span>.</span>
+  </div>
+
+  <!-- Negocios -->
+  <div class="abs msg" id="neg">
+    <span class="ln">¿Tenés un negocio</span>
+    <span class="ln">o querés publicitar</span>
+    <span class="ln">tu <span class="pk">evento</span>?</span>
+  </div>
+  <div class="abs" id="wave"></div>
+  <div class="abs msg" id="voz">
+    <span class="ln">Contamos con un equipo</span>
+    <span class="ln">de especialistas</span>
+    <span class="ln">preparados para</span>
+    <span class="ln"><span class="pk">darle voz</span> a tu proyecto.</span>
   </div>
 </div>
 
@@ -135,8 +151,8 @@ const lerp=(a,b,x)=>a+(b-a)*x;
 // Secciones: [clave, título, bajada, botón, tarjetas]
 const SECS=[
   ['eventos','Eventos','Qué hacer','+ Detalles',[['dama','La Dama del Alba'],['hott','Hott x Shura'],['tour','Posadas Tour 7ma edición']]],
-  ['novedades','Novedades','Qué está pasando','Leer',[['cerati','Cronología Gustavo Cerati'],['lupau','Mandioca en el IMAX: «Lu y Pau»'],['fun','Vuelve la Fun Fest']]],
-  ['gastronomia','Gastronomía','Dónde disfrutar','VER MÁS',[['tostado','Tostado Café Club','CAFÉ'],['canasta','A la Canasta','DELIVERY'],['qatar','Qatar Resto Bar']]],
+  ['novedades','Novedades','Lo último','Leer',[['cerati','Cronología Gustavo Cerati'],['lupau','Mandioca en el IMAX: «Lu y Pau»'],['fun','Vuelve la Fun Fest']]],
+  ['gastronomia','Gastronomía','Dónde ir a comer','VER MÁS',[['tostado','Tostado Café Club','CAFÉ'],['canasta','A la Canasta','DELIVERY'],['qatar','Qatar Resto Bar']]],
 ];
 $('secs').innerHTML=SECS.map(([k,h,sub,btn,cards],s)=>`
   <div class="abs sec" id="sec${s}"><h2 style="color:var(--c-${k})">${h}</h2><div>${sub}</div></div>
@@ -157,6 +173,8 @@ const SEC_T=[9.6,12.0,14.4], SEC_LEN=2.4;
 const OFF=[[-250,-7,.86],[0,0,1],[250,7,.86]]; // abanico: x, rotación, escala
 const ORDER=[0,2,1];                           // la del medio queda adelante
 
+const waves=[];
+for(let i=0;i<17;i++){const w=document.createElement('i');if(i%4===1)w.style.background='var(--c-gastronomia)';if(i%4===3)w.style.background='var(--c-novedades)';$('wave').appendChild(w);waves.push(w);}
 window.render=function(t){
   $('b1').style.transform=`translate(${Math.sin(t*.6)*40}px,${Math.cos(t*.5)*30}px)`;
   $('b2').style.transform=`translate(${Math.cos(t*.5)*40}px,${Math.sin(t*.6)*30}px)`;
@@ -171,9 +189,7 @@ window.render=function(t){
   $('kick').style.transform=`translateY(${(1-kk)*30-lo*40}px)`;
 
   // B · Somos tu agencia de… 3.0–6.4
-  lines($('somos'),t,3.0,6.1);
-  lines($('pillars'),t,3.4,6.15);
-  document.querySelectorAll('.pl').forEach((l,i)=>{const k=eo(p(t,3.4+i*.18,4.0+i*.18));l.style.transform+=` translateX(${(1-k)*-80}px)`;});
+  lines($('esp'),t,3.0,6.1);
 
   // C · Buscador 6.6–9.5
   lines($('busca'),t,6.6,9.2);
@@ -225,6 +241,19 @@ window.render=function(t){
     d.style.opacity=i===0?1:1-dm;
   });
   lines($('uno'),t,17.1,19.0);
+
+  // F · Negocios 19.3–24.1
+  lines($('neg'),t,19.3,21.3);
+  lines($('voz'),t,21.75,23.9);
+  const wi=eo(p(t,21.5,22.0)), wo=eio(p(t,23.85,24.25));
+  $('wave').style.opacity=wi*(1-wo);
+  waves.forEach((w,i)=>{
+    const env=Math.sin((i+.5)/waves.length*Math.PI);
+    const h=20+env*120*(.35+.65*Math.abs(Math.sin(t*5.2+i*.9)*Math.cos(t*2.3+i*.4)));
+    w.style.height=(h*wi)+'px';
+  });
+
+  t-=5.1; // el cierre arranca a los 24.3 s
 
   // F · Cierre 19.2–
   const e=eio(p(t,19.2,19.9));
