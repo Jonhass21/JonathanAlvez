@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:M;font-weight:200;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-200-normal.woff2)}
+@font-face{font-family:M;font-weight:300;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-300-normal.woff2)}
+@font-face{font-family:M;font-weight:400;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-400-normal.woff2)}
+:root{
+  --pink:#F931AD; --pink-soft:#FDE3F3; --ink:#2A2A2A; --mute:#8A8A8A; --line:#ECECEC;
+  --c-eventos:#F931AD; --c-novedades:#4CB19A; --c-gastronomia:#9D3AE4; --violet-soft:#EFE2FC;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#fff}
+body{font-family:M,sans-serif;font-weight:300;color:var(--ink);position:relative}
+.abs{position:absolute}
+.blob{border-radius:50%;filter:blur(60px);opacity:.55}
+#stage{position:absolute;inset:0;transform-origin:540px 900px}
+#logo{left:50%;top:0;width:860px;margin-left:-430px;transform-origin:50% 0}
+#kick{left:0;right:0;top:640px;text-align:center;font-size:40px;letter-spacing:14px;color:var(--pink)}
+
+.msg{left:0;right:0;text-align:center;font-weight:200;line-height:1.2}
+.ln{display:block}
+.pk{color:var(--pink);font-weight:300}
+
+/* Qué hacemos */
+#somos{top:560px;font-size:60px}
+#pillars{left:0;right:0;top:720px;display:flex;flex-direction:column;align-items:center}
+.pl{display:flex;align-items:center;justify-content:flex-start;width:860px;gap:30px;font-size:84px;font-weight:200;height:150px}
+.pl i{width:26px;height:26px;border-radius:50%;display:block;flex:none}
+
+/* Buscador */
+#busca{top:520px;font-size:64px}
+#bar{left:90px;width:900px;height:132px;top:760px;border-radius:66px;background:#fff;
+  box-shadow:0 18px 50px rgba(249,49,173,.16);border:2px solid var(--line);
+  display:flex;align-items:center;padding:0 16px 0 50px}
+#q{font-size:46px;white-space:nowrap}
+#caret{display:inline-block;width:3px;height:52px;background:var(--pink);vertical-align:middle;margin-left:4px}
+#btn{margin-left:auto;width:100px;height:100px;border-radius:50%;background:var(--pink);display:flex;align-items:center;justify-content:center;flex:none;
+  box-shadow:0 10px 26px rgba(249,49,173,.35)}
+#res{left:90px;width:900px;top:950px;border-radius:34px;padding:44px 46px;background:#fff;border:3px solid var(--pink);box-shadow:0 30px 90px rgba(249,49,173,.28)}
+.badge{display:inline-block;font-size:24px;letter-spacing:4px;color:#fff;background:var(--pink);border-radius:30px;padding:12px 26px;margin-bottom:24px}
+.site{display:flex;align-items:center;gap:22px}
+.fav{width:76px;height:76px;border-radius:50%;border:4px solid var(--pink);display:flex;align-items:center;justify-content:center;color:var(--pink);font-size:36px;letter-spacing:-2px;flex:none}
+.dom{font-size:32px;line-height:1.3}
+.dom small{display:block;font-size:26px;color:var(--mute)}
+.rt{font-size:56px;color:var(--pink);margin-top:26px}
+.rd{font-size:31px;color:#666;line-height:1.5;margin-top:14px}
+#cursor{width:64px;height:64px}
+#ring{width:140px;height:140px;border-radius:50%;border:4px solid var(--pink)}
+
+/* Secciones */
+.sec{left:0;right:0;top:470px;text-align:center}
+.sec h2{font-size:112px;font-weight:200}
+.sec div{font-size:42px;color:var(--mute);font-weight:200;margin-top:6px;letter-spacing:2px}
+.card{position:absolute;left:270px;top:800px;width:540px;background:#fff;border-radius:26px;box-shadow:0 20px 60px rgba(0,0,0,.12);overflow:hidden;transform-origin:50% 100%}
+.card img{width:540px;height:440px;object-fit:cover;display:block}
+.card .tx{padding:40px 42px 46px}
+.card.g img{height:352px}
+.ph{position:relative}
+.tag{position:absolute;right:20px;top:20px;height:56px;padding:0 28px;border-radius:28px;background:var(--c-gastronomia);color:#fff;font-size:24px;letter-spacing:2px;display:flex;align-items:center}
+.card h3{font-weight:300;font-size:38px;line-height:1.2;color:#273238;height:92px}
+.card .b{display:inline-block;margin-top:26px;color:#fff;font-size:26px;font-weight:400;padding:14px 36px;border-radius:40px}
+.card .more{margin-top:26px;padding-top:24px;border-top:2px solid #EEE;font-size:25px;letter-spacing:3px;font-weight:400}
+
+/* Un solo lugar */
+#dotsU{left:0;top:620px;width:1080px;height:80px}
+#dotsU i{position:absolute;top:0;width:60px;height:60px;border-radius:50%;display:block}
+#uno{top:760px;font-size:76px}
+
+#end{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff}
+#end img{width:860px}
+#end .t{font-size:46px;color:var(--mute);margin-top:80px;text-align:center;line-height:1.5;font-weight:200}
+#end .t span{color:var(--pink);font-weight:300}
+#end .url{margin-top:90px;font-size:38px;letter-spacing:3px;color:#fff;background:var(--pink);padding:28px 60px;border-radius:70px}
+</style></head>
+<body>
+<div id="stage">
+  <div class="abs blob" id="b1" style="width:700px;height:700px;background:var(--pink-soft);left:-260px;top:-200px"></div>
+  <div class="abs blob" id="b2" style="width:600px;height:600px;background:var(--violet-soft);right:-240px;bottom:-120px"></div>
+
+  <div class="abs" id="kick">¿QUÉ ES</div>
+  <img class="abs" id="logo" src="logo.svg">
+
+  <!-- Qué hacemos -->
+  <div class="abs msg" id="somos"><span class="ln">Somos tu agencia de</span></div>
+  <div class="abs" id="pillars">
+    <div class="pl"><i style="background:var(--c-novedades)"></i>Noticias</div>
+    <div class="pl"><i style="background:var(--c-gastronomia)"></i>Comunicación</div>
+    <div class="pl"><i style="background:var(--pink)"></i>Marketing digital</div>
+    <div class="pl" style="font-size:70px"><i style="background:var(--ink)"></i><span style="white-space:nowrap">Organización de <span class="pk">eventos</span></span></div>
+  </div>
+
+  <!-- Buscador -->
+  <div class="abs msg" id="busca"><span class="ln">Cuando buscás</span><span class="ln"><span class="pk">eventos</span> en Posadas…</span></div>
+  <div class="abs" id="bar">
+    <div style="white-space:nowrap"><span id="q"></span><span id="caret"></span></div>
+    <div id="btn"><svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></div>
+  </div>
+  <div class="abs" id="res">
+    <div class="badge">PRIMER RESULTADO</div>
+    <div class="site"><div class="fav">Ag</div><div class="dom">agendateeventos.com<small>https://agendateeventos.com</small></div></div>
+    <div class="rt">Agendate eventos</div>
+    <div class="rd">Agendate: somos tu agencia de noticias, comunicación, marketing digital y organización de eventos.</div>
+  </div>
+  <div class="abs" id="ring"></div>
+  <svg class="abs" id="cursor" viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L10 19z" fill="#2A2A2A" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg>
+
+  <div id="secs"></div>
+
+  <!-- Un solo lugar -->
+  <div class="abs" id="dotsU">
+    <i style="background:var(--c-eventos)"></i><i style="background:var(--c-novedades)"></i><i style="background:var(--c-gastronomia)"></i>
+  </div>
+  <div class="abs msg" id="uno">
+    <span class="ln">Todo lo que pasa</span>
+    <span class="ln">en Posadas,</span>
+    <span class="ln">en <span class="pk">un solo lugar</span>.</span>
+  </div>
+</div>
+
+<div class="abs" id="end">
+  <img src="logo.svg">
+  <div class="t">Tu <span>referente</span> de eventos<br>en Posadas</div>
+  <div class="url">agendateeventos.com</div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const p=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c=1.5;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const lerp=(a,b,x)=>a+(b-a)*x;
+
+// Secciones: [clave, título, bajada, botón, tarjetas]
+const SECS=[
+  ['eventos','Eventos','Qué hacer','+ Detalles',[['dama','La Dama del Alba'],['hott','Hott x Shura'],['tour','Posadas Tour 7ma edición']]],
+  ['novedades','Novedades','Qué está pasando','Leer',[['cerati','Cronología Gustavo Cerati'],['lupau','Mandioca en el IMAX: «Lu y Pau»'],['fun','Vuelve la Fun Fest']]],
+  ['gastronomia','Gastronomía','Dónde disfrutar','VER MÁS',[['tostado','Tostado Café Club','CAFÉ'],['canasta','A la Canasta','DELIVERY'],['qatar','Qatar Resto Bar']]],
+];
+$('secs').innerHTML=SECS.map(([k,h,sub,btn,cards],s)=>`
+  <div class="abs sec" id="sec${s}"><h2 style="color:var(--c-${k})">${h}</h2><div>${sub}</div></div>
+  ${cards.map(([img,title,tag],i)=>`<div class="card${k==='gastronomia'?' g':''}" id="c${s}${i}"><div class="ph"><img src="img/${img}.jpg">${tag?`<div class="tag">${tag}</div>`:''}</div><div class="tx"><h3>${title}</h3>
+    ${k==='gastronomia'?`<div class="more" style="color:var(--c-${k})">${btn}</div>`:`<span class="b" style="background:var(--c-${k})">${btn}</span>`}</div></div>`).join('')}
+`).join('');
+
+// aparece línea por línea y sale hacia arriba
+function lines(el,t,tin,tout){
+  [...el.querySelectorAll('.ln,.pl')].forEach((l,i)=>{
+    const k=eo(p(t,tin+i*.18,tin+i*.18+.6)), o=eio(p(t,tout+i*.05,tout+i*.05+.45));
+    l.style.opacity=k*(1-o);
+    l.style.transform=`translateY(${(1-k)*50 - o*60}px)`;
+    l.style.filter=`blur(${(1-k)*8+o*6}px)`;
+  });
+}
+const SEC_T=[9.6,12.0,14.4], SEC_LEN=2.4;
+const OFF=[[-250,-7,.86],[0,0,1],[250,7,.86]]; // abanico: x, rotación, escala
+const ORDER=[0,2,1];                           // la del medio queda adelante
+
+window.render=function(t){
+  $('b1').style.transform=`translate(${Math.sin(t*.6)*40}px,${Math.cos(t*.5)*30}px)`;
+  $('b2').style.transform=`translate(${Math.cos(t*.5)*40}px,${Math.sin(t*.6)*30}px)`;
+
+  // A · ¿Qué es Agendate? 0–2.8, el logo queda arriba
+  const li=back(p(t,.2,1.0)), lo=eio(p(t,2.3,3.0));
+  $('logo').style.opacity=cl(p(t,.2,.6));
+  $('logo').style.top=lerp(760,150,lo)+'px';
+  $('logo').style.transform=`scale(${(.7+.3*li)*lerp(1,440/860,lo)})`;
+  const kk=eo(p(t,.6,1.2));
+  $('kick').style.opacity=kk*(1-lo);
+  $('kick').style.transform=`translateY(${(1-kk)*30-lo*40}px)`;
+
+  // B · Somos tu agencia de… 3.0–6.4
+  lines($('somos'),t,3.0,6.1);
+  lines($('pillars'),t,3.4,6.15);
+  document.querySelectorAll('.pl').forEach((l,i)=>{const k=eo(p(t,3.4+i*.18,4.0+i*.18));l.style.transform+=` translateX(${(1-k)*-80}px)`;});
+
+  // C · Buscador 6.6–9.5
+  lines($('busca'),t,6.6,9.2);
+  const bi=eo(p(t,6.8,7.3)), bo=eio(p(t,9.2,9.6));
+  $('bar').style.opacity=bi*(1-bo);
+  $('bar').style.transform=`translateY(${(1-bi)*50-bo*60}px)`;
+  const Q='eventos en posadas', n=Math.round(p(t,7.1,8.0)*Q.length);
+  $('q').textContent=Q.slice(0,n);
+  $('caret').style.opacity=(t<8.05)?1:(Math.floor(t*2.5)%2?0:1);
+  const press=Math.sin(p(t,8.35,8.6)*Math.PI);
+  $('btn').style.transform=`scale(${1-press*.14})`;
+  const bx=90+900-16-50, by=760+66, cm=eio(p(t,7.95,8.35));
+  $('cursor').style.left=lerp(820,bx-10,cm)+'px';
+  $('cursor').style.top=lerp(1300,by-10,cm)+'px';
+  $('cursor').style.transform=`scale(${1-press*.15})`;
+  $('cursor').style.opacity=p(t,7.9,8.1)*(1-p(t,8.7,8.9));
+  const click=p(t,8.4,8.85);
+  $('ring').style.left=(bx-70)+'px';$('ring').style.top=(by-70)+'px';
+  $('ring').style.opacity=click>0&&click<1?(1-click):0;
+  $('ring').style.transform=`scale(${.5+click*.9})`;
+  const ri=back(p(t,8.6,9.1)), ro=eio(p(t,9.25,9.65));
+  $('res').style.opacity=cl(p(t,8.6,8.9))*(1-ro);
+  $('res').style.transform=`translateY(${(1-ri)*80-ro*80}px) scale(${.92+.08*ri})`;
+
+  // D · Secciones en abanico 9.6–16.8
+  SECS.forEach((_,s)=>{
+    const S=SEC_T[s], E=S+SEC_LEN-.45, last=s===SECS.length-1;
+    const hi=eo(p(t,S,S+.5)), ho=eio(p(t,E,E+.4));
+    const h=$('sec'+s);
+    h.style.opacity=hi*(1-ho);
+    h.style.transform=`translateY(${(1-hi)*40}px) translateX(${-ho*120}px)`;
+    ORDER.forEach((i,z)=>{
+      const c=$('c'+s+i), [ox,rot,sc]=OFF[i];
+      const ki=eo(p(t,S+.1+z*.1,S+.75+z*.1)), ko=eio(p(t,E+z*.04,E+.45+z*.04));
+      const fl=Math.sin(t*1.6+i)*6;
+      const x=lerp(1150,ox,ki) + (last?0:-1400)*ko;
+      c.style.transform=`translate(${x}px,${fl+(last?ko*-80:0)}px) rotate(${lerp(18,rot,ki)}deg) scale(${sc})`;
+      c.style.opacity=(t<S||t>E+.6)?0:(last?1-ko:1);
+      c.style.zIndex=z;
+    });
+  });
+
+  // E · Todo en un solo lugar 16.9–19.2
+  const dm=eio(p(t,17.6,18.3)), di=back(p(t,16.9,17.5)), dout=eio(p(t,19.0,19.4));
+  [...document.querySelectorAll('#dotsU i')].forEach((d,i)=>{
+    const x=540-30+lerp((i-1)*120,0,dm);
+    d.style.left=x+'px';
+    d.style.transform=`scale(${di*(1+dm*.4*(i===0))*(1-dout)})`;
+    d.style.opacity=i===0?1:1-dm;
+  });
+  lines($('uno'),t,17.1,19.0);
+
+  // F · Cierre 19.2–
+  const e=eio(p(t,19.2,19.9));
+  $('stage').style.transform=`scale(${1+e*.12})`;
+  $('stage').style.opacity=1-e;
+  $('end').style.opacity=e;
+  const lk=back(p(t,19.4,20.1));
+  $('end').querySelector('img').style.transform=`scale(${.6+.4*lk})`;
+  const tk=eo(p(t,19.7,20.3)),uk=eo(p(t,20.0,20.6));
+  $('end').querySelector('.t').style.cssText=`opacity:${tk};transform:translateY(${(1-tk)*40}px)`;
+  $('end').querySelector('.url').style.cssText=`opacity:${uk};transform:scale(${.85+.15*uk})`;
+};
+render(0);
+</script></body></html>

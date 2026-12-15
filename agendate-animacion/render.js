@@ -4,7 +4,7 @@ const path = require('path');
 const [, , out, stills] = process.argv;
 const FPS = 30, DUR = +(process.env.DUR || 12);
 (async () => {
-  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' });
+  const b = await chromium.launch({ executablePath: process.env.CHROME || '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome' });
   const pg = await b.newPage({ viewport: { width: 1080, height: 1920 } });
   await pg.goto('file://' + path.join(__dirname, process.env.HTML || 'anim.html'));
   await pg.evaluate(() => document.fonts.ready); await pg.waitForLoadState('load');
