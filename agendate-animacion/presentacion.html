@@ -45,8 +45,8 @@ body{font-family:M,sans-serif;font-weight:300;color:var(--ink);position:relative
   padding:24px 52px;border-radius:70px;display:flex;align-items:center;gap:22px;box-shadow:0 18px 40px rgba(249,49,173,.3)}
 #week{left:90px;width:900px;top:880px;background:#fff;border-radius:34px;box-shadow:0 20px 60px rgba(0,0,0,.09);padding:46px 40px 50px}
 #week h4{font-weight:300;font-size:30px;letter-spacing:8px;color:var(--mute);text-align:center}
-#days{display:flex;justify-content:space-between;margin-top:40px}
-.day{width:104px;height:150px;border-radius:24px;border:2px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font-size:28px;letter-spacing:2px}
+#days{display:flex;justify-content:space-between;margin-top:40px;gap:24px}
+.day{flex:1;height:150px;border-radius:24px;border:2px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font-size:28px;letter-spacing:2px}
 .day i{width:16px;height:16px;border-radius:50%;background:var(--pink);display:block}
 .ev{position:absolute;left:310px;top:860px;width:460px;background:#fff;border-radius:26px;box-shadow:0 20px 60px rgba(0,0,0,.14);overflow:hidden;transform-origin:50% 100%}
 .ev img{width:460px;height:430px;object-fit:cover;display:block}
@@ -107,7 +107,7 @@ body{font-family:M,sans-serif;font-weight:300;color:var(--ink);position:relative
     <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
     sale la agenda
   </div>
-  <div class="abs" id="week"><h4>AGENDA DE LA SEMANA</h4><div id="days"></div></div>
+  <div class="abs" id="week"><h4>AGENDA DEL FIN DE SEMANA</h4><div id="days"></div></div>
   <div id="evs"></div>
   <img class="thumb" id="th1" src="img/tour.jpg"><img class="thumb" id="th2" src="img/fun.jpg">
   <div class="abs" id="mas">y <span>mucho más</span>…</div>
@@ -141,10 +141,10 @@ const beat=t=>{const x=((t+MUSIC_OFF)/BEAT)%1;return Math.exp(-x*7);}  // golpe 
 const inBreak=t=>t+MUSIC_OFF>30.0&&t+MUSIC_OFF<30.95;
 
 // Datos
-const DAYS=['LUN','MAR','MIÉ','JUE','VIE','SÁB','DOM'];
+const DAYS=['VIERNES','SÁBADO','DOMINGO'];
 $('days').innerHTML=DAYS.map(d=>`<div class="day">${d}<i></i></div>`).join('');
 const dayEls=[...document.querySelectorAll('.day')];
-const EVS=[['hott','FIESTAS','Hott x Shura',w(7.76)],['cerati','RECITALES','Cronología Gustavo Cerati',w(8.4)],['dama','TEATRO','La Dama del Alba',w(9.28)]];
+const EVS=[['hott','FIESTAS','Hott x Shura',w(7.55)],['cerati','RECITALES','Cronología Gustavo Cerati',w(8.22)],['dama','TEATRO','La Dama del Alba',w(9.05)]];
 $('evs').innerHTML=EVS.map(([img,cat,h],i)=>`<div class="ev" id="ev${i}"><img src="img/${img}.jpg"><div class="tx"><span class="cat">${cat}</span><h3>${h}</h3></div></div>`).join('');
 const CARDS=[
   ['canasta','DELIVERY','A la Canasta','¿Ya pasaste a conocer la esquina más famosa de la ciudad?'],
@@ -204,14 +204,14 @@ window.render=function(t){
   $('toplogo').style.transform=`translateY(${(1-tl)*-30}px) scale(${1+bt*.04})`;
 
   // ── 3 · "Todos los viernes sale nuestra agenda…"  4.4–11.9
-  lines($('vie'),t,w(3.8),w(7.45));
-  const pi=back(p(t,w(4.6),w(5.1))), po=eio(p(t,w(7.4),w(7.75)));
+  lines($('vie'),t,w(3.75),w(7.25));
+  const pi=back(p(t,w(4.6),w(5.1))), po=eio(p(t,w(7.2),w(7.55)));
   vis($('pill'),cl(p(t,w(4.6),w(4.8)))*(1-po));
   $('pill').style.transform=`translateX(-50%) scale(${(.5+.5*pi)*(1+bt*.03)}) translateY(${-po*40}px)`;
-  const wi=eo(p(t,w(5.6),w(6.1))), wo=eio(p(t,w(7.45),w(7.8)));
+  const wi=eo(p(t,w(5.4),w(5.9))), wo=eio(p(t,w(7.25),w(7.6)));
   vis($('week'),wi*(1-wo));
   $('week').style.transform=`translateY(${(1-wi)*120 - wo*100}px) scale(${1-wo*.1})`;
-  dayEls.forEach((d,i)=>{const k=p(t,w(5.9)+i*.17,w(6.1)+i*.17);
+  dayEls.forEach((d,i)=>{const k=p(t,w(6.45)+i*.2,w(6.65)+i*.2);
     d.style.background=`color-mix(in srgb, #FDE3F3 ${k*100}%, #fff)`;d.style.borderColor=k>.5?'#F9B4DE':'#ECECEC';
     d.querySelector('i').style.transform=`scale(${back(k)})`;});
   // fiestas / recitales / teatro
@@ -224,10 +224,10 @@ window.render=function(t){
     el.style.zIndex=i;
     el.style.transform=`translate(${fx}px,${(1-k)*300 - eo2*120 + Math.sin(t*1.7+i)*6}px) rotate(${fr}deg) scale(${(.6+.4*k)*(i===2?1:.9)})`;
   });
-  const mi=back(p(t,w(10.2),w(10.6)));
-  vis($('mas'),cl(p(t,w(10.2),w(10.35)))*(1-eo2));
+  const mi=back(p(t,w(10.05),w(10.45)));
+  vis($('mas'),cl(p(t,w(10.05),w(10.2)))*(1-eo2));
   $('mas').style.transform=`translateX(-50%) scale(${.6+.4*mi})`;
-  [['th1',150,1530,w(10.3)],['th2',780,1530,w(10.45)]].forEach(([id,x,y,s])=>{
+  [['th1',150,1530,w(10.15)],['th2',780,1530,w(10.3)]].forEach(([id,x,y,s])=>{
     const k=back(p(t,s,s+.35)); const el=$(id);
     vis(el,cl(p(t,s,s+.1))*(1-eo2));
     el.style.left=x+'px';el.style.top=(y+Math.sin(t*2+x)*8)+'px';el.style.transform=`scale(${k})`;});
