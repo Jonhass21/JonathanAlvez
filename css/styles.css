@@ -1317,23 +1317,9 @@ select.campo__input option { background: var(--color-surface); color: var(--colo
 }
 
 /* --- Responsive ----------------------------------------------------------- */
+/* El menú pasa a desplegable antes que el resto del responsive: con cinco
+   enlaces ya no entra en una línea en pantallas intermedias. */
 @media (max-width: 900px) {
-  .services__grid { grid-template-columns: 1fr; gap: 48px; }
-  .scene { min-height: 380px; }
-}
-
-@media (max-width: 760px) {
-  :root { --gutter: 20px; }
-
-  html { scroll-padding-top: 76px; }
-
-  .section,
-  .section--tight,
-  .section--wide,
-  .section--hero,
-  .quote-section,
-  .contact { padding: 64px 0; }
-
   .nav {
     position: absolute;
     left: 0;
@@ -1358,6 +1344,24 @@ select.campo__input option { background: var(--color-surface); color: var(--colo
   }
   .nav .btn { margin-top: 14px; justify-content: center; }
   .nav-toggle { display: inline-flex; }
+}
+
+@media (max-width: 900px) {
+  .services__grid { grid-template-columns: 1fr; gap: 48px; }
+  .scene { min-height: 380px; }
+}
+
+@media (max-width: 760px) {
+  :root { --gutter: 20px; }
+
+  html { scroll-padding-top: 76px; }
+
+  .section,
+  .section--tight,
+  .section--wide,
+  .section--hero,
+  .quote-section,
+  .contact { padding: 64px 0; }
 
   .problem__claim,
   .method__head { position: static; }

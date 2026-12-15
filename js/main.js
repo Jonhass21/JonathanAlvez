@@ -139,7 +139,7 @@
     });
 
     // Al volver a desktop el menú no debe quedar colgado en estado abierto.
-    window.matchMedia('(min-width: 761px)').addEventListener('change', function (e) {
+    window.matchMedia('(min-width: 901px)').addEventListener('change', function (e) {
       if (e.matches) setOpen(false);
     });
   }
