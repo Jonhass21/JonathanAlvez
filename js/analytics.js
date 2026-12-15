@@ -69,6 +69,7 @@ var META_PIXEL_ID = '246183465150517'; // ID del Pixel de Meta, 15 o 16 dígitos
     cargado = true;
     cargarGA4();
     cargarMetaPixel();
+    if (document.querySelector('[data-evento-lead]')) medirDiagnostico();
   }
 
   /* --- Evento: clic a WhatsApp (la conversión real del sitio) ------------- */
@@ -92,6 +93,21 @@ var META_PIXEL_ID = '246183465150517'; // ID del Pixel de Meta, 15 o 16 dígitos
     if (!enlace) return;
     medirWhatsApp(enlace.closest('.site-footer') ? 'pie' : 'seccion-contacto');
   });
+
+  /* --- Evento: formulario de diagnóstico enviado -------------------------- */
+  // Se dispara en la página de gracias, a la que solo se llega tras enviar.
+  function medirDiagnostico() {
+    if (!cargado) return;
+    if (window.gtag) {
+      window.gtag('event', 'generate_lead', {
+        metodo: 'formulario',
+        ubicacion: 'diagnostico'
+      });
+    }
+    if (window.fbq) {
+      window.fbq('track', 'Lead', { content_name: 'diagnostico' });
+    }
+  }
 
   /* --- Banner de consentimiento ------------------------------------------- */
   var banner = document.getElementById('cookies');

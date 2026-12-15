@@ -9,6 +9,8 @@ lista para publicar en Netlify.
 index.html            Página principal
 404.html              Página de error
 privacidad.html       Política de privacidad
+diagnostico.html      Formulario de diagnóstico (Netlify Forms)
+gracias.html          Confirmación de envío
 css/styles.css        Todos los estilos (tokens, componentes, layout, responsive)
 js/main.js            Animaciones al scrollear, menú móvil, barra de progreso
 js/analytics.js       GA4 + Meta Pixel con consentimiento previo
@@ -93,6 +95,27 @@ Lo que **no** depende del sitio y define el ranking local:
 
 Pendientes de mayor impacto en el sitio: páginas propias por servicio (hoy todo
 vive en una sola URL) y contenido nuevo de forma sostenida.
+
+## Formulario de diagnóstico
+
+`diagnostico.html` usa **Netlify Forms**: no hay backend ni servicio externo.
+Netlify detecta el formulario al desplegar (por `data-netlify="true"` y el campo
+oculto `form-name`) y guarda los envíos en el panel del sitio.
+
+- **Dónde llegan:** Netlify → el sitio → *Forms* → `diagnostico`.
+- **Avisos por correo:** *Forms → Settings → Form notifications → Add
+  notification → Email notification*. Sin esto los envíos quedan guardados pero
+  nadie avisa.
+- **Límite del plan gratuito:** 100 envíos por mes.
+- **Anti-spam:** campo trampa (`sitio-web`) oculto por CSS y declarado con
+  `netlify-honeypot`. Los robots lo completan y Netlify descarta el envío.
+- **Al enviar** se redirige a `gracias.html`, que registra la conversión:
+  `generate_lead` en GA4 y `Lead` en Meta, siempre que el visitante haya
+  aceptado las cookies.
+- `gracias.html` lleva `noindex`: es una página de paso, no de entrada.
+
+Si el formulario no aparece en el panel después de desplegar, revisá que la
+detección de formularios esté activa en *Site configuration → Forms*.
 
 ## Medición: GA4 y Meta Pixel
 

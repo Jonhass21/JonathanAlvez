@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Diagnóstico para empresas — Jonathan Alvez</title>
+<meta name="description" content="Contame cómo está hoy el marketing de tu empresa. Con esta información preparo el diagnóstico antes de la primera conversación.">
+<meta name="theme-color" content="#14070a">
+<link rel="canonical" href="https://jonathanalvez.com/diagnostico.html">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="Jonathan Alvez">
+<meta property="og:url" content="https://jonathanalvez.com/diagnostico.html">
+<meta property="og:title" content="Diagnóstico para empresas — Jonathan Alvez">
+<meta property="og:description" content="Contame cómo está hoy el marketing de tu empresa y preparo el diagnóstico antes de la primera conversación.">
+<meta property="og:image" content="https://jonathanalvez.com/assets/img/og-image.jpg">
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html">Jonathan <em>Alvez</em></a>
+    <nav class="nav" aria-label="Navegación principal">
+      <a class="btn btn--secondary btn--compact" href="index.html">Volver al inicio</a>
+    </nav>
+  </div>
+</header>
+
+<main class="section form-page" id="contenido">
+  <div class="wrap form-page__wrap">
+
+    <p class="eyebrow">Diagnóstico inicial</p>
+    <h1 class="form-page__title">Contame cómo está hoy el marketing de tu empresa.</h1>
+    <p class="form-page__intro">
+      Con estas respuestas llego a la primera conversación sabiendo de qué hablamos, en lugar de usarla para
+      hacerte las preguntas básicas. Lleva unos minutos y no te compromete a nada.
+      Si preferís escribirme directo,
+      <a href="https://wa.me/5493764637951?text=Hola%20Jonathan%2C%20vengo%20de%20tu%20web.%20Quiero%20agendar%20el%20diagn%C3%B3stico%20para%20revisar%20los%20n%C3%BAmeros%20de%20mi%20negocio." target="_blank" rel="noopener">mandame un WhatsApp</a>.
+    </p>
+
+    <form class="form" name="diagnostico" method="POST" action="/gracias.html"
+          data-netlify="true" netlify-honeypot="sitio-web">
+      <input type="hidden" name="form-name" value="diagnostico">
+
+      <!-- Trampa anti-spam: invisible para personas, tentadora para los robots -->
+      <p class="form__trampa" aria-hidden="true">
+        <label>No completes este campo <input name="sitio-web" tabindex="-1" autocomplete="off"></label>
+      </p>
+
+      <!-- ─── La empresa ─────────────────────────────────────────── -->
+      <fieldset class="form__bloque">
+        <legend class="form__legend"><span class="form__paso">01</span> Tu empresa</legend>
+
+        <div class="form__fila">
+          <div class="campo">
+            <label class="campo__label" for="empresa">Nombre de la empresa <span class="campo__req" title="Obligatorio">*</span></label>
+            <input class="campo__input" type="text" id="empresa" name="Empresa" required autocomplete="organization">
+          </div>
+          <div class="campo">
+            <label class="campo__label" for="rubro">Rubro <span class="campo__req" title="Obligatorio">*</span></label>
+            <select class="campo__input" id="rubro" name="Rubro" required>
+              <option value="">Elegí una opción</option>
+              <option>Agropecuario</option>
+              <option>Industrial / manufactura</option>
+              <option>Forestal / maderero</option>
+              <option>Comercio / retail</option>
+              <option>Servicios profesionales</option>
+              <option>Construcción / inmobiliario</option>
+              <option>Turismo / gastronomía</option>
+              <option>Salud</option>
+              <option>Otro</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label class="campo__label" for="actividad">¿A qué se dedica y qué vende principalmente? <span class="campo__req" title="Obligatorio">*</span></label>
+          <textarea class="campo__input campo__input--area" id="actividad" name="Actividad y productos" rows="3" required
+                    placeholder="Productos o servicios principales, y cómo los vende hoy (local, distribuidores, representantes, venta directa…)"></textarea>
+        </div>
+
+        <div class="form__fila">
+          <div class="campo">
+            <label class="campo__label" for="clientes">¿A quién le vende? <span class="campo__req" title="Obligatorio">*</span></label>
+            <select class="campo__input" id="clientes" name="Tipo de cliente" required>
+              <option value="">Elegí una opción</option>
+              <option>A consumidor final</option>
+              <option>A otras empresas</option>
+              <option>A ambos</option>
+              <option>Al Estado / licitaciones</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label class="campo__label" for="zona">¿Dónde opera?</label>
+            <input class="campo__input" type="text" id="zona" name="Zona de operación"
+                   placeholder="Misiones, NEA, todo el país, exporta…">
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- ─── El marketing hoy ───────────────────────────────────── -->
+      <fieldset class="form__bloque">
+        <legend class="form__legend"><span class="form__paso">02</span> Cómo está hoy</legend>
+
+        <fieldset class="campo">
+          <legend class="campo__label">¿Por dónde llegan hoy los clientes? Marcá lo que corresponda.</legend>
+          <div class="opciones">
+            <label class="opcion"><input type="checkbox" name="Canales actuales" value="Recomendaciones"><span>Recomendaciones / boca en boca</span></label>
+            <label class="opcion"><input type="checkbox" name="Canales actuales" value="Vendedores"><span>Vendedores o representantes</span></label>
+            <label class="opcion"><input type="checkbox" name="Canales actuales" value="Redes sociales"><span>Redes sociales</span></label>
+            <label class="opcion"><input type="checkbox" name="Canales actuales" value="Publicidad paga"><span>Publicidad paga</span></label>
+            <label class="opcion"><input type="checkbox" name="Canales actuales" value="Web o Google"><span>Sitio web o búsquedas en Google</span></label>
+            <label class="opcion"><input type="checkbox" name="Canales actuales" value="Ferias y eventos"><span>Ferias y eventos del rubro</span></label>
+            <label class="opcion"><input type="checkbox" name="Canales actuales" value="Clientes historicos"><span>Clientes de siempre</span></label>
+          </div>
+        </fieldset>
+
+        <div class="campo">
+          <label class="campo__label" for="situacion">¿Cómo se maneja hoy el marketing? <span class="campo__req" title="Obligatorio">*</span></label>
+          <select class="campo__input" id="situacion" name="Situación del marketing" required>
+            <option value="">Elegí una opción</option>
+            <option>No hay nadie a cargo</option>
+            <option>Lo lleva alguien del equipo, entre otras tareas</option>
+            <option>Hay una persona dedicada</option>
+            <option>Hay un equipo interno de marketing</option>
+            <option>Lo lleva una agencia o un freelance externo</option>
+            <option>Mezcla de interno y externo</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label class="campo__label" for="objetivo">¿Cuál es el objetivo comercial de los próximos meses? <span class="campo__req" title="Obligatorio">*</span></label>
+          <textarea class="campo__input campo__input--area" id="objetivo" name="Objetivo comercial" rows="3" required
+                    placeholder="Vender más de una línea, entrar a una zona nueva, conseguir distribuidores, dejar de depender de pocos clientes…"></textarea>
+        </div>
+      </fieldset>
+
+      <!-- ─── Qué necesita ───────────────────────────────────────── -->
+      <fieldset class="form__bloque">
+        <legend class="form__legend"><span class="form__paso">03</span> En qué puedo ayudar</legend>
+
+        <fieldset class="campo">
+          <legend class="campo__label">¿Qué es lo que más te urge? Marcá lo que corresponda.</legend>
+          <div class="opciones">
+            <label class="opcion"><input type="checkbox" name="Áreas de interés" value="Oportunidades comerciales"><span>Generar oportunidades comerciales</span></label>
+            <label class="opcion"><input type="checkbox" name="Áreas de interés" value="Posicionamiento institucional"><span>Posicionamiento y comunicación institucional</span></label>
+            <label class="opcion"><input type="checkbox" name="Áreas de interés" value="Captación de clientes"><span>Captar nuevos clientes</span></label>
+            <label class="opcion"><input type="checkbox" name="Áreas de interés" value="Publicidad digital"><span>Publicidad digital</span></label>
+            <label class="opcion"><input type="checkbox" name="Áreas de interés" value="Organización y medición"><span>Ordenar y medir lo que ya se hace</span></label>
+            <label class="opcion"><input type="checkbox" name="Áreas de interés" value="No lo tengo claro"><span>Todavía no lo tengo claro</span></label>
+          </div>
+        </fieldset>
+
+        <div class="campo">
+          <label class="campo__label" for="contexto">¿Algo más que deba saber antes de hablar?</label>
+          <textarea class="campo__input campo__input--area" id="contexto" name="Contexto adicional" rows="3"
+                    placeholder="Lo que ya probaron y no funcionó, plazos, limitaciones internas…"></textarea>
+        </div>
+      </fieldset>
+
+      <!-- ─── Contacto ───────────────────────────────────────────── -->
+      <fieldset class="form__bloque">
+        <legend class="form__legend"><span class="form__paso">04</span> Para responderte</legend>
+
+        <div class="form__fila">
+          <div class="campo">
+            <label class="campo__label" for="nombre">Tu nombre <span class="campo__req" title="Obligatorio">*</span></label>
+            <input class="campo__input" type="text" id="nombre" name="Nombre" required autocomplete="name">
+          </div>
+          <div class="campo">
+            <label class="campo__label" for="rol">Tu rol en la empresa</label>
+            <input class="campo__input" type="text" id="rol" name="Rol" placeholder="Dueño, gerente, encargado de marketing…">
+          </div>
+        </div>
+
+        <div class="form__fila">
+          <div class="campo">
+            <label class="campo__label" for="email">Email <span class="campo__req" title="Obligatorio">*</span></label>
+            <input class="campo__input" type="email" id="email" name="Email" required autocomplete="email">
+          </div>
+          <div class="campo">
+            <label class="campo__label" for="telefono">WhatsApp <span class="campo__req" title="Obligatorio">*</span></label>
+            <input class="campo__input" type="tel" id="telefono" name="WhatsApp" required autocomplete="tel"
+                   placeholder="376 463 7951">
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="form__enviar">
+        <button class="btn btn--primary" type="submit">Enviar el diagnóstico</button>
+        <p class="form__nota">
+          Te respondo personalmente. Tus datos se usan solo para contactarte —
+          <a href="privacidad.html">cómo los trato</a>.
+        </p>
+      </div>
+    </form>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <a class="brand" href="index.html">Jonathan <em>Alvez</em></a>
+    <div class="site-footer__links">
+      <a href="https://www.instagram.com/jonathanalvez.mk/" target="_blank" rel="noopener">Instagram</a>
+      <a href="privacidad.html">Privacidad</a>
+    </div>
+    <span class="site-footer__copy">© 2026 Jonathan Alvez — Estratega digital en Misiones, Argentina</span>
+  </div>
+</footer>
+</body>
+</html>

@@ -967,6 +967,14 @@ a:hover { color: var(--color-accent-300); }
   color: var(--color-neutral-300);
 }
 
+.contact__nota {
+  max-width: 54ch;
+  margin-top: 26px;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--color-neutral-500);
+}
+
 /* --- Footer --------------------------------------------------------------- */
 .site-footer {
   padding: 40px 0;
@@ -1043,6 +1051,176 @@ a:hover { color: var(--color-accent-300); }
   .cookies__acciones .btn { flex: 1; }
 }
 
+/* --- Formulario de diagnóstico --------------------------------------------- */
+.form-page__wrap { max-width: 760px; margin-inline: auto; }
+.form-page__title {
+  margin: 16px 0 20px;
+  font-size: clamp(30px, 4.2vw, 44px);
+  max-width: 20ch;
+}
+.form-page__intro {
+  max-width: 62ch;
+  margin-bottom: 56px;
+  font-size: 16.5px;
+  line-height: 1.7;
+  color: var(--color-neutral-300);
+}
+
+.form__trampa { position: absolute; left: -9999px; opacity: 0; }
+
+.form__bloque {
+  margin: 0 0 44px;
+  padding: 0 0 8px;
+  border: 0;
+  border-top: 1px solid var(--color-divider);
+}
+.form__legend {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 26px 0 22px;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 19px;
+  color: var(--color-text);
+}
+.form__paso {
+  font-size: 15px;
+  color: var(--color-accent);
+}
+
+.form__fila {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0 24px;
+}
+
+.campo {
+  margin: 0 0 22px;
+  padding: 0;
+  border: 0;
+  min-width: 0; /* deja que los campos se achiquen dentro del grid */
+}
+.campo__label {
+  display: block;
+  margin-bottom: 8px;
+  padding: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--color-neutral-300);
+}
+.campo__req { color: var(--color-accent); }
+
+.campo__input {
+  /* el navegador dibuja sus propios controles; sin esto los pinta en claro */
+  color-scheme: dark;
+  width: 100%;
+  padding: 12px 14px;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--color-text);
+  background: rgba(243, 236, 228, 0.03);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-md);
+  transition: border-color 0.25s ease, background 0.25s ease;
+  appearance: none;
+}
+.campo__input::placeholder { color: var(--color-neutral-600); }
+.campo__input:hover { border-color: rgba(201, 162, 74, 0.35); }
+.campo__input:focus-visible {
+  border-color: var(--color-accent);
+  background: rgba(243, 236, 228, 0.05);
+  outline-offset: 1px;
+}
+.campo__input--area { resize: vertical; min-height: 92px; }
+
+/* La flecha del desplegable, dibujada para que no dependa del navegador */
+select.campo__input {
+  padding-right: 42px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--color-accent) 50%),
+                    linear-gradient(135deg, var(--color-accent) 50%, transparent 50%);
+  background-position: calc(100% - 20px) calc(50% + 2px), calc(100% - 14px) calc(50% + 2px);
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+select.campo__input option { background: var(--color-surface); color: var(--color-text); }
+
+.opciones {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2px 24px;
+}
+.opcion {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 9px 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--color-neutral-300);
+  cursor: pointer;
+}
+.opcion input {
+  color-scheme: dark;
+  flex: none;
+  width: 17px;
+  height: 17px;
+  margin: 2px 0 0;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+.opcion:hover { color: var(--color-text); }
+
+.form__enviar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 24px;
+  padding-top: 8px;
+}
+.form__enviar .btn { padding: 14px 28px; }
+.form__nota {
+  max-width: 40ch;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--color-neutral-500);
+}
+
+/* Solo marca en rojo lo que el visitante ya tocó y dejó inválido */
+.campo__input:user-invalid { border-color: var(--color-accent-2-400); }
+
+@media (max-width: 760px) {
+  .form-page__intro { margin-bottom: 36px; }
+  .form__bloque { margin-bottom: 32px; }
+  .form__enviar .btn { width: 100%; }
+}
+
+/* --- Página de gracias ------------------------------------------------------ */
+.gracias__wrap { max-width: 620px; margin-inline: auto; text-align: center; }
+.gracias__marca {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 62px;
+  height: 62px;
+  margin-bottom: 30px;
+  border: 1px solid var(--color-accent);
+  border-radius: 50%;
+  background: rgba(201, 162, 74, 0.12);
+  box-shadow: 0 0 26px rgba(201, 162, 74, 0.22);
+  color: var(--color-accent-300);
+}
+.gracias__titulo { margin-bottom: 20px; font-size: clamp(30px, 4.2vw, 44px); }
+.gracias__texto {
+  font-size: 16.5px;
+  line-height: 1.7;
+  color: var(--color-neutral-300);
+}
+.gracias__texto + .gracias__texto { margin-top: 14px; }
+.gracias .actions { justify-content: center; }
+
 /* --- Páginas legales -------------------------------------------------------- */
 .legal__wrap { max-width: 760px; margin-inline: auto; }
 .legal__title { margin: 16px 0 18px; font-size: clamp(32px, 4.4vw, 46px); }
@@ -1063,6 +1241,11 @@ a:hover { color: var(--color-accent-300); }
   color: var(--color-neutral-400);
 }
 .legal p + p { margin-top: 14px; }
+.legal h3 {
+  margin: 26px 0 10px;
+  font-size: 17px;
+  color: var(--color-text);
+}
 .legal__lista { margin: 14px 0 0; }
 .legal__lista li {
   position: relative;
