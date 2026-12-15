@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:M;font-weight:200;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-200-normal.woff2)}
+@font-face{font-family:M;font-weight:300;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-300-normal.woff2)}
+@font-face{font-family:M;font-weight:400;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-400-normal.woff2)}
+:root{
+  --pink:#F931AD; --pink-soft:#FDE3F3; --ink:#2A2A2A; --mute:#8A8A8A; --line:#ECECEC;
+  --c-eventos:#F931AD; --c-novedades:#4CB19A; --c-gastronomia:#9D3AE4; --violet-soft:#EFE2FC;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#fff}
+body{font-family:M,sans-serif;font-weight:300;color:var(--ink);position:relative}
+.abs{position:absolute}
+.blob{border-radius:50%;filter:blur(60px);opacity:.55}
+#toplogo{left:50%;width:440px;margin-left:-220px;top:150px}
+.msg{left:0;right:0;text-align:center;font-weight:200;line-height:1.2}
+.ln{display:block}
+.pk{color:var(--pink);font-weight:300}
+.vi{color:var(--c-gastronomia);font-weight:300}
+
+/* 1-2 · Buscador */
+#loc{left:0;right:0;top:740px;text-align:center;font-size:32px;color:var(--mute)}
+#loc b{font-weight:400;color:var(--ink)}
+#bar{left:70px;width:940px;height:132px;top:820px;border-radius:66px;background:#fff;
+  box-shadow:0 18px 50px rgba(249,49,173,.16);border:2px solid var(--line);
+  display:flex;align-items:center;padding:0 16px 0 46px}
+#q{font-size:40px;white-space:nowrap}
+#caret{display:inline-block;width:3px;height:48px;background:var(--pink);vertical-align:middle;margin-left:4px}
+#btn{margin-left:auto;width:100px;height:100px;border-radius:50%;background:var(--pink);display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 10px 26px rgba(249,49,173,.35)}
+#res{left:90px;width:900px;top:760px;border-radius:34px;padding:44px 46px;background:#fff;border:3px solid var(--pink);box-shadow:0 30px 90px rgba(249,49,173,.28)}
+.badge{display:inline-block;font-size:24px;letter-spacing:4px;color:#fff;background:var(--pink);border-radius:30px;padding:12px 26px;margin-bottom:24px}
+.site{display:flex;align-items:center;gap:22px}
+.fav{width:76px;height:76px;border-radius:50%;border:4px solid var(--pink);display:flex;align-items:center;justify-content:center;color:var(--pink);font-size:36px;letter-spacing:-2px;flex:none}
+.dom{font-size:32px;line-height:1.3}
+.dom small{display:block;font-size:26px;color:var(--mute)}
+.rt{font-size:56px;color:var(--pink);margin-top:26px}
+.rd{font-size:31px;color:#666;line-height:1.5;margin-top:14px}
+#cursor{width:64px;height:64px}
+#ring{width:140px;height:140px;border-radius:50%;border:4px solid var(--pink)}
+
+/* 3 · Agenda */
+#vie{top:440px;font-size:84px}
+#pill{left:50%;top:660px;transform-origin:50% 50%;white-space:nowrap;background:var(--pink);color:#fff;font-size:44px;font-weight:300;letter-spacing:1px;
+  padding:24px 52px;border-radius:70px;display:flex;align-items:center;gap:22px;box-shadow:0 18px 40px rgba(249,49,173,.3)}
+#week{left:90px;width:900px;top:880px;background:#fff;border-radius:34px;box-shadow:0 20px 60px rgba(0,0,0,.09);padding:46px 40px 50px}
+#week h4{font-weight:300;font-size:30px;letter-spacing:8px;color:var(--mute);text-align:center}
+#days{display:flex;justify-content:space-between;margin-top:40px}
+.day{width:104px;height:150px;border-radius:24px;border:2px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font-size:28px;letter-spacing:2px}
+.day i{width:16px;height:16px;border-radius:50%;background:var(--pink);display:block}
+.ev{position:absolute;left:310px;top:860px;width:460px;background:#fff;border-radius:26px;box-shadow:0 20px 60px rgba(0,0,0,.14);overflow:hidden;transform-origin:50% 100%}
+.ev img{width:460px;height:430px;object-fit:cover;display:block}
+.ev .tx{padding:30px 34px 36px}
+.ev .cat{display:inline-block;background:var(--pink);color:#fff;font-size:22px;letter-spacing:4px;padding:10px 22px;border-radius:24px}
+.ev h3{font-weight:300;font-size:34px;margin-top:18px;color:#273238}
+#mas{left:50%;top:1700px;white-space:nowrap;font-size:46px;font-weight:200;color:var(--ink)}
+#mas span{color:var(--pink);font-weight:300}
+.thumb{position:absolute;width:150px;height:150px;border-radius:50%;object-fit:cover;border:6px solid #fff;box-shadow:0 12px 30px rgba(0,0,0,.18)}
+
+/* 4 · Gastronomía */
+#comer{top:420px;font-size:80px}
+#gsec{left:0;right:0;top:430px;text-align:center;font-size:108px;font-weight:200;color:var(--c-gastronomia)}
+#chips{left:0;right:0;top:590px;display:flex;justify-content:center;gap:20px}
+.chip{font-size:32px;padding:16px 34px;border-radius:40px;border:2px solid #E4D2F7;color:var(--c-gastronomia)}
+#track{left:0;top:740px;display:flex;gap:40px}
+.card{width:640px;flex:none;background:#fff;border-radius:26px;box-shadow:0 16px 50px rgba(0,0,0,.09);overflow:hidden}
+.ph{position:relative;width:640px;height:420px}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.tag{position:absolute;right:22px;top:22px;height:62px;padding:0 32px;border-radius:31px;background:var(--c-gastronomia);color:#fff;font-size:26px;letter-spacing:2px;display:flex;align-items:center}
+.card .tx{padding:48px 50px 52px}
+.card h3{font-weight:300;font-size:50px;color:#1E1E1E}
+.card p{font-size:31px;line-height:1.6;color:#9A9A9A;margin-top:26px;height:100px;overflow:hidden}
+.card .more{margin-top:30px;padding-top:28px;border-top:2px solid #EEE;color:var(--c-gastronomia);font-size:27px;letter-spacing:3px;font-weight:400}
+
+/* 5-6 · Marca */
+#flash{inset:0;background:var(--pink)}
+#big{left:50%;width:860px;margin-left:-430px;top:600px}
+#vivi{top:960px;font-size:62px}
+#url{left:50%;top:1300px;white-space:nowrap;font-size:42px;letter-spacing:3px;color:#fff;background:var(--pink);padding:30px 64px;border-radius:80px;box-shadow:0 20px 50px rgba(249,49,173,.35)}
+#viernes{left:0;right:0;top:1470px;text-align:center;font-size:34px;color:var(--mute);font-weight:200}
+#viernes b{font-weight:300;color:var(--pink)}
+</style></head>
+<body>
+  <div class="abs blob" id="b1" style="width:700px;height:700px;background:var(--pink-soft);left:-260px;top:-200px"></div>
+  <div class="abs blob" id="b2" style="width:600px;height:600px;background:var(--violet-soft);right:-240px;bottom:-120px"></div>
+
+  <img class="abs" id="toplogo" src="logo.svg">
+
+  <!-- 1-2 · Buscador -->
+  <div class="abs" id="loc">⌂ <b>Posadas, Misiones</b></div>
+  <div class="abs" id="bar">
+    <div style="white-space:nowrap"><span id="q"></span><span id="caret"></span></div>
+    <div id="btn"><svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></div>
+  </div>
+  <div class="abs" id="res">
+    <div class="badge">PRIMER RESULTADO</div>
+    <div class="site"><div class="fav">Ag</div><div class="dom">agendateeventos.com<small>https://agendateeventos.com</small></div></div>
+    <div class="rt">Agendate eventos</div>
+    <div class="rd">La agenda de eventos, salidas y lugares para comer en Posadas.</div>
+  </div>
+  <div class="abs" id="ring"></div>
+  <svg class="abs" id="cursor" viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L10 19z" fill="#2A2A2A" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg>
+
+  <!-- 3 · Agenda -->
+  <div class="abs msg" id="vie"><span class="ln">Todos los <span class="pk">viernes</span></span></div>
+  <div class="abs" id="pill">
+    <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+    sale la agenda
+  </div>
+  <div class="abs" id="week"><h4>AGENDA DE LA SEMANA</h4><div id="days"></div></div>
+  <div id="evs"></div>
+  <img class="thumb" id="th1" src="img/tour.jpg"><img class="thumb" id="th2" src="img/fun.jpg">
+  <div class="abs" id="mas">y <span>mucho más</span>…</div>
+
+  <!-- 4 · Gastronomía -->
+  <div class="abs msg" id="comer"><span class="ln">¿Con ganas de</span><span class="ln">salir a <span class="vi">comer</span>?</span></div>
+  <div class="abs" id="gsec">Gastronomía</div>
+  <div class="abs" id="chips"><div class="chip">Restaurantes</div><div class="chip">Cafés</div><div class="chip">Bares</div></div>
+  <div class="abs" id="track"></div>
+
+  <!-- 5-6 · Marca -->
+  <div class="abs" id="flash"></div>
+  <img class="abs" id="big" src="logo.svg">
+  <div class="abs msg" id="vivi"><span class="ln">Todo lo que pasa en Posadas,</span><span class="ln">para que <span class="pk">vos lo vivas</span>.</span></div>
+  <div class="abs" id="url">agendateeventos.com</div>
+  <div class="abs" id="viernes">Agenda nueva <b>todos los viernes</b></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const p=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const lerp=(a,b,x)=>a+(b-a)*x;
+
+// Tiempos de la locución (ya desplazados +0.6 s) y grilla de la música
+const V=0.6, w=s=>s+V;
+const MUSIC_OFF=13.1, BEAT=0.4839;
+const beat=t=>{const x=((t+MUSIC_OFF)/BEAT)%1;return Math.exp(-x*7);}  // golpe en cada bombo
+const inBreak=t=>t+MUSIC_OFF>30.0&&t+MUSIC_OFF<30.95;
+
+// Datos
+const DAYS=['LUN','MAR','MIÉ','JUE','VIE','SÁB','DOM'];
+$('days').innerHTML=DAYS.map(d=>`<div class="day">${d}<i></i></div>`).join('');
+const dayEls=[...document.querySelectorAll('.day')];
+const EVS=[['hott','FIESTAS','Hott x Shura',w(7.76)],['cerati','RECITALES','Cronología Gustavo Cerati',w(8.4)],['dama','TEATRO','La Dama del Alba',w(9.28)]];
+$('evs').innerHTML=EVS.map(([img,cat,h],i)=>`<div class="ev" id="ev${i}"><img src="img/${img}.jpg"><div class="tx"><span class="cat">${cat}</span><h3>${h}</h3></div></div>`).join('');
+const CARDS=[
+  ['canasta','DELIVERY','A la Canasta','¿Ya pasaste a conocer la esquina más famosa de la ciudad?'],
+  ['tostado','CAFÉ','Tostado Café Club','La franquicia Tostado Café Club llegó a la ciudad, para que disfrutes del lado tostado…'],
+  ['qatar','','Qatar Resto Bar','Disfrutá de una experiencia única con una amplia carta que incluye desde comidas rápidas…'],
+  ['baguetteria','BAGUET','La Baguetteria','Vení a disfrutar de una propuesta gastronómica que combina panificados y cafetería…'],
+];
+$('track').innerHTML=CARDS.map(([img,tag,h,d])=>`<div class="card"><div class="ph"><img src="img/${img}.jpg">${tag?`<div class="tag">${tag}</div>`:''}</div>
+  <div class="tx"><h3>${h}</h3><p>${d}</p><div class="more">VER MÁS</div></div></div>`).join('');
+const cards=[...document.querySelectorAll('.card')], chips=[...document.querySelectorAll('.chip')];
+
+function lines(el,t,tin,tout){
+  [...el.querySelectorAll('.ln')].forEach((l,i)=>{
+    const k=eo(p(t,tin+i*.15,tin+i*.15+.5)), o=eio(p(t,tout+i*.05,tout+i*.05+.4));
+    l.style.opacity=k*(1-o);
+    l.style.transform=`translateY(${(1-k)*50 - o*60}px)`;
+    l.style.filter=`blur(${(1-k)*8+o*6}px)`;
+  });
+}
+const vis=(el,o)=>{el.style.opacity=o;el.style.visibility=o>0.001?'visible':'hidden';};
+
+window.render=function(t){
+  const bt=inBreak(t)?0:beat(t);
+  $('b1').style.transform=`translate(${Math.sin(t*.6)*40}px,${Math.cos(t*.5)*30}px) scale(${1+bt*.06})`;
+  $('b2').style.transform=`translate(${Math.cos(t*.5)*40}px,${Math.sin(t*.6)*30}px) scale(${1+bt*.06})`;
+
+  // ── 1 · "¿No sabés qué hacer este finde en Posadas?"  0–2.9
+  const bi=eo(p(t,0,.5)), up=eio(p(t,w(2.5),w(2.9)));
+  vis($('bar'),bi*(1-eio(p(t,w(3.75),w(4.0)))));
+  $('bar').style.top=lerp(820,500,up)+'px';
+  $('bar').style.transform=`translateY(${(1-bi)*40}px)`;
+  vis($('loc'),eo(p(t,.2,.7))*(1-up));
+  const Q='qué hacer este finde en posadas', n=Math.round(p(t,w(.1),w(2.1))*Q.length);
+  $('q').textContent=Q.slice(0,n);
+  $('caret').style.opacity=(t<w(2.2))?1:(Math.floor(t*2.5)%2?0:1);
+  // clic en la lupa sobre "Entrá"
+  const barTop=lerp(820,500,up), bx=70+940-16-50, by=barTop+66;
+  const press=Math.sin(p(t,w(1.95),w(2.25))*Math.PI);
+  $('btn').style.transform=`scale(${1-press*.14})`;
+  const cm=eio(p(t,w(1.45),w(1.95)));
+  $('cursor').style.left=lerp(800,bx-10,cm)+'px';
+  $('cursor').style.top=lerp(1350,by-10,cm)+'px';
+  $('cursor').style.transform=`scale(${1-press*.15})`;
+  vis($('cursor'),p(t,w(1.4),w(1.6))*(1-p(t,w(2.4),w(2.6))));
+  const click=p(t,w(2.0),w(2.45));
+  $('ring').style.left=(bx-70)+'px';$('ring').style.top=(by-70)+'px';
+  vis($('ring'),click>0&&click<1?(1-click):0);
+  $('ring').style.transform=`scale(${.5+click*.9})`;
+
+  // ── 2 · "Entrá a Agendate."  resultado 3.0–4.4, luego "entramos"
+  const ri=back(p(t,w(2.65),w(3.1))), rz=eio(p(t,w(3.75),w(4.2)));
+  vis($('res'),cl(p(t,w(2.65),w(2.9)))*(1-rz));
+  $('res').style.transform=`translateY(${(1-ri)*80}px) scale(${(.9+.1*ri)*(1+rz*.5)})`;
+  $('res').style.filter=`blur(${rz*10}px)`;
+  const tl=eo(p(t,w(3.9),w(4.4)));
+  vis($('toplogo'),tl*(1-eo(p(t,w(16.9),w(17.25)))));
+  $('toplogo').style.transform=`translateY(${(1-tl)*-30}px) scale(${1+bt*.04})`;
+
+  // ── 3 · "Todos los viernes sale nuestra agenda…"  4.4–11.9
+  lines($('vie'),t,w(3.8),w(7.45));
+  const pi=back(p(t,w(4.6),w(5.1))), po=eio(p(t,w(7.4),w(7.75)));
+  vis($('pill'),cl(p(t,w(4.6),w(4.8)))*(1-po));
+  $('pill').style.transform=`translateX(-50%) scale(${(.5+.5*pi)*(1+bt*.03)}) translateY(${-po*40}px)`;
+  const wi=eo(p(t,w(5.6),w(6.1))), wo=eio(p(t,w(7.45),w(7.8)));
+  vis($('week'),wi*(1-wo));
+  $('week').style.transform=`translateY(${(1-wi)*120 - wo*100}px) scale(${1-wo*.1})`;
+  dayEls.forEach((d,i)=>{const k=p(t,w(5.9)+i*.17,w(6.1)+i*.17);
+    d.style.background=`color-mix(in srgb, #FDE3F3 ${k*100}%, #fff)`;d.style.borderColor=k>.5?'#F9B4DE':'#ECECEC';
+    d.querySelector('i').style.transform=`scale(${back(k)})`;});
+  // fiestas / recitales / teatro
+  const FAN=[[-250,-8],[250,8],[0,0]], ORDER=[0,1,2];
+  const eo2=eio(p(t,w(11.0),w(11.4)));
+  EVS.forEach((e,i)=>{
+    const k=back(p(t,e[3]-.1,e[3]+.35)), [fx,fr]=FAN[i];
+    const el=$('ev'+i);
+    vis(el,cl(p(t,e[3]-.1,e[3]+.05))*(1-eo2));
+    el.style.zIndex=i;
+    el.style.transform=`translate(${fx}px,${(1-k)*300 - eo2*120 + Math.sin(t*1.7+i)*6}px) rotate(${fr}deg) scale(${(.6+.4*k)*(i===2?1:.9)})`;
+  });
+  const mi=back(p(t,w(10.2),w(10.6)));
+  vis($('mas'),cl(p(t,w(10.2),w(10.35)))*(1-eo2));
+  $('mas').style.transform=`translateX(-50%) scale(${.6+.4*mi})`;
+  [['th1',150,1530,w(10.3)],['th2',780,1530,w(10.45)]].forEach(([id,x,y,s])=>{
+    const k=back(p(t,s,s+.35)); const el=$(id);
+    vis(el,cl(p(t,s,s+.1))*(1-eo2));
+    el.style.left=x+'px';el.style.top=(y+Math.sin(t*2+x)*8)+'px';el.style.transform=`scale(${k})`;});
+
+  // ── 4 · "¿Con ganas de salir a comer?…"  11.9–17.8
+  lines($('comer'),t,w(11.3),w(12.45));
+  const gi=eo(p(t,w(12.6),w(13.1)));
+  vis($('gsec'),gi*(1-eio(p(t,w(16.7),w(17.1)))));
+  $('gsec').style.transform=`translateY(${(1-gi)*40}px) scale(${1+bt*.02})`;
+  const CH=[w(14.56),w(15.28),w(15.84)];
+  chips.forEach((c,i)=>{const k=eo(p(t,w(12.9)+i*.1,w(13.3)+i*.1)), on=p(t,CH[i]-.05,CH[i]+.15)*(1-p(t,(CH[i+1]||w(16.5))-.05,(CH[i+1]||w(16.5))+.15));
+    c.style.opacity=k*(1-eio(p(t,w(16.7),w(17.1))));c.style.transform=`translateY(${(1-k)*30}px) scale(${1+on*.08})`;
+    c.style.background=`color-mix(in srgb, #9D3AE4 ${on*100}%, #fff)`;c.style.color=on>.5?'#fff':'#9D3AE4';});
+  const enter=eo(p(t,w(12.9),w(13.6)));
+  let idx=eio(p(t,w(15.2),w(15.55)))+eio(p(t,w(15.8),w(16.15)))+eio(p(t,w(16.35),w(16.7)));
+  const gout=eio(p(t,w(16.75),w(17.15)));
+  const STEP=680, X0=220;
+  $('track').style.transform=`translateX(${X0 - idx*STEP + (1-enter)*800}px) translateY(${gout*80}px)`;
+  vis($('track'),enter*(1-gout));
+  cards.forEach((c,i)=>{const d=Math.abs(i-idx);c.style.transform=`scale(${1-cl(d)*.08})`;c.style.opacity=1-cl(d-.2)*.35;});
+
+  // ── 5 · "Agendate." en el drop (17.88)
+  const D=w(17.28);
+  const fl=p(t,D-.05,D+.45);
+  vis($('flash'),fl>0&&fl<1?Math.pow(1-fl,2)*.9:0);
+  const lk=back(p(t,D,D+.45));
+  vis($('big'),cl(p(t,D,D+.1)));
+  $('big').style.transform=`scale(${(.4+.6*lk)*(1+bt*.05)})`;
+  lines($('vivi'),t,w(17.9),99);
+
+  // ── 6 · "Visitá agendateeventos.com"
+  const ui=back(p(t,w(21.7),w(22.15)));
+  vis($('url'),cl(p(t,w(21.7),w(21.85))));
+  $('url').style.transform=`translateX(-50%) scale(${(.5+.5*ui)*(1+bt*.04)})`;
+  const vk=eo(p(t,w(22.6),w(23.2)));
+  vis($('viernes'),vk);$('viernes').style.transform=`translateY(${(1-vk)*30}px)`;
+};
+render(0);
+</script></body></html>
