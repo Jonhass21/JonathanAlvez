@@ -39,8 +39,10 @@ html,body{margin:0;background:#fff}
 <div class="a" id="end" style="left:0;top:0;width:1080px;height:1920px;display:none;background:#fff">
  <div class="a" style="left:-300px;top:200px;width:1680px;height:1680px;border-radius:50%;background:radial-gradient(circle,#e6edff 0%,rgba(230,237,255,.55) 40%,rgba(230,237,255,0) 70%)"></div>
  <svg class="a" id="gsv" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920"><g id="G"></g></svg>
- <div class="a T" id="endT" style="left:0;top:1010px;width:1080px;font-size:132px">Lumen Blu</div>
- <div class="a" id="endS" style="left:0;top:1200px;width:1080px;text-align:center;font:300 42px Mont;letter-spacing:.34em;padding-left:.34em;text-transform:uppercase;white-space:nowrap">Estudio creativo</div>
+ <div class="a T" id="endT" style="left:0;top:972px;width:1080px;font-size:132px">Lumen Blu</div>
+ <div class="a" id="endS" style="left:0;top:1146px;width:1080px;text-align:center;font:300 40px Mont;letter-spacing:.34em;padding-left:.34em;text-transform:uppercase;white-space:nowrap">Agencia creativa con IA</div>
+ <div class="a T blue" id="endH" style="left:0;top:1222px;width:1080px;font-size:66px">Hagamos brillar tu marca.</div>
+ <div class="a" id="endU" style="left:0;top:1346px;width:1080px;text-align:center;font:300 38px Mont;letter-spacing:.14em;white-space:nowrap">@lumenblu_agencia</div>
 </div>
 </div>
 <script>
@@ -82,8 +84,8 @@ function setText(t){let k=-1;TEXTS.forEach((x,i)=>{if(t>=x[0]&&t<x[1])k=i});
 function mkGhost(g){g.innerHTML=`<ellipse class="hh" cx="100" cy="125" rx="190" ry="190" fill="url(#gh)"/><use href="#gpath" fill="#1fdcff" opacity="0.75" filter="url(#blur14)"/><use href="#gpath" fill="url(#gg)"/><ellipse cx="70" cy="60" rx="85" ry="70" fill="url(#gsh)" clip-path="url(#gc)"/><circle class="e1" cx="72" cy="96" r="10" fill="#031236"/><circle class="e2" cx="128" cy="96" r="10" fill="#031236"/><path d="M82,122 Q100,140 118,122" fill="none" stroke="#031236" stroke-width="7" stroke-linecap="round"/>`}
 mkGhost($('G'));
 function ghost(t){const k=P(t,T7+0.1,T7+0.5),glow=eo(P(t,T7+0.35,T7+0.9));
- const s=1.7*(.85+.15*eob(P(t,T7,T7+0.5),2)),bob=Math.sin(t*3)*5;
- $('G').setAttribute('transform',`translate(540,${620+bob}) scale(${s}) translate(-100,-120)`);
+ const s=1.45*(.85+.15*eob(P(t,T7,T7+0.5),2)),bob=Math.sin(t*3)*5;
+ $('G').setAttribute('transform',`translate(540,${712+bob}) scale(${s}) translate(-100,-120)`);
  $('G').setAttribute('opacity',eo(P(t,T7,T7+0.25)));
  const ey=Math.max(.06,eo(k));[['e1',72],['e2',128]].forEach(([c,cx])=>$('G').querySelector('.'+c).setAttribute('transform',`translate(${cx},96) scale(1,${ey}) translate(${-cx},-96)`));
  $('G').querySelector('.hh').setAttribute('opacity',.25+.75*glow)}
@@ -196,7 +198,7 @@ function render(t){
  $('tag').style.display=end?'none':'block';
  setText(t);showSheet(t);showBub(t);update(t);
  const gd_=$('guides');if(t>=b(50)&&!end)showGuides(t);else gd_.innerHTML='';
- if(end){ghost(t);const e=eob(P(t,T7+0.35,T7+0.8),2);$('endT').style.opacity=clamp((t-T7-0.3)*6);$('endT').style.transform=`translateY(${(1-e)*30}px)`;$('endS').style.opacity=clamp((t-T7-0.6)*5)}
+ if(end){ghost(t);const e=eob(P(t,T7+0.25,T7+0.7),2);[['endT',.25],['endS',.45],['endH',.65],['endU',.85]].forEach(([id,d])=>{const u=clamp((t-T7-d)*7);$(id).style.opacity=u;$(id).style.transform=`translateY(${(1-eo(clamp((t-T7-d)*3)))*26}px)`})}
 }
 Promise.all([document.fonts.load('800 20px Sora'),document.fonts.load('300 20px Mont'),document.fonts.load('600 20px Mont'),document.fonts.load('900 20px Fraunces')]).then(()=>{window.__ready=true;render(0)});
 </script></body></html>

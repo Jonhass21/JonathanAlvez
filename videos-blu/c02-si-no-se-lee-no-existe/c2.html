@@ -52,8 +52,8 @@ html,body{margin:0;background:#fff}
  <svg class="a" id="ex" style="left:0;top:0" width="1080" height="1350" viewBox="0 0 1080 1350"></svg>
  <div class="a M" id="t3b" style="left:60px;top:960px;font-size:40px;line-height:1.38;white-space:normal;width:960px"></div>
  <svg class="a" id="gsv" style="left:0;top:0;pointer-events:none" width="1080" height="1350" viewBox="0 0 1080 1350"><g id="G"></g></svg>
- <div class="a T" id="sigT" style="left:440px;top:1120px;font-size:66px">Lumen Blu</div>
- <div class="a M" id="sigS" style="left:442px;top:1205px;font-size:40px;letter-spacing:.2em;text-transform:uppercase">Estudio creativo</div>
+ <div class="a T" id="sigT" style="left:400px;top:1100px;font-size:66px">Lumen Blu</div>
+ <div class="a M" id="sigS" style="left:0;top:1212px;width:1080px;text-align:center;font-size:40px;letter-spacing:.2em;padding-left:.2em;text-transform:uppercase">Agencia creativa con IA</div>
 </div>
 
 <!-- riel de contraste continuo entre slides -->
@@ -192,7 +192,7 @@ function slide3(t){
   c.ul.setAttribute('stroke-dashoffset',220*(1-f));c.cap.setAttribute('fill',f>.5?'#2f5bff':'#031236')});
  // cierre con fantasmita
  const s=P(t,4.4,5.0),k=eo(P(t,4.55,4.95)),glow=eo(P(t,4.8,5.5)),G=$('G');
- G.setAttribute('transform',`translate(370,1180) scale(${.62*(.85+.15*eob(s,2))}) translate(-100,-120)`);G.setAttribute('opacity',eo(s));
+ G.setAttribute('transform',`translate(330,1146) scale(${.46*(.85+.15*eob(s,2))}) translate(-100,-120)`);G.setAttribute('opacity',eo(s));
  [['e1',72],['e2',128]].forEach(([c,cx])=>G.querySelector('.'+c).setAttribute('transform',`translate(${cx},96) scale(1,${Math.max(.06,k)}) translate(${-cx},-96)`));
  G.querySelector('.hh').setAttribute('opacity',.25+.75*glow);
  $('sigT').style.opacity=clamp((t-4.7)*6);$('sigS').style.opacity=clamp((t-4.95)*6);

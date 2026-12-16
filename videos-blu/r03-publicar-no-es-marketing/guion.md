@@ -4,7 +4,7 @@ Guion propuesto por Jona (reemplaza al del plan editorial). Voz: Mauricio (eleve
 Voz:
 Mito: publicar todos los días significa hacer marketing. Realidad: publicar es solamente una parte de la estrategia. Antes hay preguntas que tu marca necesita responder. ¿A quién querés llegar? ¿Qué problema resolvés? ¿Por qué deberían elegirte? ¿Dónde busca soluciones tu cliente? Publicar es lo que se ve. La estrategia es todo lo que lo sostiene.
 
-Pantalla: ¿Publicar todos los días es hacer marketing? → Publicar es solo una parte. → Lo que no se ve. → 4 conceptos con íconos (diana, bombilla, estrella, lupa) → Publicar es lo que se ve. / La estrategia es todo lo que lo sostiene. → cierre: fantasmita + Lumen Blu + Estudio creativo.
+Pantalla: ¿Publicar todos los días es hacer marketing? → Publicar es solo una parte. → Lo que no se ve. → 4 conceptos con íconos (diana, bombilla, estrella, lupa) → Publicar es lo que se ve. / La estrategia es todo lo que lo sostiene. → cierre: fantasmita + Lumen Blu + Agencia creativa con IA + Hagamos brillar tu marca + @lumenblu_agencia.
 
 Copy (basado en el plan editorial):
 Publicar todos los días es actividad. Marketing es otra cosa.

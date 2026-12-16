@@ -3,7 +3,7 @@ Fuente: plan editorial de 14 contenidos. Sin voz. Etiqueta "Ejemplo ilustrativo"
 
 Slide 1: ¿Leíste esto rápido? (gris claro sobre celeste pálido) · Abajo, en azul noche: Si te costó, a tu cliente también.
 Slide 2: Contraste es la diferencia entre el texto y su fondo. · Las pautas de accesibilidad web (WCAG) recomiendan una relación mínima de 4,5 a 1 para texto común. (Fuente: WCAG 2.1, criterio 1.4.3, nivel AA)
-Slide 3: Tres arreglos simples: oscurecé el fondo · aclará el texto · poné una banda detrás. · Antes de publicar, mirá tu pieza en el celular con poco brillo. Cierre: fantasmita + Lumen Blu + Estudio creativo.
+Slide 3: Tres arreglos simples: oscurecé el fondo · aclará el texto · poné una banda detrás. · Antes de publicar, mirá tu pieza en el celular con poco brillo. Cierre: fantasmita + Lumen Blu + Agencia creativa con IA + Hagamos brillar tu marca + @lumenblu_agencia.
 
 CTA final: Revisá tu último post con el brillo al mínimo.
 
