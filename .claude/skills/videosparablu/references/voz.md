@@ -18,4 +18,4 @@ Base: sección 1 y 6 del manual. Tono **cercano, directo, comercial, sin tecnici
 Voz Mauricio (`jIgvw3W75cbd6IP0JYwL`, con i mayúscula en "jIgvw"), `eleven_v4`, comercial, cálida, acento argentino, que venda. Pedir 1 toma salvo que el usuario quiera comparar.
 
 ## Contacto
-El Instagram real de Lumen Blu está **pendiente** (`@lumenblu` es un marcador). Preguntar el contacto al usuario antes de poner uno en pantalla o decirlo en la voz.
+El Instagram real de Lumen Blu está **pendiente** (el usuario real es `@lumenblu_agencia`). Preguntar el contacto al usuario antes de poner uno en pantalla o decirlo en la voz.

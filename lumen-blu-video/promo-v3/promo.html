@@ -440,7 +440,7 @@ function sc8(t,lt){
 
 /* ---------- ESCENA 9: cierre ---------- */
 const s9w=words($('s9w'),'Lumen Blu');const s9t=$('s9t');s9t.innerHTML=[...'AGENCIA CREATIVA CON IA'].map(c=>c===' '?'<span class="w" style="width:.5em"></span>':'<span class="w">'+c+'</span>').join('');const s9tc=[...s9t.children];
-$('s9c').innerHTML='<span class="w">Hagamos brillar tu marca.</span>';$('s9h').innerHTML='<span class="w">@lumenblu_aencia</span>';
+$('s9c').innerHTML='<span class="w">Hagamos brillar tu marca.</span>';$('s9h').innerHTML='<span class="w">@lumenblu_agencia</span>';
 function sc9(t,lt){
  [...$('s9w').children].forEach((s,i)=>{const e=eob(P(lt,0.2+i*0.05,0.2+i*0.05+0.5),2);s.style.opacity=clamp((lt-0.2-i*0.05)*14);s.style.transform=`translateY(${(1-e)*60}px)`});
  s9tc.forEach((c,i)=>{const e=eo(P(lt,0.7+i*0.03,0.7+i*0.03+0.35));c.style.opacity=clamp(e*1.5);c.style.transform=`translateY(${(1-e)*20}px)`});
