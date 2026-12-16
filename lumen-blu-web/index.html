@@ -3,189 +3,303 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lumen Blu · Agencia creativa con IA · Packs de videos</title>
-<meta name="claude:search" content="Landing page de una agencia creativa con IA que presenta dos packs de videos animados: 3 videos por $30.000 y 8 videos por $60.000. Tiene una portada con video animado, tres pasos de trabajo, tarjetas de precios y botones de contacto por WhatsApp. Estilo oscuro con azules y cian luminosos y un fantasmita como mascota.">
-<meta name="description" content="Packs de videos animados con IA para tu negocio. Pack de 3 videos $30.000 y pack de 8 videos $60.000. Lumen Blu, agencia creativa con IA.">
-<meta property="og:title" content="Lumen Blu · Packs de videos con IA">
-<meta property="og:description" content="Pack de 3 videos $30.000 · Pack de 8 videos $60.000.">
-<meta property="og:image" content="media/hero-poster.png">
-<style>
-@font-face{font-family:JK;font-weight:500;font-display:swap;src:url(fonts/plus-jakarta-sans-latin-500-normal.woff2) format('woff2')}
-@font-face{font-family:JK;font-weight:700;font-display:swap;src:url(fonts/plus-jakarta-sans-latin-700-normal.woff2) format('woff2')}
-@font-face{font-family:JK;font-weight:800;font-display:swap;src:url(fonts/plus-jakarta-sans-latin-800-normal.woff2) format('woff2')}
-@font-face{font-family:MT;font-weight:300;font-display:swap;src:url(fonts/montserrat-latin-300-normal.woff2) format('woff2')}
-@font-face{font-family:MT;font-weight:400;font-display:swap;src:url(fonts/montserrat-latin-400-normal.woff2) format('woff2')}
-:root{--bg:#060B1F;--bg2:#0A1330;--ink:#fff;--mut:rgba(255,255,255,.74);--cy:#19D8FF;--bl:#2F5BFF;--line:rgba(255,255,255,.12)}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:JK,system-ui,sans-serif;font-weight:500;line-height:1.55;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
-.eyebrow{font-family:MT,sans-serif;font-weight:400;font-size:13px;letter-spacing:.38em;text-transform:uppercase;color:var(--cy);margin:0 0 18px}
-.grad{background:linear-gradient(100deg,#7DF9FF,#19D8FF 45%,#5B86FF);-webkit-background-clip:text;background-clip:text;color:transparent}
-/* nav */
-nav{position:sticky;top:0;z-index:20;background:rgba(6,11,31,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;font-size:22px;letter-spacing:-.02em}
-.brand svg{width:30px;height:36px;filter:drop-shadow(0 0 10px rgba(25,216,255,.6))}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 26px;border-radius:999px;font:800 16px JK,sans-serif;text-decoration:none;border:1px solid transparent;transition:transform .2s,box-shadow .2s}
-.btn.p{background:linear-gradient(120deg,#19D8FF,#2F5BFF);color:#fff;box-shadow:0 8px 30px rgba(25,216,255,.28)}
-.btn.p:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(25,216,255,.42)}
-.btn.g{border-color:rgba(255,255,255,.3);color:#fff}
-.btn.g:hover{border-color:var(--cy);color:var(--cy)}
-.btn:focus-visible,a:focus-visible{outline:3px solid #7DF9FF;outline-offset:3px}
-/* hero */
-.hero{position:relative;overflow:hidden;padding:72px 0 96px}
-.hero:before{content:"";position:absolute;left:50%;top:-220px;width:1100px;height:1100px;transform:translateX(-50%);background:radial-gradient(circle,rgba(25,216,255,.2),rgba(47,91,255,.08) 45%,transparent 70%);pointer-events:none}
-.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
-.hero h1{font-size:clamp(40px,5.4vw,68px)}
-.hero p.lead{font-size:20px;color:var(--mut);max-width:520px;margin:24px 0 34px}
-.cta{display:flex;flex-wrap:wrap;gap:14px}
-.price-hint{margin-top:26px;font-family:MT,sans-serif;font-weight:300;font-size:15px;letter-spacing:.06em;color:var(--mut)}
-.price-hint b{color:#fff;font-family:JK;font-weight:800}
-.screen{border-radius:22px;overflow:hidden;border:1px solid rgba(25,216,255,.35);box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 80px rgba(25,216,255,.18);background:#060B1F;aspect-ratio:16/9}
-.screen video{display:block;width:100%;height:100%;object-fit:cover}
-/* sections */
-section{padding:92px 0}
-.head{max-width:640px;margin-bottom:52px}
-.head h2{font-size:clamp(32px,4vw,46px)}
-.head p{color:var(--mut);font-size:18px;margin:18px 0 0}
-.alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:0;padding:0;list-style:none;counter-reset:s}
-.steps li{counter-increment:s;padding:30px;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.03)}
-.steps li:before{content:"0" counter(s);display:block;font:800 15px JK;letter-spacing:.2em;color:var(--cy);margin-bottom:22px}
-.steps h3{font-size:23px;margin-bottom:10px}
-.steps p{margin:0;color:var(--mut)}
-/* packs */
-.packs{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;align-items:stretch}
-.card{position:relative;display:flex;flex-direction:column;padding:40px;border-radius:26px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02))}
-.card.hot{border-color:rgba(25,216,255,.55);background:linear-gradient(160deg,rgba(25,216,255,.14),rgba(47,91,255,.1));box-shadow:0 0 70px rgba(25,216,255,.16)}
-.tag{position:absolute;top:-14px;right:32px;padding:7px 16px;border-radius:999px;background:linear-gradient(120deg,#19D8FF,#2F5BFF);font:800 13px JK;letter-spacing:.04em}
-.card .n{font-family:MT,sans-serif;font-weight:400;font-size:13px;letter-spacing:.34em;text-transform:uppercase;color:var(--cy)}
-.card h3{font-size:34px;margin:12px 0 4px}
-.card .sub{color:var(--mut);margin:0 0 26px}
-.price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-.price strong{font:800 60px/1 JK;letter-spacing:-.03em}
-.price span{font-family:MT,sans-serif;font-weight:300;color:var(--mut)}
-.each{margin:10px 0 28px;font-family:MT,sans-serif;font-weight:400;font-size:15px;color:#fff}
-.each em{font-style:normal;color:var(--cy)}
-.card ul{list-style:none;margin:0 0 34px;padding:0;display:grid;gap:14px;flex:1}
-.card li{display:flex;gap:12px;color:var(--mut)}
-.card li svg{flex:none;width:22px;height:22px;margin-top:2px}
-.card .btn{width:100%}
-.note{margin-top:28px;text-align:center;font-family:MT,sans-serif;font-weight:300;color:var(--mut);font-size:15px}
-/* final */
-.final{text-align:center;position:relative;overflow:hidden}
-.final:before{content:"";position:absolute;left:50%;top:50%;width:900px;height:900px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(25,216,255,.16),transparent 65%);pointer-events:none}
-.final .wrap{position:relative}
-.final svg.gh{width:84px;height:100px;filter:drop-shadow(0 0 28px rgba(25,216,255,.7));margin-bottom:26px;animation:fl 4s ease-in-out infinite}
-.final h2{font-size:clamp(34px,5vw,56px);max-width:720px;margin:0 auto 20px}
-.final p{color:var(--mut);font-size:19px;max-width:520px;margin:0 auto 34px}
-.final .cta{justify-content:center}
-footer{border-top:1px solid var(--line);padding:34px 0;color:var(--mut);font-family:MT,sans-serif;font-weight:300;font-size:14px;letter-spacing:.05em}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-@keyframes fl{50%{transform:translateY(-10px)}}
-.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
-.rv.in{opacity:1;transform:none}
-@media(max-width:860px){
- .hero .wrap{grid-template-columns:1fr;gap:40px}
- .steps,.packs{grid-template-columns:1fr}
- section{padding:68px 0}.hero{padding:48px 0 68px}
- .card{padding:32px 26px}.price strong{font-size:50px}
- nav .btn{min-height:42px;padding:0 18px;font-size:14px}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.final svg.gh{animation:none}}
-</style>
+<title>Lumen Blu | Videos Publicitarios y Motion Graphics con IA</title>
+<meta name="claude:search" content="Sitio de Lumen Blu, estudio creativo de videos publicitarios, motion graphics y contenido para redes hecho con inteligencia artificial. Tiene un showreel en la portada, una galería de trabajos con reproductor, cuatro servicios con ilustraciones animadas, los pasos de trabajo, dos packs de videos (3 por $30.000 y 8 por $60.000), preguntas frecuentes y contacto por WhatsApp. Estilo oscuro azul noche con acentos cian.">
+<meta name="description" content="Estudio creativo especializado en videos publicitarios, motion graphics y contenido audiovisual con inteligencia artificial. Potenciá la comunicación de tu marca.">
+<meta name="theme-color" content="#060B1F">
+<link rel="canonical" href="https://jonhass21.github.io/JonathanAlvez/lumen-blu-web/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="Lumen Blu">
+<meta property="og:title" content="Lumen Blu | Videos Publicitarios y Motion Graphics con IA">
+<meta property="og:description" content="Videos publicitarios, motion graphics y contenido para redes con inteligencia artificial. Packs desde $30.000.">
+<meta property="og:url" content="https://jonhass21.github.io/JonathanAlvez/lumen-blu-web/">
+<meta property="og:image" content="https://jonhass21.github.io/JonathanAlvez/lumen-blu-web/media/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo de Lumen Blu, agencia creativa con IA">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/plus-jakarta-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="media/hero-poster.jpg" as="image">
+<link rel="stylesheet" href="css/styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Lumen Blu","description":"Estudio creativo de videos publicitarios, motion graphics y contenido audiovisual con inteligencia artificial.","areaServed":"AR","address":{"@type":"PostalAddress","addressLocality":"Posadas","addressRegion":"Misiones","addressCountry":"AR"},"makesOffer":[{"@type":"Offer","name":"Pack 3 videos","price":"30000","priceCurrency":"ARS"},{"@type":"Offer","name":"Pack 8 videos","price":"60000","priceCurrency":"ARS"}]}
+</script>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
  <linearGradient id="gg" x1="0.1" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#7DF9FF"/><stop offset=".45" stop-color="#19D8FF"/><stop offset="1" stop-color="#2F5BFF"/></linearGradient>
  <symbol id="ghost" viewBox="10 10 180 220"><path d="M20,100 C20,56 56,20 100,20 C144,20 180,56 180,100 L180,196 C180,214 166,224 148,216 C126,206 112,190 90,196 C70,202 52,222 34,214 C24,210 20,204 20,196 Z" fill="url(#gg)"/><circle cx="72" cy="96" r="10" fill="#031236"/><circle cx="128" cy="96" r="10" fill="#031236"/><path d="M82,122 Q100,140 118,122" fill="none" stroke="#031236" stroke-width="7" stroke-linecap="round"/></symbol>
- <symbol id="ck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="rgba(25,216,255,.16)"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#19D8FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
- <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.200 5.200 5.200 0 0 0 1.100 2.800 11.900 11.900 0 0 0 4.600 4.100c1.700.7 2.400.800 3.200.700a2.700 2.700 0 0 0 1.800-1.300 2.200 2.200 0 0 0 .2-1.300c-.1-.1-.3-.2-.5-.3z"/></symbol>
+ <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.200 5.200 0 0 0 1.1 2.800 11.900 11.900 0 0 0 4.600 4.100c1.700.7 2.400.8 3.200.7a2.700 2.700 0 0 0 1.800-1.300 2.200 2.200 0 0 0 .2-1.300c-.1-.1-.3-.2-.5-.3z"/></symbol>
+ <symbol id="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </defs></svg>
 
-<nav><div class="wrap">
- <a class="brand" href="#top" aria-label="Lumen Blu, inicio"><svg aria-hidden="true"><use href="#ghost"/></svg>Lumen Blu</a>
- <a class="btn p" href="#packs">Ver packs</a>
-</div></nav>
+<!-- ============ NAVEGACIÓN ============ -->
+<header class="nav" id="top">
+ <div class="wrap nav-in">
+  <a class="brand" href="#top" aria-label="Lumen Blu, ir al inicio"><svg class="brand-g" aria-hidden="true"><use href="#ghost"/></svg><span>Lumen Blu</span></a>
+  <nav id="menu" class="menu" aria-label="Principal">
+   <a href="#trabajos">Trabajos</a>
+   <a href="#servicios">Servicios</a>
+   <a href="#proceso">Proceso</a>
+   <a href="#packs">Packs</a>
+   <a href="#faq">Preguntas</a>
+   <a class="btn p menu-wa" href="https://wa.me/5493764637951" data-wa="general" target="_blank" rel="noopener"><svg width="20" height="20" aria-hidden="true"><use href="#wa"/></svg>Cotizar por WhatsApp</a>
+  </nav>
+  <a class="btn p sm nav-cta" href="https://wa.me/5493764637951" data-wa="general" target="_blank" rel="noopener"><svg width="18" height="18" aria-hidden="true"><use href="#wa"/></svg><span>Cotizar</span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><i></i><i></i></button>
+ </div>
+</header>
 
-<header class="hero" id="top"><div class="wrap">
- <div>
-  <p class="eyebrow">Agencia creativa con IA</p>
-  <h1>Videos que <span class="grad">iluminan</span> tu marca.</h1>
-  <p class="lead">Creamos videos animados con inteligencia artificial para que tu negocio tenga presencia todas las semanas, sin vueltas ni complicaciones.</p>
-  <div class="cta">
-   <a class="btn p" href="#packs">Ver los packs</a>
-   <a class="btn g" href="https://wa.me/5493764637951?text=Hola%21%20Quiero%20saber%20m%C3%A1s%20sobre%20los%20packs%20de%20videos%20de%20Lumen%20Blu" target="_blank" rel="noopener">Hablemos por WhatsApp</a>
+<main id="contenido">
+
+<!-- ============ HERO ============ -->
+<section class="hero" aria-labelledby="h-hero">
+ <div class="wrap hero-in">
+  <div class="hero-copy">
+   <p class="eyebrow">Estudio creativo · Videos con IA</p>
+   <h1 id="h-hero">Videos creativos para marcas que quieren <span class="acc">destacar.</span></h1>
+   <p class="lead">Desarrollamos videos publicitarios, motion graphics y contenido animado con inteligencia artificial para que tu negocio comunique mejor y tenga presencia en redes sociales.</p>
+   <div class="cta">
+    <a class="btn p" href="#trabajos">Ver nuestros trabajos <svg width="18" height="18" aria-hidden="true"><use href="#arrow"/></svg></a>
+    <a class="btn g" href="https://wa.me/5493764637951" data-wa="general" target="_blank" rel="noopener"><svg width="18" height="18" aria-hidden="true"><use href="#wa"/></svg>Cotizar por WhatsApp</a>
+   </div>
+   <a class="hint" href="#packs"><span>Packs desde</span> <b>$30.000</b><svg width="16" height="16" aria-hidden="true"><use href="#arrow"/></svg></a>
   </div>
-  <p class="price-hint">Packs desde <b>$30.000</b></p>
+
+  <figure class="reel" data-reel data-orientation="horizontal">
+   <div class="reel-frame">
+    <video muted playsinline autoplay loop preload="metadata" poster="media/hero-poster.jpg" src="media/hero.mp4" width="1920" height="1080" aria-label="Showreel de Lumen Blu"></video>
+    <div class="reel-load" aria-hidden="true"></div>
+    <button class="reel-toggle" type="button" aria-label="Pausar showreel"><svg class="i-pause" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg><svg class="i-play" width="18" height="18" aria-hidden="true"><use href="#play"/></svg></button>
+    <div class="reel-dots" aria-hidden="true"></div>
+   </div>
+   <figcaption><span class="rec" aria-hidden="true"></span>Showreel · <span data-reel-title>Animación de identidad de Lumen Blu</span></figcaption>
+  </figure>
  </div>
- <div class="screen">
-  <video autoplay muted loop playsinline poster="media/hero-poster.png" aria-label="Animación del logo de Lumen Blu"><source src="media/hero.mp4" type="video/mp4"></video>
+</section>
+
+<!-- ============ PORTFOLIO ============ -->
+<section id="trabajos" class="sec" aria-labelledby="h-trabajos">
+ <div class="wrap">
+  <header class="head rv">
+   <p class="eyebrow">Nuestros trabajos</p>
+   <h2 id="h-trabajos">Creatividad que se mueve.</h2>
+   <p>Explorá algunas de las posibilidades que podemos desarrollar para tu marca.</p>
+  </header>
+  <div class="filters rv" role="group" aria-label="Filtrar trabajos por categoría" data-filters></div>
+  <div class="gallery" data-gallery aria-live="polite"></div>
+  <noscript><p class="note">Activá JavaScript para ver la galería de trabajos.</p></noscript>
+  <div class="gallery-cta rv">
+   <p>¿Tenés una idea en mente? Contanos y la desarrollamos.</p>
+   <a class="btn g" href="https://wa.me/5493764637951" data-wa="custom" target="_blank" rel="noopener">Consultar un proyecto <svg width="18" height="18" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </div>
  </div>
-</div></header>
+</section>
 
-<section class="alt" id="como"><div class="wrap">
- <div class="head rv"><p class="eyebrow">Cómo trabajamos</p><h2>Simple, de principio a fin.</h2><p>Vos nos contás tu negocio; nosotros nos ocupamos del resto.</p></div>
- <ol class="steps">
-  <li class="rv"><h3>Nos contás</h3><p>Qué vendés, a quién le hablás y qué querés comunicar. Con eso armamos la idea.</p></li>
-  <li class="rv"><h3>Creamos con IA</h3><p>Diseñamos guion, imágenes y animación con herramientas de IA, con tus colores y tu estilo.</p></li>
-  <li class="rv"><h3>Publicás</h3><p>Recibís tus videos listos para subir a Reels, Historias y TikTok.</p></li>
- </ol>
-</div></section>
+<!-- ============ SERVICIOS ============ -->
+<section id="servicios" class="sec line" aria-labelledby="h-serv">
+ <div class="wrap">
+  <header class="head rv">
+   <p class="eyebrow">Qué hacemos</p>
+   <h2 id="h-serv">Cuatro formas de mover tu marca.</h2>
+   <p>Elegí lo que necesitás o combinalo en un mismo proyecto.</p>
+  </header>
+  <div class="services">
 
-<section id="packs"><div class="wrap">
- <div class="head rv"><p class="eyebrow">Nuestros packs</p><h2>Elegí cuántos videos necesitás.</h2><p>Dos packs, precios claros. Cuantos más videos, menos pagás por cada uno.</p></div>
- <div class="packs">
-  <article class="card rv">
-   <span class="n">Para arrancar</span>
-   <h3>Pack 3 videos</h3>
-   <p class="sub">Ideal para probar y mostrar tu marca en movimiento.</p>
-   <div class="price"><strong>$30.000</strong><span>pago único</span></div>
-   <p class="each"><em>$10.000</em> por video</p>
-   <ul>
-    <li><svg aria-hidden="true"><use href="#ck"/></svg>3 videos animados con IA</li>
-    <li><svg aria-hidden="true"><use href="#ck"/></svg>Adaptados a tu marca: colores, logo y estilo</li>
-    <li><svg aria-hidden="true"><use href="#ck"/></svg>Listos para Reels, Historias y TikTok</li>
-   </ul>
-   <a class="btn g" href="https://wa.me/5493764637951?text=Hola%21%20Quiero%20el%20Pack%20de%203%20videos%20%28%2430.000%29" target="_blank" rel="noopener">Quiero el pack de 3</a>
-  </article>
-  <article class="card hot rv">
-   <span class="tag">Más conveniente</span>
-   <span class="n">Para sostener tu contenido</span>
-   <h3>Pack 8 videos</h3>
-   <p class="sub">Presencia constante en redes con un precio por video más bajo.</p>
-   <div class="price"><strong>$60.000</strong><span>pago único</span></div>
-   <p class="each"><em>$7.500</em> por video · <em>25% menos</em> que en el pack de 3</p>
-   <ul>
-    <li><svg aria-hidden="true"><use href="#ck"/></svg>8 videos animados con IA</li>
-    <li><svg aria-hidden="true"><use href="#ck"/></svg>Adaptados a tu marca: colores, logo y estilo</li>
-    <li><svg aria-hidden="true"><use href="#ck"/></svg>Listos para Reels, Historias y TikTok</li>
-   </ul>
-   <a class="btn p" href="https://wa.me/5493764637951?text=Hola%21%20Quiero%20el%20Pack%20de%208%20videos%20%28%2460.000%29" target="_blank" rel="noopener"><svg width="20" height="20" aria-hidden="true"><use href="#wa"/></svg>Quiero el pack de 8</a>
-  </article>
+   <article class="svc rv">
+    <div class="vis" aria-hidden="true">
+     <svg viewBox="0 0 320 180"><g class="anim">
+      <rect x="60" y="22" width="200" height="112" rx="10" fill="none" stroke="rgba(255,255,255,.28)"/>
+      <path d="M60 40V32a10 10 0 0 1 10-10h8M252 22h-2a10 10 0 0 1 10 10v8M260 116v6a10 10 0 0 1-10 12h-8M78 134h-8a10 10 0 0 1-10-10v-8" fill="none" stroke="#19D8FF" stroke-width="2.5" stroke-linecap="round"/>
+      <path class="v1-tri" d="M148 60v36l30-18z" fill="#19D8FF"/>
+      <rect x="60" y="154" width="200" height="4" rx="2" fill="rgba(255,255,255,.14)"/>
+      <rect class="v1-bar" x="60" y="154" width="200" height="4" rx="2" fill="#19D8FF"/>
+     </g></svg>
+    </div>
+    <p class="num">01</p><h3>Videos publicitarios</h3>
+    <p>Contenido audiovisual para promocionar productos, servicios y negocios.</p>
+   </article>
+
+   <article class="svc rv" style="--d:.08s">
+    <div class="vis" aria-hidden="true">
+     <svg viewBox="0 0 320 180"><g class="anim">
+      <path d="M30 140H290" stroke="rgba(255,255,255,.2)"/>
+      <path d="M30 40C80 40 80 120 150 120S250 40 290 40" fill="none" stroke="rgba(255,255,255,.14)" stroke-dasharray="3 5"/>
+      <circle class="v2-a" cx="58" cy="112" r="18" fill="#19D8FF"/>
+      <rect class="v2-b" x="112" y="94" width="36" height="36" rx="8" fill="none" stroke="#fff" stroke-width="2.5"/>
+      <path class="v2-c" d="M186 92l20 36h-40z" fill="rgba(255,255,255,.88)"/>
+     </g></svg>
+    </div>
+    <p class="num">02</p><h3>Motion graphics</h3>
+    <p>Animaciones gráficas, tipografía en movimiento y comunicación visual dinámica.</p>
+   </article>
+
+   <article class="svc rv" style="--d:.16s">
+    <div class="vis" aria-hidden="true">
+     <svg viewBox="0 0 320 180"><g class="anim">
+      <rect x="123" y="8" width="74" height="164" rx="14" fill="rgba(255,255,255,.03)" stroke="rgba(255,255,255,.3)"/>
+      <rect x="131" y="18" width="18" height="3" rx="1.5" fill="rgba(255,255,255,.25)"/><rect class="v3-s" x="131" y="18" width="18" height="3" rx="1.5" fill="#19D8FF"/>
+      <rect x="151" y="18" width="18" height="3" rx="1.5" fill="rgba(255,255,255,.25)"/>
+      <rect x="171" y="18" width="18" height="3" rx="1.5" fill="rgba(255,255,255,.25)"/>
+      <path class="v3-p" d="M151 76v28l24-14z" fill="#19D8FF"/>
+      <rect class="v3-l" x="60" y="104" width="46" height="22" rx="11" fill="none" stroke="rgba(255,255,255,.5)"/>
+      <rect class="v3-r" x="214" y="70" width="46" height="22" rx="11" fill="none" stroke="rgba(255,255,255,.5)"/>
+      <text x="160" y="152" text-anchor="middle" font-size="10" fill="rgba(255,255,255,.55)" font-family="Montserrat,sans-serif" letter-spacing="2">9:16</text>
+     </g></svg>
+    </div>
+    <p class="num">03</p><h3>Contenido para redes</h3>
+    <p>Videos verticales para Instagram Reels, TikTok y otras plataformas.</p>
+   </article>
+
+   <article class="svc rv" style="--d:.24s">
+    <div class="vis" aria-hidden="true">
+     <svg viewBox="0 0 320 180"><g class="anim">
+      <rect x="40" y="72" width="190" height="38" rx="19" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.3)"/>
+      <circle class="v4-d" cx="64" cy="91" r="4" fill="#19D8FF"/><circle class="v4-d" cx="80" cy="91" r="4" fill="#19D8FF" style="animation-delay:.2s"/><circle class="v4-d" cx="96" cy="91" r="4" fill="#19D8FF" style="animation-delay:.4s"/>
+      <rect class="v4-c" x="112" y="82" width="2.5" height="18" fill="#fff"/>
+      <path d="M230 91h22" stroke="rgba(255,255,255,.3)" stroke-dasharray="3 4"/>
+      <path class="v4-s" d="M276 62c2 18 6 22 24 24-18 2-22 6-24 24-2-18-6-22-24-24 18-2 22-6 24-24z" fill="#19D8FF"/>
+      <circle cx="296" cy="56" r="3" fill="#fff" class="v4-t"/>
+     </g></svg>
+    </div>
+    <p class="num">04</p><h3>Producción audiovisual con IA</h3>
+    <p>Desarrollo de piezas creativas mediante herramientas de inteligencia artificial.</p>
+   </article>
+  </div>
  </div>
- <p class="note rv">¿Necesitás algo distinto? Escribinos y armamos una propuesta a tu medida.</p>
-</div></section>
+</section>
 
-<section class="final alt"><div class="wrap">
- <svg class="gh" aria-hidden="true"><use href="#ghost"/></svg>
- <h2 class="rv">Prendamos la luz de tu marca.</h2>
- <p class="rv">Contanos qué necesitás y te respondemos por WhatsApp.</p>
- <div class="cta rv"><a class="btn p" href="https://wa.me/5493764637951?text=Hola%21%20Quiero%20saber%20m%C3%A1s%20sobre%20los%20packs%20de%20videos%20de%20Lumen%20Blu" target="_blank" rel="noopener"><svg width="20" height="20" aria-hidden="true"><use href="#wa"/></svg>Escribinos por WhatsApp</a></div>
-</div></section>
+<!-- ============ PROCESO ============ -->
+<section id="proceso" class="sec line" aria-labelledby="h-proc">
+ <div class="wrap">
+  <header class="head rv">
+   <p class="eyebrow">Cómo trabajamos</p>
+   <h2 id="h-proc">De la idea al video, en tres pasos.</h2>
+  </header>
+  <ol class="steps">
+   <li class="rv"><span class="n">01</span><h3>Briefing</h3><p>Nos contás sobre tu negocio, tu producto y qué querés comunicar.</p></li>
+   <li class="rv" style="--d:.1s"><span class="n">02</span><h3>Producción</h3><p>Desarrollamos el concepto, diseño, animación y edición de tus videos.</p></li>
+   <li class="rv" style="--d:.2s"><span class="n">03</span><h3>Entrega</h3><p>Recibís tus videos listos para publicar en tus redes sociales.</p></li>
+  </ol>
+ </div>
+</section>
 
-<footer><div class="wrap"><span>Lumen Blu · Agencia creativa con IA</span><span>Posadas, Misiones</span></div></footer>
+<!-- ============ PACKS ============ -->
+<section id="packs" class="sec line" aria-labelledby="h-packs">
+ <div class="wrap">
+  <header class="head rv">
+   <p class="eyebrow">Packs y precios</p>
+   <h2 id="h-packs">Elegí cuántos videos necesitás.</h2>
+   <p>Dos packs con precios claros. Cuantos más videos, menos pagás por cada uno.</p>
+  </header>
+  <div class="packs">
+   <article class="pack rv">
+    <p class="kicker">Para arrancar</p>
+    <h3>Pack 3 videos</h3>
+    <p class="price"><strong>$30.000</strong><span>ARS</span></p>
+    <p class="each"><b>$10.000</b> por video</p>
+    <ul class="incl">
+     <li><svg aria-hidden="true"><use href="#ck"/></svg>3 videos animados con IA</li>
+     <li><svg aria-hidden="true"><use href="#ck"/></svg>Adaptados a tu marca: colores, logo y estilo</li>
+     <li><svg aria-hidden="true"><use href="#ck"/></svg>Listos para Reels, Historias y TikTok</li>
+    </ul>
+    <ul class="cond" data-cond hidden></ul>
+    <a class="btn g block" href="https://wa.me/5493764637951" data-wa="pack3" data-pack="3" target="_blank" rel="noopener"><svg width="18" height="18" aria-hidden="true"><use href="#wa"/></svg>Quiero el pack de 3</a>
+   </article>
 
-<script>
-(function(){
- var els=document.querySelectorAll('.rv');
- if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in')});return}
- var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.15});
- els.forEach(function(e){io.observe(e)});
-})();
-</script>
+   <article class="pack hot rv" style="--d:.1s">
+    <span class="badge">Mejor relación precio/cantidad</span>
+    <p class="kicker">Para sostener tu contenido</p>
+    <h3>Pack 8 videos</h3>
+    <p class="price"><strong>$60.000</strong><span>ARS</span></p>
+    <p class="each"><b>$7.500</b> por video · <span class="save">Ahorrás 25%</span> respecto al pack de 3</p>
+    <ul class="incl">
+     <li><svg aria-hidden="true"><use href="#ck"/></svg>8 videos animados con IA</li>
+     <li><svg aria-hidden="true"><use href="#ck"/></svg>Adaptados a tu marca: colores, logo y estilo</li>
+     <li><svg aria-hidden="true"><use href="#ck"/></svg>Listos para Reels, Historias y TikTok</li>
+    </ul>
+    <ul class="cond" data-cond hidden></ul>
+    <a class="btn p block" href="https://wa.me/5493764637951" data-wa="pack8" data-pack="8" target="_blank" rel="noopener"><svg width="18" height="18" aria-hidden="true"><use href="#wa"/></svg>Quiero el pack de 8</a>
+   </article>
+  </div>
+  <aside class="custom rv">
+   <div><h3>¿Necesitás otra cantidad o algo distinto?</h3><p>Armamos una propuesta personalizada para tu proyecto.</p></div>
+   <a class="btn g" href="https://wa.me/5493764637951" data-wa="custom" target="_blank" rel="noopener">Pedir propuesta personalizada <svg width="18" height="18" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </aside>
+ </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" class="sec line" aria-labelledby="h-faq">
+ <div class="wrap faq-wrap">
+  <header class="head rv">
+   <p class="eyebrow">Preguntas frecuentes</p>
+   <h2 id="h-faq">Lo que suelen preguntarnos.</h2>
+  </header>
+  <div class="faq rv" data-faq>
+   <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a1" id="q1">¿Qué tipo de videos realizan?<i aria-hidden="true"></i></button></h3>
+    <div class="ans" id="a1" role="region" aria-labelledby="q1"><div><p>Videos publicitarios, motion graphics, contenido vertical para redes sociales y piezas creativas desarrolladas con herramientas de inteligencia artificial.</p></div></div></div>
+
+   <div class="qa" data-pendiente="material-propio"><h3><button type="button" aria-expanded="false" aria-controls="a2" id="q2">¿Necesito tener imágenes o videos propios?<i aria-hidden="true"></i></button></h3>
+    <div class="ans" id="a2" role="region" aria-labelledby="q2"><div><p>Contanos qué material tenés (logo, fotos, videos) y qué querés comunicar. Te confirmamos por WhatsApp cómo lo vamos a aprovechar en tu proyecto.</p></div></div></div>
+
+   <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a3" id="q3">¿Pueden adaptar los videos a mi identidad visual?<i aria-hidden="true"></i></button></h3>
+    <div class="ans" id="a3" role="region" aria-labelledby="q3"><div><p>Sí. Los videos se adaptan a tu marca: colores, logo y estilo.</p></div></div></div>
+
+   <div class="qa" data-pendiente="formatos"><h3><button type="button" aria-expanded="false" aria-controls="a4" id="q4">¿En qué formatos recibo los videos?<i aria-hidden="true"></i></button></h3>
+    <div class="ans" id="a4" role="region" aria-labelledby="q4"><div><p>Los videos llegan listos para publicar en Reels, Historias y TikTok. Si necesitás otro formato, consultanos y lo evaluamos.</p></div></div></div>
+
+   <div class="qa" data-pendiente="plazo" data-cond="plazo"><h3><button type="button" aria-expanded="false" aria-controls="a5" id="q5">¿Cuánto demora la producción?<i aria-hidden="true"></i></button></h3>
+    <div class="ans" id="a5" role="region" aria-labelledby="q5"><div><p data-pend-text>El plazo depende del pack y del proyecto. Escribinos por WhatsApp y te lo confirmamos antes de empezar.</p></div></div></div>
+
+   <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a6" id="q6">¿Puedo solicitar un presupuesto personalizado?<i aria-hidden="true"></i></button></h3>
+    <div class="ans" id="a6" role="region" aria-labelledby="q6"><div><p>Sí. Si necesitás otra cantidad de videos o un proyecto distinto, contanos la idea y preparamos una propuesta a tu medida.</p></div></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ CTA FINAL ============ -->
+<section id="contacto" class="final" aria-labelledby="h-final">
+ <div class="wrap final-in">
+  <div class="final-copy rv">
+   <h2 id="h-final">Tu próxima idea puede convertirse en un gran video.</h2>
+   <p>Contanos qué necesitás y preparemos una propuesta para tu marca.</p>
+   <a class="btn p lg" href="https://wa.me/5493764637951" data-wa="general" target="_blank" rel="noopener"><svg width="22" height="22" aria-hidden="true"><use href="#wa"/></svg>Empezar mi proyecto por WhatsApp</a>
+  </div>
+  <div class="final-art rv" aria-hidden="true">
+   <svg viewBox="0 0 320 320" class="fa"><circle cx="160" cy="160" r="150" fill="none" stroke="rgba(25,216,255,.18)"/><circle cx="160" cy="160" r="108" fill="none" stroke="rgba(25,216,255,.28)" stroke-dasharray="2 8"/><circle cx="160" cy="160" r="70" fill="rgba(25,216,255,.07)"/>
+    <g class="fa-g"><use href="#ghost" x="100" y="90" width="120" height="146"/></g></svg>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="foot">
+ <div class="wrap foot-in">
+  <a class="brand" href="#top" aria-label="Lumen Blu, ir al inicio"><svg class="brand-g" aria-hidden="true"><use href="#ghost"/></svg><span>Lumen Blu</span></a>
+  <p>Estudio creativo con IA · Posadas, Misiones</p>
+  <nav aria-label="Pie de página"><a href="#trabajos">Trabajos</a><a href="#packs">Packs</a><a href="https://wa.me/5493764637951" data-wa="general" target="_blank" rel="noopener">WhatsApp</a></nav>
+ </div>
+</footer>
+
+<a class="fab btn p" href="https://wa.me/5493764637951" data-wa="general" data-fab target="_blank" rel="noopener" aria-label="Cotizar por WhatsApp"><svg width="22" height="22" aria-hidden="true"><use href="#wa"/></svg>Cotizar por WhatsApp</a>
+
+<!-- Reproductor del portfolio -->
+<dialog class="player" id="player" aria-label="Reproductor de trabajo">
+ <div class="player-box" data-orientation="horizontal">
+  <header><h3 id="player-title"></h3><button type="button" class="x" data-close aria-label="Cerrar reproductor">✕</button></header>
+  <div class="player-media"><video controls playsinline preload="none"></video><div class="spin" aria-hidden="true"></div></div>
+  <p class="player-desc"></p>
+ </div>
+</dialog>
+
+<script src="js/config.js"></script>
+<script src="js/main.js" defer></script>
 </body>
 </html>

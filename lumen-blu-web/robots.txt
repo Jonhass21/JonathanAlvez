@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jonhass21.github.io/JonathanAlvez/lumen-blu-web/sitemap.xml
