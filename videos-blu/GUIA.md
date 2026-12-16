@@ -36,3 +36,10 @@ Minimal house a 124 BPM compuesta por código, cortes al beat; efectos pocos y r
 4. Render MP4 → entrega (MP4, portada, guion, fuente) y subir a la rama.
 Costos medidos: imagen ~409 créditos, 36 s de voz ~256 créditos; música, efectos y render, 0.
 Lo que ya se aprendió: R1 v1 con fotos de café mezcladas con logo vectorial = descartado (~818 créditos gastados).
+
+## 6. Nivel de comunicación (corrección de Jona, 16/12)
+Referencia de calidad: publicidad de TV, radio y YouTube de grandes marcas (nivel Nike, McDonald's, Quilmes). Emocional, concreta, con ritmo. El diferencial de Lumen Blu: **estrategia y diseño con IA, pero con ojo de diseñador (el criterio)**; cada pieza tiene que mostrar ese criterio, no solo decirlo.
+- **Evitar:** "detené el scroll", "frená el scroll", "seguidores", "la gente no te sigue", "contenido de valor", "potenciá", "llevá tu marca al siguiente nivel", "en un mundo donde", "revolucioná", "desbloqueá", "la magia de la IA", cualquier frase genérica de IA.
+- **Usar:** una verdad humana y concreta (algo que le pasa a un dueño de negocio todos los días), contraste corto ("Tu negocio nunca para. Tu logo, sí."), imágenes cotidianas, verbos de oficio. Una sola idea por pieza y una línea final que se recuerde.
+- **Atraer ≠ vender duro:** se muestra el nivel del trabajo y se invita a conversar (comentar el rubro); el servicio se entiende por lo que se ve.
+- **Look del último promo (Reels 1):** títulos en mayúsculas Sora 800, última línea en azul, rótulo chico "01 / 02 / 03", sello DEMO arriba a la izquierda, tarjetas con sombra suave, mascota chica como compañera abajo a la derecha (gris y triste en el problema, azul en la solución), celulares con feed simulado, el logo del café ficticio pasando de gris a azul. Las demos usan la paleta azul de marca.
