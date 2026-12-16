@@ -13,6 +13,8 @@ Cada video de Lumen Blu tiene que parecer hecho por la misma agencia. Esta skill
 3. `references/estilo-video.md`: estructura, realismo, receta técnica y control de calidad.
 4. `references/Manual_de_marca_Lumen_Blu.pdf`: el manual original. **Si algo de las referencias contradice al PDF, manda el PDF** y se corrige la referencia.
 
+**Plantilla lista para reutilizar:** `plantilla-promo/` (animación HTML con el estilo del promo v3, render con Chromium, música a 124 BPM por código, alineación de voz y montaje; ver su `LEEME.md`). Copiala a una carpeta de trabajo y cambiá textos, imágenes y voz en vez de empezar de cero. Costos medidos: `references/costos.md`.
+
 Logos y animación del logo en `assets/` (ojo: la animación existente está hecha sobre fondo oscuro; el manual pide fondo blanco, ver `marca.md`).
 
 ## Reglas de oro (del manual; no se negocian aunque el pedido diga otra cosa)
