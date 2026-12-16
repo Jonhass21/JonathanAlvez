@@ -1,0 +1,150 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Lumen Blu · R3 · Publicar todos los días no es hacer marketing</title><style>
+@font-face{font-family:Sora;font-weight:800;src:url(../comun/fonts/sora-latin-800-normal.woff2)}
+@font-face{font-family:Mont;font-weight:300;src:url(../comun/fonts/montserrat-latin-300-normal.woff2)}
+@font-face{font-family:Mont;font-weight:600;src:url(../comun/fonts/montserrat-latin-600-normal.woff2)}
+html,body{margin:0;background:#fff}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden;background:#fff;font-family:Mont,sans-serif;color:#031236}
+.a{position:absolute}
+.T{font-family:Sora;font-weight:800;text-align:center;line-height:1.1;letter-spacing:-0.02em;white-space:nowrap;color:#031236}
+.blue{color:#2f5bff}.w{display:inline-block;will-change:transform}
+</style></head><body><div id="st">
+<svg width="0" height="0" style="position:absolute"><defs>
+ <linearGradient id="gg" x1="0.1" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#b8f3ff"/><stop offset="0.35" stop-color="#1fdcff"/><stop offset="0.7" stop-color="#2a74ff"/><stop offset="1" stop-color="#2f5bff"/></linearGradient>
+ <radialGradient id="gh" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#1fdcff" stop-opacity="0.55"/><stop offset="0.5" stop-color="#2a74ff" stop-opacity="0.2"/><stop offset="1" stop-color="#2f5bff" stop-opacity="0"/></radialGradient>
+ <radialGradient id="gsh" cx="0.3" cy="0.22" r="0.55"><stop offset="0" stop-color="#fff" stop-opacity="0.85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+ <path id="gpath" d="M20,100 C20,56 56,20 100,20 C144,20 180,56 180,100 L180,196 C180,214 166,224 148,216 C126,206 112,190 90,196 C70,202 52,222 34,214 C24,210 20,204 20,196 Z"/>
+ <clipPath id="gc"><use href="#gpath"/></clipPath>
+ <filter id="blur14" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+ <filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#2f5bff" flood-opacity=".16"/></filter>
+ <linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8f3ff"/><stop offset="1" stop-color="#8fdcf0"/></linearGradient>
+</defs></svg>
+<div class="a" style="left:-300px;top:260px;width:1680px;height:1680px;border-radius:50%;background:radial-gradient(circle,#e6edff 0%,rgba(230,237,255,.55) 40%,rgba(230,237,255,0) 70%)"></div>
+
+<svg class="a" id="world" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920"><g id="cam"></g></svg>
+<div class="a T" id="tx" style="left:0;top:170px;width:1080px;font-size:68px"></div>
+
+<div class="a" id="end" style="left:0;top:0;width:1080px;height:1920px;display:none;background:#fff">
+ <div class="a" style="left:-300px;top:200px;width:1680px;height:1680px;border-radius:50%;background:radial-gradient(circle,#e6edff 0%,rgba(230,237,255,.55) 40%,rgba(230,237,255,0) 70%)"></div>
+ <svg class="a" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920"><g id="G"></g></svg>
+ <div class="a T" id="endT" style="left:0;top:1010px;width:1080px;font-size:132px">Lumen Blu</div>
+ <div class="a" id="endS" style="left:0;top:1200px;width:1080px;text-align:center;font:300 42px Mont;letter-spacing:.34em;padding-left:.34em;text-transform:uppercase;white-space:nowrap">Estudio creativo</div>
+</div>
+</div>
+<script>
+const BEAT=60/124,b=n=>n*BEAT,TOTAL=64*BEAT,VO=0.12;
+const clamp=(x,a=0,c=1)=>Math.min(c,Math.max(a,x)),P=(t,a,c)=>clamp((t-a)/(c-a)),lerp=(a,c,x)=>a+(c-a)*x;
+const eo=x=>1-Math.pow(1-x,3),eoE=x=>x>=1?1:1-Math.pow(2,-10*x),eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const eob=(x,c=1.70158)=>{const y=x-1;return 1+(c+1)*y*y*y+c*y*y};
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
+function el(tag,at,parent,html){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(html)e.innerHTML=html;if(parent)parent.appendChild(e);return e}
+function rng(seed){let s=seed;return()=>{s=(s*16807)%2147483647;return s/2147483647}}
+const NI='#031236',AF='#2f5bff',CE='#1fdcff',CH='#b8f3ff';
+
+/* ---------- tiempos (s). La voz entra VO s tarde ---------- */
+const T2=b(10),T3=b(18),T5=b(40),T6=b(51.5),T7=28.8;
+const QT=[[12.33,13.44],[13.64,15.48],[15.53,18.12],[18.15,19.2]];   // cada pregunta se escribe con la voz
+const TITLES=[ // [t0,t1,líneas,palabras clave]
+ [0.15,T2,['MITO:','publicar todos los días','es hacer marketing'],['MITO:']],
+ [T2,T3,['REALIDAD:','publicar es la','última parte'],['REALIDAD:']],
+ [9.0,12.2,['Lo que no se ve'],['no','se','ve']],
+ [19.45,T6,['Sin estrategia,','más posts = más ruido'],['ruido']],
+ [T6,26.9,['Primero la','estrategia.'],['estrategia']],
+ [26.95,T7,['Después el','calendario.'],['calendario']]];
+let tIdx=-1,tSp=[];
+function words(node,lines,keys){node.innerHTML=lines.map(l=>l.split(' ').map(w=>'<span class="w'+(keys.includes(w.replace(/[.,]/g,''))?' blue':'')+'">'+w+'</span>').join(' ')).join('<br>');return [...node.querySelectorAll('.w')]}
+function setTitle(t){let k=-1;TITLES.forEach((x,i)=>{if(t>=x[0]&&t<x[1])k=i});const tx=$('tx');
+ tx.style.display=k<0||t>=T7?'none':'block';if(k<0)return;const x=TITLES[k];
+ if(k!==tIdx){tIdx=k;tSp=words(tx,x[2],x[3])}
+ tSp.forEach((s,i)=>{const e=eob(P(t,x[0]+i*.1,x[0]+i*.1+.4),2);s.style.opacity=clamp((t-x[0]-i*.1)*14);s.style.transform=`translateY(${(1-e)*30}px) scale(${.92+.08*e})`});
+ const out=P(t,x[1]-0.2,x[1]);tx.style.opacity=1-out;tx.style.transform=`translateX(${-out*120}px)`}
+
+/* ---------- mundo ---------- */
+const cam=$('cam');
+const water=el('rect',{x:-4000,y:980,width:9000,height:5200,fill:'url(#wg)'},cam);
+const bodyG=el('g',{opacity:0},cam);
+const BODY='M300,980 L210,1180 L110,1400 L70,1700 L100,2000 L60,2300 L80,2600 L180,2850 L380,3000 L560,3050 L760,2980 L920,2820 L1000,2580 L1020,2300 L980,2000 L1020,1700 L970,1400 L860,1180 L780,980 Z';
+el('path',{d:BODY,fill:'#fff',stroke:NI,'stroke-width':6,'stroke-linejoin':'round'},bodyG);
+el('path',{d:'M300,980 L210,1180 L330,1500 L330,980Z M330,1500 L110,1400 L210,1180Z M330,1500 L70,1700 L110,1400Z M780,980 L860,1180 L720,1500 L720,980Z M720,1500 L970,1400 L860,1180Z M720,1500 L1020,1700 L970,1400Z',fill:'#e6edff',opacity:.75},bodyG);
+el('path',{d:'M330,1500 L520,1900 L720,1500 M520,1900 L100,2000 M520,1900 L980,2000 M520,1900 L560,3050',stroke:'#c9d6ff','stroke-width':4,fill:'none'},bodyG);
+const surf=el('path',{fill:'none',stroke:CE,'stroke-width':9,'stroke-linecap':'round'},cam);
+const bubbles=[];const RB=rng(9);for(let i=0;i<22;i++)bubbles.push({x:RB()*1080,sp:.04+RB()*.06,ph:RB(),r:5+RB()*10,c:el('circle',{fill:'none',stroke:'#fff','stroke-width':3,opacity:0},cam)});
+
+/* ---------- calendario ---------- */
+const calG=el('g',{},cam);
+el('rect',{x:-240,y:-190,width:480,height:380,rx:26,fill:'#fff',stroke:NI,'stroke-width':5,filter:'url(#sh)'},calG);
+el('path',{d:'M-240,-130 L-240,-164 Q-240,-190 -214,-190 L214,-190 Q240,-190 240,-164 L240,-130 Z',fill:AF},calG);
+['L','M','M','J','V','S','D'].forEach((d,i)=>el('text',{x:-220+i*62.86+31.4,y:-146,'text-anchor':'middle','font-family':'Mont','font-weight':600,'font-size':24,fill:'#fff'},calG,d));
+const PAL=[AF,CE,CH,NI,'#8aa5ff'];
+const CELLS=[];
+for(let r=0;r<5;r++)for(let c=0;c<7;c++){const k=r*7+c,x=-220+c*62.86,y=-116+r*58;
+ const g=el('g',{transform:`translate(${x+31.4},${y+29})`},calG);
+ const empty=el('rect',{x:-26,y:-24,width:52,height:48,rx:9,fill:'none',stroke:'#c9d6ff','stroke-width':2.5,'stroke-dasharray':'4 5',opacity:.9},g);
+ const post=el('g',{opacity:0},g,`<rect x="-26" y="-24" width="52" height="48" rx="9" fill="${PAL[k%5]}"/><circle cx="-8" cy="-6" r="7" fill="#fff" opacity=".9"/><path d="M-20,16 L-4,2 L6,12 L14,6 L22,16Z" fill="#fff" opacity=".85"/>`);
+ const q=el('g',{opacity:0},g,`<path d="M-26,-24 H26 a0,0 0 0 1 0,0 V12 H4 L-8,24 V12 H-26Z" fill="${CH}" stroke="${NI}" stroke-width="2.5" stroke-linejoin="round"/><text x="0" y="6" text-anchor="middle" font-family="Sora" font-weight="800" font-size="30" fill="${NI}">?</text>`);
+ const ord=el('g',{opacity:0},g,`<rect x="-26" y="-24" width="52" height="48" rx="9" fill="${AF}"/><circle cx="-8" cy="-6" r="7" fill="#fff" opacity=".9"/><path d="M-20,16 L-4,2 L6,12 L14,6 L22,16Z" fill="#fff" opacity=".85"/>`);
+ CELLS.push({g,empty,post,q,ord,r,c,k})}
+
+/* ---------- preguntas (dentro del iceberg sumergido) ---------- */
+const QS=['¿A quién le vendés?','¿Qué problema resolvés?','¿Por qué vos y no otro?','¿Dónde te busca?'],QY=[2010,2210,2410,2610];
+const QE=[];
+QS.forEach((q,i)=>{const id='qc'+i;
+ const cp=el('clipPath',{id},document.querySelector('defs'));const cr=el('rect',{x:90,y:QY[i]-60,width:0,height:80},cp);
+ const tx=el('text',{x:100,y:QY[i],'font-family':'Sora','font-weight':800,'font-size':64,fill:NI,'clip-path':`url(#${id})`,'letter-spacing':-1},cam,q);
+ const tick=el('g',{opacity:0},cam,`<circle r="32" fill="${AF}"/><path d="M-14,2 L-4,13 L15,-10" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`);
+ QE.push({tx,cr,tick,w:0})});
+function initQ(){QE.forEach((q,i)=>{q.w=q.tx.getBBox().width+10;q.tick.setAttribute('transform',`translate(${Math.min(100+q.w+56,990)},${QY[i]-22})`)})}
+
+/* ---------- mascota (cierre) ---------- */
+function mkGhost(g){g.innerHTML=`<ellipse class="hh" cx="100" cy="125" rx="190" ry="190" fill="url(#gh)"/><use href="#gpath" fill="#1fdcff" opacity="0.75" filter="url(#blur14)"/><use href="#gpath" fill="url(#gg)"/><ellipse cx="70" cy="60" rx="85" ry="70" fill="url(#gsh)" clip-path="url(#gc)"/><circle class="e1" cx="72" cy="96" r="10" fill="#031236"/><circle class="e2" cx="128" cy="96" r="10" fill="#031236"/><path d="M82,122 Q100,140 118,122" fill="none" stroke="#031236" stroke-width="7" stroke-linecap="round"/>`}
+mkGhost($('G'));
+function ghost(t){const k=P(t,T7+0.1,T7+0.5),glow=eo(P(t,T7+0.35,T7+0.9));
+ const s=1.7*(.85+.15*eob(P(t,T7,T7+0.5),2)),bob=Math.sin(t*3)*5;
+ $('G').setAttribute('transform',`translate(540,${620+bob}) scale(${s}) translate(-100,-120)`);$('G').setAttribute('opacity',eo(P(t,T7,T7+0.25)));
+ const ey=Math.max(.06,eo(k));[['e1',72],['e2',128]].forEach(([c,cx])=>$('G').querySelector('.'+c).setAttribute('transform',`translate(${cx},96) scale(1,${ey}) translate(${-cx},-96)`));
+ $('G').querySelector('.hh').setAttribute('opacity',.25+.75*glow)}
+
+/* ---------- render ---------- */
+function render(t){
+ setTitle(t);
+ // cámara: [cy, s, oy]
+ let cy=0,s=1,oy=0;
+ if(t>=T3)cy=lerp(0,1250,eio(P(t,T3+.1,T3+1.8)));
+ if(t>=T5)cy=lerp(1250,150,eio(P(t,T5+.1,T5+1.4)));
+ if(t>=T6){const k=eio(P(t,T6,T6+1.1));cy=lerp(150,540,k);s=lerp(1,.58,k);oy=lerp(0,400,k)}
+ cam.setAttribute('transform',`translate(540,${oy}) scale(${s}) translate(-540,${-cy})`);
+ // agua + iceberg
+ const wt=lerp(2300,980,eo(P(t,T2+.3,T2+1.3)));water.setAttribute('y',wt);
+ let d=`M-1500,${wt}`;for(let x=-1500;x<=2600;x+=20)d+=` L${x},${wt+Math.sin(x*.02+t*2.2)*5}`;surf.setAttribute('d',d);surf.setAttribute('opacity',clamp((t-T2-.3)*4));
+ bodyG.setAttribute('opacity',eo(P(t,T2+.9,T2+1.5)));
+ // calendario: pantalla completa -> punta del iceberg
+ const k=eio(P(t,T2,T2+.9));
+ calG.setAttribute('transform',`translate(540,${lerp(1050,790,k)}) scale(${lerp(2.1,1.0,k)})`);
+ const rr=rng(3);
+ CELLS.forEach(c=>{
+  const t1=0.3+c.k*0.105,e=eob(P(t,t1,t1+.3),2);
+  const toQ=t>=T5+1.5+c.k*0.09,toO=t>=T6+.25+c.c*0.12;
+  const isOrd=c.c%2===0&&c.r<4&&c.c<6;
+  let postO=t>=t1?1:0,qO=0,oO=0;
+  if(toQ){postO=0;qO=1}
+  if(toO){qO=0;postO=0;oO=isOrd?1:0}
+  c.post.setAttribute('opacity',postO);c.q.setAttribute('opacity',qO);c.ord.setAttribute('opacity',oO);
+  const sc=t<T5+1.5?.3+.7*e:1;
+  c.post.setAttribute('transform',`scale(${sc})`);
+  const fl=toQ&&!toO?Math.max(0,1-(t-(T5+1.5+c.k*.09))*8):0;c.q.setAttribute('transform',`scale(${1+.25*fl})`);
+  const wob=(t>=T5+1.5&&t<T6)?Math.sin(t*9+c.k)*1.8:0;c.g.setAttribute('transform',`translate(${-220+c.c*62.86+31.4},${-116+c.r*58+29}) rotate(${wob})`);
+  c.empty.setAttribute('opacity',t<t1?.9:(oO?0:.0))});
+ // burbujas (bajo el agua)
+ bubbles.forEach(b_=>{const u=((t*b_.sp+b_.ph)%1);const y=3000-u*2300;b_.c.setAttribute('cx',b_.x+Math.sin(u*11+b_.ph*7)*14);b_.c.setAttribute('cy',y);b_.c.setAttribute('r',b_.r);b_.c.setAttribute('opacity',(t>=T3?.5:0)*Math.sin(Math.PI*u)*clamp((t-T3)*1.2))});
+ // preguntas
+ QE.forEach((q,i)=>{const [a,b2]=QT[i];const w=P(t,a,b2-.12);let cw=q.w*w;
+  if(t>=T5){const er=P(t,T5,T5+.45);q.cr.setAttribute('x',90+q.w*er);q.cr.setAttribute('width',Math.max(0,q.w+20-q.w*er))}
+  else{q.cr.setAttribute('x',90);q.cr.setAttribute('width',cw+10)}
+  const tk=t>=T6+0.9+i*0.42?eob(P(t,T6+.9+i*.42,T6+1.2+i*.42),2):0;
+  if(t>=T6){q.cr.setAttribute('x',90);q.cr.setAttribute('width',q.w+20)}
+  q.tick.setAttribute('opacity',clamp(tk*3));q.tick.setAttribute('transform',`translate(${Math.min(100+q.w+56,990)},${QY[i]-22}) scale(${tk})`)});
+ // cierre
+ const end=t>=T7;$('end').style.display=end?'block':'none';
+ if(end){ghost(t);const e=eob(P(t,T7+0.35,T7+0.8),2);$('endT').style.opacity=clamp((t-T7-0.3)*6);$('endT').style.transform=`translateY(${(1-e)*30}px)`;$('endS').style.opacity=clamp((t-T7-0.6)*5)}
+}
+Promise.all([document.fonts.load('800 20px Sora'),document.fonts.load('300 20px Mont'),document.fonts.load('600 20px Mont')]).then(()=>{initQ();window.__ready=true;render(0)});
+</script></body></html>
