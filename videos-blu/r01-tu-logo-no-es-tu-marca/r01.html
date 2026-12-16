@@ -49,6 +49,7 @@ const clamp=(x,a=0,c=1)=>Math.min(c,Math.max(a,x)),P=(t,a,c)=>clamp((t-a)/(c-a))
 const eo=x=>1-Math.pow(1-x,3),eoE=x=>x>=1?1:1-Math.pow(2,-10*x),eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
 const eob=(x,c=1.70158)=>{const y=x-1;return 1+(c+1)*y*y*y+c*y*y};
 const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
+function rng(seed){let s=seed;return()=>{s=(s*16807)%2147483647;return s/2147483647}}
 function el(tag,at,parent,html){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(html)e.innerHTML=html;if(parent)parent.appendChild(e);return e}
 function words(node,lines,keys){node.innerHTML=lines.map(l=>l.split(' ').map(w=>'<span class="w'+(keys.includes(w.replace(/[.,…?¿!¡]/g,''))?' blue':'')+'">'+w+'</span>').join(' ')).join('<br>');return [...node.querySelectorAll('.w')]}
 function pop(sp,t,t0,gap,dur=.4,dist=40){sp.forEach((s,i)=>{const e=eob(P(t,t0+i*gap,t0+i*gap+dur),2);s.style.opacity=clamp((t-(t0+i*gap))*14);s.style.transform='translateY('+((1-e)*dist)+'px) scale('+(.9+.1*e)+')'})}
@@ -133,34 +134,52 @@ function showGuides(t){const k=eo(P(t,b(50),b(52)));gd.innerHTML='';
  [[540,560,540,1480],[160,865,920,865],[160,1175,920,1175]].forEach(l=>el('path',{d:`M${l[0]},${l[1]} L${l[0]+(l[2]-l[0])*k},${l[1]+(l[3]-l[1])*k}`,stroke:'#1fdcff','stroke-width':3,'stroke-linecap':'round',opacity:.7},gd))}
 
 /* ---------- movimiento de las piezas ---------- */
-const RING=[[330,800],[750,800],[880,1170],[200,1170],[540,1480]];
-const BUB=[[385,705],[695,705],[395,940],[685,940],[540,1085]];
-const SCA=[[170,790,-16],[880,770,12],[150,1280,10],[905,1230,-14],[560,1470,7]];
+const RING=[[310,770],[770,770],[890,1190],[190,1190],[540,1500]];
+const BUB=[[385,690],[695,690],[385,985],[695,985],[540,1110]];
+const SCA=[[165,790,-16],[885,770,12],[150,1290,10],[905,1250,-14],[560,1490,7]];
 const GRID=[[750,700],[330,1010],[750,1010],[330,1320],[750,1320]];
 
 function lerpP(a,b_,k){return a+(b_-a)*k}
+const FALL0=21.55,GR=2600,YB=1620;   // "la firma sola no alcanza": las piezas caen y se rompen
+const breakT=i=>FALL0+i*0.12+Math.sqrt(2*(YB-SCA[i][1])/GR);
+function scaPos(i,t){const k=eio(P(t,T5,T5+0.6)),sw=Math.sin((t-T5)*2+i)*14*k;
+ return [lerp(BUB[i][0],SCA[i][0],k)+sw,lerp(BUB[i][1],SCA[i][1],k)+Math.cos((t-T5)*1.7+i)*12*k,SCA[i][2]*k,lerp(.42,.8,k)]}
+/* esquirlas: 8 triángulos por pieza, recortados con clipPath */
+const SH=[];(function(){const B=[[-150,-150],[0,-150],[150,-150],[150,0],[150,150],[0,150],[-150,150],[-150,0]],defs=document.querySelector('defs'),R=rng(17);
+ for(let i=0;i<5;i++){const o=el('g',{opacity:0},sys),cx=(R()-.5)*80,cy=(R()-.5)*80,list=[];
+  for(let j=0;j<8;j++){const p=B[j],q=B[(j+1)%8],id='cl'+i+'_'+j;
+   el('clipPath',{id},defs,`<polygon points="${cx},${cy} ${p[0]},${p[1]} ${q[0]},${q[1]}"/>`);
+   const sg=el('g',{},o),cg=el('g',{'clip-path':`url(#${id})`},sg,piece(i,true));
+   const mx=(cx+p[0]+q[0])/3,my=(cy+p[1]+q[1])/3,dl=Math.hypot(mx-cx,my-cy)||1;
+   list.push({sg,mx,my,vx:(mx-cx)/dl*(150+R()*150),vy:(my-cy)/dl*(120+R()*120)-160-R()*140,w:(R()-.5)*620})}
+  SH.push({o,list})}})();
 function update(t){
  // ---- logo ----
  let x,y,s,r=0,op=1,cardOp=0;
  if(t<T2){const k=P(t,0.1,0.7);x=540;y=1010;s=lerp(1.4,1.46,Math.sin(t*1.2)*.5+.5);op=eo(k)}
- else if(t<T3){ // se achica y baja a la esquina de la hoja = firma
-  const k=eio(P(t,T2+0.3,T2L));x=lerp(540,700,k);y=lerp(1010,1300,k);s=lerp(1.4,.36,k);op=1}
+ else if(t<T3){const k=eio(P(t,T2+0.3,T2L));x=lerp(540,700,k);y=lerp(1010,1300,k);s=lerp(1.4,.36,k);op=1}
  else if(t<T4){const k=eio(P(t,T3,T3+0.7));x=lerp(700,540,k);y=lerp(1300,1010,k);s=lerp(.36,.8,k)}
- else if(t<T5){const k=eio(P(t,T4,T4+0.6));x=lerp(540,540,k);y=lerp(1010,815,k);s=lerp(.8,.5,k)}
- else if(t<T6){const k=eio(P(t,T5,T5+0.5));x=lerp(540,540,k);y=lerp(815,1010,k);s=lerp(.5,.8,k);r=Math.sin((t-T5)*2.2)*3*k}
- else {const k=eio(P(t,T6,T6+0.8));x=lerp(540,330,k);y=lerp(1010,700,k);s=lerp(.8,.5,k);cardOp=k}
+ else if(t<T5){const k=eio(P(t,T4,T4+0.6));x=540;y=lerp(1010,845,k);s=lerp(.8,.5,k)}
+ else if(t<T6){const k=eio(P(t,T5,T5+0.5)),g=eio(P(t,21.8,22.6));x=540;y=lerp(845,1010,k);s=lerp(.5,.66,k)*(1+.35*g);r=Math.sin((t-T5)*2.2)*3*k*(1-g)}
+ else {const k=eio(P(t,T6,T6+0.8));x=lerp(540,330,k);y=lerp(1010,700,k);s=lerp(.891,.5,k);cardOp=k}
  LG.setAttribute('transform',`translate(${x},${y}) rotate(${r}) scale(${s})`);LG.setAttribute('opacity',t<T7-0.2?op:1-P(t,T7-0.2,T7+0.1));
  lcard.setAttribute('opacity',t<T7-0.2?cardOp:cardOp*(1-P(t,T7-0.2,T7+0.1)));
- // énfasis final: "el logo"
  const emph=eo(P(t,25.95,26.4));logoG.setAttribute('transform',`scale(${1+0.06*emph*Math.abs(Math.sin((t-25.95)*3))})`);
  // ---- piezas ----
  PG.forEach((p,i)=>{
-  const t0=PE[i];let px,py,ps,pr=0,po=0,bad=false;
-  if(t<t0){po=0;px=RING[i][0];py=RING[i][1];ps=1.0}
-  else if(t<T4){const e=eob(P(t,t0,t0+0.4),2.2);px=RING[i][0];py=RING[i][1]+(1-e)*-70;ps=1.0*(.4+.6*e);po=clamp((t-t0)*12)}
-  else if(t<T5){const k=eio(P(t,T4,T4+0.7));px=lerp(RING[i][0],BUB[i][0],k);py=lerp(RING[i][1],BUB[i][1],k);ps=lerp(1.0,.5,k);po=1}
-  else if(t<T6){const k=eio(P(t,T5,T5+0.6)),sw=Math.sin((t-T5)*2+i)*14*k;px=lerp(BUB[i][0],SCA[i][0],k)+sw;py=lerp(BUB[i][1],SCA[i][1],k)+Math.cos((t-T5)*1.7+i)*12*k;ps=lerp(.5,.85,k);pr=SCA[i][2]*k;po=1;bad=t>=T5+0.22+i*0.38}
-  else {const k=eio(P(t,T6,T6+0.8));const rr=Math.min(1,(t-T6)*2.4);px=lerp(SCA[i][0],GRID[i][0],k);py=lerp(SCA[i][1],GRID[i][1],k);ps=lerp(.85,.95,k);pr=SCA[i][2]*(1-k);po=1;bad=t<T6+0.25+i*0.08}
+  const t0=PE[i],sh=SH[i];let px,py,ps,pr=0,po=0,bad=false,shards=false;
+  if(t<t0){po=0;px=RING[i][0];py=RING[i][1];ps=.9}
+  else if(t<T4){const e=eob(P(t,t0,t0+0.4),2.2);px=RING[i][0];py=RING[i][1]+(1-e)*-70;ps=.9*(.4+.6*e);po=clamp((t-t0)*12)}
+  else if(t<T5){const k=eio(P(t,T4,T4+0.7));px=lerp(RING[i][0],BUB[i][0],k);py=lerp(RING[i][1],BUB[i][1],k);ps=lerp(.9,.42,k);po=1}
+  else if(t<T6){
+   const tf=FALL0+i*0.12,tb=breakT(i);bad=t>=T5+0.22+i*0.38;po=1;
+   if(t<tf){[px,py,pr,ps]=scaPos(i,t)}
+   else{const [bx,by,br,bs]=scaPos(i,tf),u=Math.min(t,tb)-tf;px=bx+(i%2?1:-1)*34*u;py=by+.5*GR*u*u;pr=br+(i%2?1:-1)*260*u*u;ps=bs;bad=true;
+    if(t>=tb){po=0;shards=true;const ub=t-tb;sh.o.setAttribute('transform',`translate(${px},${py}) rotate(${pr}) scale(${ps})`);
+     sh.o.setAttribute('opacity',1-P(t,tb+0.45,tb+0.95));
+     sh.list.forEach(q=>{const dx=q.vx*ub,dy=q.vy*ub+.5*GR*.8*ub*ub;q.sg.setAttribute('transform',`translate(${dx},${dy}) rotate(${q.w*ub} ${q.mx} ${q.my})`)})}}}
+  else {const e=eob(P(t,T6+0.1+i*0.11,T6+0.6+i*0.11),1.5);px=GRID[i][0]+(1-e)*1300;py=GRID[i][1];ps=.95;po=clamp((t-T6-0.1-i*0.11)*10)}
+  if(!shards)sh.o.setAttribute('opacity',0);
   p.g.setAttribute('transform',`translate(${px},${py}) rotate(${pr}) scale(${ps})`);
   p.g.setAttribute('opacity',t<T7-0.2?po:po*(1-P(t,T7-0.2,T7+0.1)));
   p.ok.setAttribute('display',bad?'none':'inline');p.bad.setAttribute('display',bad?'inline':'none')})}

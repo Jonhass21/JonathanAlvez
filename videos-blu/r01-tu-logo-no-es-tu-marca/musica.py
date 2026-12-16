@@ -67,6 +67,12 @@ add(T2L,pencil(),1.0,0.2)                          # clic de lápiz: el logo "fi
 add(T5+0.02,crumple(0.75),1.0,0.0)                 # papel que se arruga en el desorden de 19 s
 for i in range(5): add(T5+0.3+i*0.38,crumple(0.25)*0.7,0.7,-0.4+0.2*i)
 add(T7,thud(1.0),1.0)                              # golpe suave al cerrar
+# rotura de las piezas ("la firma sola no alcanza"): crujido seco de cartón/cerámica + golpe sordo
+def crack():
+    t=t_(0.22); n=bp(rng.standard_normal(len(t)),1200,7500); return (n*(np.exp(-t*38)+0.6*np.exp(-((t-0.03)**2)*3e4))*0.5)+np.sin(2*np.pi*(150*np.exp(-t*20)+60)*t)*np.exp(-t*25)*0.4
+FALL0=21.55; GR=2600; YB=1620; SCA_Y=[790,770,1290,1250,1490]
+for i in range(5):
+    tb=FALL0+i*0.12+np.sqrt(2*(YB-SCA_Y[i])/GR); add(tb,crack(),0.9,-0.5+0.25*i)
 # ---------- mezcla ----------
 duck=np.ones(N)
 for t0,g in kicks:
