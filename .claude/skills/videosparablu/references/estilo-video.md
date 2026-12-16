@@ -1,47 +1,38 @@
 # Estilo y producción de video Lumen Blu
 
+Reglas visuales y de sonido: `marca.md` (manual). Acá, el cómo.
+
 ## Qué NO es
-Gráficos animados sobre fondo liso, imágenes quietas con zoom, stop motion básico. Eso es lo que el usuario descartó.
+Gráficos sobre fondo liso, formas abstractas, "cuadraditos sin vida", imágenes quietas con zoom, música ambiental de IA, "dings".
 
-## Qué SÍ es (receta "Agendate Agencia" + material real)
-Basado en el video de Agendate Agencia: vertical, locución, música electro, texto animado palabra por palabra y un *drop* que cae justo en el nombre. La diferencia en Lumen Blu: **cada servicio se demuestra con trabajo real**.
+## Estructura base (45 s; se acorta/alarga según pedido)
+1. **Gancho** (0–4 s): pregunta o dolor en texto grande Sora 800 `#2f5bff`/`#031236` sobre blanco con halo `#e6edff`. La mascota mira, duda.
+2. **Problema** (4–10 s): escena con vida (feed de Instagram con likes y comentarios, scroll que no se detiene).
+3. **Presentación** (10–16 s): el logo se arma en stop motion; la mascota abre los ojos y brilla. Corte al beat.
+4. **Qué hacemos** (16–38 s): una escena por servicio con **producto real-genérico** (botella "Fresca Azul", zapatilla sin rayas de marca, taza de café) en imágenes/clips realistas; sello **"DEMO · LUMEN BLU"** visible en cada demo.
+5. **Cierre** (38–45 s): logo + "Escribinos, y armamos tu primer video." + **"Hagamos brillar tu marca."**
 
-### Formato por defecto
-- Vertical **1080×1920**, 30 fps (60 si el movimiento lo pide), 25–35 s para promo; 9–15 s para teasers. Pedido distinto → se adapta el formato, la marca no cambia.
-- Fondo `#060B1F` con degradado radial y partículas de luz tenues.
+## Ritmo y sonido
+- 30 fps, cortes en el beat a **124 BPM** (un beat ≈ 0,484 s; un compás de 4 = 1,935 s). Alinear cortes a múltiplos del beat.
+- Música minimal house/dance/techno a 124 BPM. Puede componerse por código (WebAudio/ffmpeg) para evitar derechos de terceros, como en el v2. Voz arriba, música unos −16 a −18 dB bajo la voz con *ducking*.
+- Efectos pocos y realistas (golpes secos, whoosh corto, clic de cámara).
 
-### Estructura
-1. **Gancho (0–4 s):** pregunta en pantalla, palabras clave en cian `#19D8FF`, música subiendo.
-2. **Drop + logo (≈4–8 s):** el fantasmita nace (usar/derivar `assets/animacion/`) en el golpe de la música, con el nombre y "AGENCIA CREATIVA CON IA".
-3. **Servicios con prueba real (≈8–24 s):** por servicio, 2–4 s: número + título + **clip o pieza real** dentro de un marco de celular o placa con esquineros cian, con movimiento de cámara (scroll, paneo, zoom), antes/después o pantalla del proceso con IA. Lo que dice la locución es lo que se ve en ese momento.
-4. **Por qué Lumen Blu (≈24–28 s):** una frase y un dato real o una imagen del equipo.
-5. **Cierre (≈28–32 s):** logo, contacto y botón cian con la llamada a la acción.
+## Imágenes y clips
+- Imágenes: ElevenLabs `creative_generate_image` (el v2 usó Seedream 5 Pro); clips: `creative_generate_video`. Productos reales-genéricos, marcas ficticias, sin logos reales. Revisar cada imagen contra marcas reales antes de usarla.
+- Material aportado por el usuario: usarlo y confirmar permiso si es de terceros; no presentarlo como caso de éxito de Lumen Blu (aún no los hay).
+- Generaciones gastan créditos y no se repiten "para reintentar". **Chequear créditos antes** (`account_get_usage`).
 
-### Tipos de material (en orden de preferencia)
-1. Videos reales de trabajos (reels, anuncios, producciones) → clips recortados en marco de celular.
-2. Fotos de piezas (carruseles, historias, flyers) → en mockup o marco, con paneo.
-3. Grabaciones de pantalla del proceso con IA (Canva, prompts, resultados).
-4. Resultados reales (alcance, ventas) como contador animado, solo con dato verificado.
-5. Clips/imagen generados con IA (ElevenLabs `creative_generate_video` / `creative_generate_image`): último recurso, avisando que son ilustrativos y gastan créditos. No repetir una generación para "reintentar".
+## Audio
+- Voz: `creative_generate_speech` con voice_id `jlgvw3W75cbd6IP0JYwL`, modelo `eleven_v4`. Medir duración y pausas (ffmpeg `silencedetect` o `creative_transcribe_audio`) y fijar los tiempos de texto en pantalla a las palabras.
 
-### Audio
-- **Locución:** ElevenLabs `creative_generate_speech`. La voz se elige de `creative_list_voices` o la da el usuario, nunca de memoria. Para mantener "familia" con Agendate, usar la misma voz que ese video si el usuario la confirma. Pedir 1 toma.
-- **Música:** electro/pop corporativo con un *drop* claro; ubicar el drop midiendo el RMS de la música y alinear el nombre a ese instante. Mezcla: voz arriba, música a ~−18 dB bajo la voz, *ducking* en la locución.
-- Efectos: whoosh/click suaves en transiciones, flash en fotos, nunca saturar.
+## Render
+- Preferido: **Remotion** (React), como el v2; proyecto de referencia en la carpeta `lumen-blu-video` (ver `marca.md`). Alternativa: HTML con `render(t)` capturado con Playwright (Chromium ya instalado) + ffmpeg.
+- Fuentes locales (Sora, Montserrat). H.264, `yuv420p`, AAC, `-movflags +faststart`.
 
-### Sincronización
-Medir la duración y las pausas de la locución (ffmpeg `silencedetect` o transcripción con `creative_transcribe_audio`) y construir el guion de tiempos por palabra. El texto aparece justo cuando se dice.
+## Control de calidad (obligatorio)
+- Hoja de contactos de fotogramas clave (ffmpeg `hstack`/`vstack`), revisar: texto tapado o cortado (error conocido: "Nueva colección"), legibilidad en celular, sello DEMO presente, sin parecido a marcas reales.
+- `ffprobe`: 1080×1920, 30 fps, duración, pista de audio. El audio no se puede escuchar: verificar niveles (RMS) y decirlo.
+- Checklist de reglas de oro antes de entregar.
 
-### Render
-- Animación en HTML/CSS/JS con tiempo controlado por `render(t)` (como `assets/animacion/fuente_animacion_oscuro.html`), capturada fotograma a fotograma con Playwright (Chromium ya instalado, `require('playwright')`), luego `ffmpeg` junta frames + clips reales + audio. Para clips reales, componerlos con ffmpeg (`overlay`, `scale`, `crop`) o como `<video>` con seek por fotograma.
-- Fuentes locales (`@fontsource`), nada que dependa de internet.
-- Codec: H.264, `yuv420p`, `-movflags +faststart`, AAC.
-
-### Control de calidad (obligatorio)
-- Hoja de contactos de fotogramas clave (`hstack` con ffmpeg) y revisar a ojo: texto cortado, logo deformado, solapamientos, legibilidad en celular.
-- `ffprobe`: resolución, fps, duración, que exista pista de audio.
-- No se puede escuchar el audio: decirlo; verificar con niveles (RMS) que haya voz y música.
-- Revisar cada pieza real mostrada: sin datos privados de terceros (teléfonos, nombres de clientes no autorizados).
-
-### Entregables
-`lumen-blu-<tema>.mp4`, portada `.jpg`, fuente `.html` y guion `.md` en una carpeta propia del repo; subirlo a la rama de trabajo y enviar el MP4 al usuario.
+## Entregables
+`lumen-blu-<tema>.mp4`, portada `.jpg`, fuente editable y guion `.md` en carpeta propia; subir a la rama de trabajo y enviar el MP4 al usuario.

@@ -1,29 +1,21 @@
 # Voz de Lumen Blu
 
-> **Borrador a validar con Jonathan.** No existía un manual de voz escrito; esto se deduce del posicionamiento ("agencia creativa con IA") y de los videos anteriores de la misma mano (Agendate Agencia). Cuando el usuario corrija algo, actualizar este archivo.
+Base: sección 1 y 6 del manual. Tono **cercano, directo, comercial, sin tecnicismos**; voseo rioplatense ("escribinos", "armamos", "hagamos").
 
-## Personalidad
-Cercana, ágil y segura. Habla de vos a vos, sin jerga corporativa. La IA es una herramienta que acelera y abarata la producción creativa, nunca un truco: se muestra, no se promete.
+## Cómo escribir
+- Frases cortas, una idea por frase, verbos de acción.
+- Abrir con un gancho que hable del dolor del cliente (Lucía: "tu negocio tiene algo para mostrar… pero nadie lo está viendo").
+- Beneficio antes que herramienta; la IA se nombra como "inteligencia artificial con ojo de diseñador".
+- Sin superlativos vacíos ni datos sin fuente. **Nunca** testimonios, cantidad de clientes, plazos o resultados que no estén en el manual.
+- Venta como **cupos de lanzamiento** ("armamos tu primer video"), no como casos de éxito.
+- Cierre: llamado a escribir (DM o WhatsApp) + **"Lumen Blu. Hagamos brillar tu marca."**
+- Ajustar tono por persona: Lucía (cálido, práctico), Martín (sobrio, premium), Camila (rápido, llamativo).
 
-## Reglas de escritura
-- Español rioplatense con voseo: *escribinos, mirá, contanos, hagámoslo*.
-- Frases cortas. Una idea por frase. Verbos de acción.
-- Abrir con una **pregunta o una promesa concreta** (gancho en menos de 3 s).
-- Beneficio antes que herramienta: "tu marca se ve profesional" antes que "usamos IA".
-- Nada de superlativos vacíos ("los mejores", "innovadores"). Mejor un hecho: plazo, cantidad, ejemplo real.
-- Cierre siempre con llamada a la acción concreta (WhatsApp o Instagram) y el nombre: **Lumen Blu**.
-- Sin números, resultados ni testimonios que no estén verificados.
+## Medida
+30 s ≈ 70–80 palabras; 45 s ≈ 110–120 (el v2 tiene unas 95 y entra justo).
 
-## Estructura típica de locución (30 s ≈ 70–80 palabras)
-1. Gancho: pregunta al cliente. (*¿Tu marca todavía no tiene videos que se vean así?*)
-2. Presentación: **Lumen Blu, agencia creativa con IA.**
-3. Qué hacemos: 3–5 servicios, una frase cada uno, cada uno acompañado de una pieza real.
-4. Por qué nosotros: una frase (velocidad, equipo, método).
-5. Cierre y contacto.
+## Locución
+Voz Mauricio (`jlgvw3W75cbd6IP0JYwL`), `eleven_v4`, comercial, cálida, acento argentino, que venda. Pedir 1 toma salvo que el usuario quiera comparar.
 
-## Locución (voz en off)
-- Voz y música: ver `estilo-video.md`. Dicción clara, ritmo medio-rápido, energía positiva.
-- Escribir cómo se habla: cifras en palabras si se leen mejor, pronunciar "IA" como letras.
-
-## Datos de contacto (confirmar antes de usar)
-- Instagram de Jonathan: `jonathanalvez.mk`. El contacto oficial de Lumen Blu (WhatsApp/Instagram) **debe confirmarlo el usuario** para cada video.
+## Contacto
+El Instagram real de Lumen Blu está **pendiente** (`@lumenblu` es un marcador). Preguntar el contacto al usuario antes de poner uno en pantalla o decirlo en la voz.
