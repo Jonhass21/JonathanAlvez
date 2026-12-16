@@ -43,7 +43,7 @@ Fuente: `Manual_de_marca_Lumen_Blu.pdf`. Ante duda, manda el PDF.
 - **Efectos:** pocos y realistas. Evitar los "dings" y sonidos típicos de IA.
 
 ## Voz en off (ElevenLabs)
-- **Voz:** "Mauricio – Publicidad cálida, Argentina". **voice_id:** `jlgvw3W75cbd6IP0JYwL`. **Modelo:** `eleven_v4`.
+- **Voz:** "Mauricio – Publicidad cálida, Argentina". **voice_id:** `jIgvw3W75cbd6IP0JYwL`. **Modelo:** `eleven_v4`.
 - **Estilo:** comercial, cálido, acento argentino, que venda.
 - Guion de la voz del video v2: *"Tu negocio tiene algo para mostrar… pero nadie lo está viendo. En Instagram, el scroll no perdona: si tu contenido no se mueve, se pierde. Por eso existe Lumen Blu: una agencia creativa con inteligencia artificial, que hace brillar tu marca. Animamos tu logo. Creamos reels que muestran tus productos como se merecen. Y hacemos que tus lanzamientos se noten. Para comercios, profesionales y emprendedores. Rápido, profesional y accesible: inteligencia artificial con ojo de diseñador. ¿Listo para que te vean? Escribinos, y armamos tu primer video. Lumen Blu. Hagamos brillar tu marca."*
 

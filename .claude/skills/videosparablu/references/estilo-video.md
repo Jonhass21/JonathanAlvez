@@ -23,7 +23,7 @@ Gráficos sobre fondo liso, formas abstractas, "cuadraditos sin vida", imágenes
 - Generaciones gastan créditos y no se repiten "para reintentar". **Chequear créditos antes** (`account_get_usage`).
 
 ## Audio
-- Voz: `creative_generate_speech` con voice_id `jlgvw3W75cbd6IP0JYwL`, modelo `eleven_v4`. Medir duración y pausas (ffmpeg `silencedetect` o `creative_transcribe_audio`) y fijar los tiempos de texto en pantalla a las palabras.
+- Voz: `creative_generate_speech` con voice_id `jIgvw3W75cbd6IP0JYwL`, modelo `eleven_v4`. Medir duración y pausas (ffmpeg `silencedetect` o `creative_transcribe_audio`) y fijar los tiempos de texto en pantalla a las palabras.
 
 ## Render
 - Preferido: **Remotion** (React), como el v2; proyecto de referencia en la carpeta `lumen-blu-video` (ver `marca.md`). Alternativa: HTML con `render(t)` capturado con Playwright (Chromium ya instalado) + ffmpeg.
@@ -36,3 +36,9 @@ Gráficos sobre fondo liso, formas abstractas, "cuadraditos sin vida", imágenes
 
 ## Entregables
 `lumen-blu-<tema>.mp4`, portada `.jpg`, fuente editable y guion `.md` en carpeta propia; subir a la rama de trabajo y enviar el MP4 al usuario.
+
+## Aprendizajes del promo v3
+- La voz Mauricio es `jIgvw3W75cbd6IP0JYwL` (el PDF del manual lo muestra con "l" minúscula por la tipografía; es una "I" mayúscula).
+- La locución de 85 palabras dura ~36 s: se arma el video **desde los tiempos de la voz** (`words` con start/end que devuelve ElevenLabs) y se corta/ubica por frases (`promo-v3/alinear_voz.py`), con escenas en múltiplos de beat a 124 BPM.
+- Imágenes de producto: Seedream 5 Pro, fondo blanco, normalizar el fondo a blanco puro y componer con `mix-blend-mode:multiply`. Costo observado: ~409 créditos por imagen, ~256 por 36 s de voz.
+- `loudnorm` recorta el final de la voz: aplicar `apad` + `atrim` antes de mezclar.

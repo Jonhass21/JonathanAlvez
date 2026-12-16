@@ -15,7 +15,7 @@ Base: sección 1 y 6 del manual. Tono **cercano, directo, comercial, sin tecnici
 30 s ≈ 70–80 palabras; 45 s ≈ 110–120 (el v2 tiene unas 95 y entra justo).
 
 ## Locución
-Voz Mauricio (`jlgvw3W75cbd6IP0JYwL`), `eleven_v4`, comercial, cálida, acento argentino, que venda. Pedir 1 toma salvo que el usuario quiera comparar.
+Voz Mauricio (`jIgvw3W75cbd6IP0JYwL`, con i mayúscula en "jIgvw"), `eleven_v4`, comercial, cálida, acento argentino, que venda. Pedir 1 toma salvo que el usuario quiera comparar.
 
 ## Contacto
 El Instagram real de Lumen Blu está **pendiente** (`@lumenblu` es un marcador). Preguntar el contacto al usuario antes de poner uno en pantalla o decirlo en la voz.

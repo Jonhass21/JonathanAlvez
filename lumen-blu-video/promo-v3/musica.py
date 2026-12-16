@@ -2,7 +2,7 @@
 Uso: python3 musica.py [salida.wav]"""
 import sys, numpy as np
 from scipy.signal import lfilter, butter, sosfilt
-SR=44100; BPM=124; BEAT=60/BPM; BAR=BEAT*4; NB=23; TOTAL=NB*BAR
+SR=44100; BPM=124; BEAT=60/BPM; BAR=BEAT*4; NB=22; TOTAL=NB*BAR
 N=int(TOTAL*SR)+SR  # un segundo de cola
 rng=np.random.default_rng(7)
 L=np.zeros(N); R=np.zeros(N)
@@ -31,47 +31,37 @@ def whoosh(d=0.45,up=True):
         fc=300+ (6000 if up else 6000)*((k/len(t)) if up else 1-(k/len(t)))**2
         sos=butter(2,[fc*0.6,min(fc*1.6,20000)],'band',fs=SR,output='sos'); out[k:k+1024]=sosfilt(sos,n[k:k+1024]) if k==0 else sosfilt(sos,n[k:k+1024])
     env=np.sin(np.pi*np.linspace(0,1,len(t)))**1.5; return out*env*0.35
-# ---- patrón
-kick_times=[]; drop=5*BAR
+# ---- patrón (n = número de beat; el drop cae en el beat 24 = compás 7)
+kick_times=[]; drop=24*BEAT
 for b in range(NB):
     for q in range(4):
-        t0=b*BAR+q*BEAT
-        if b<5:
-            if b==4 and q==3: continue          # respiro antes del drop
-            kick_times.append((t0,0.55+0.1*b))   # kicks más suaves antes del drop
-        elif b<21:
-            kick_times.append((t0,1.0))
-        elif b==21:
-            if q<2: kick_times.append((t0,0.9))
-        # b>=22: sin kick (cola)
+        n=b*4+q; t0=n*BEAT
+        if n<24:
+            if n==23: continue                  # respiro antes del drop
+            kick_times.append((t0,0.5+0.02*n))   # kicks que van creciendo
+        elif n<84: kick_times.append((t0,1.0))
+        elif n<87: kick_times.append((t0,0.8))
 k=kick()
 kbus=np.zeros(N)
 for t0,g in kick_times:
     i=int(t0*SR); kbus[i:i+len(k)]+=k[:N-i]*g if i<N else 0
-for t0,g in kick_times: pass
-# filtro que abre en los compases 1-5 (sobre los kicks + capas)
-body=np.zeros(N)
 for b in range(NB):
     for q in range(4):
-        t0=b*BAR+q*BEAT
-        if b>=5 and b<21:
-            # hat off-beat y 16avos
+        n=b*4+q; t0=n*BEAT
+        if n==78:
+            for f,pn in ((220,-0.5),(261.6,-0.2),(329.6,0.2),(392,0.5),(493.9,0.0)): add(None,t0,pluck(f,2.2)*1.8,1.0,pn)
+        if 24<=n<84:
             add(None,t0+BEAT/2,hat(False),1.0,0.15)
             if q%2==1: add(None,t0+BEAT*0.5,hat(True),0.55,-0.15)
-            if b>=8: add(None,t0+BEAT*0.75,hat(False),0.5,0.3)
+            if n>=32: add(None,t0+BEAT*0.75,hat(False),0.5,0.3)
             if q in (1,3): add(None,t0,clap(),0.9)
-            # bajo en contratiempos
-            f=[55,55,65.4,49][b%4 if b>=5 else 0]
+            f=[55,55,65.4,49][b%4]
             add(None,t0+BEAT/2,bass(f),1.0)
             if q==3: add(None,t0+BEAT*0.75,bass(f*1.5,0.15),0.6)
-            if b>=9 and q in (1,3): add(None,t0+BEAT*0.5,pluck([220,261.6,329.6,392][ (b+q)%4 ]),0.9,0.4 if q==1 else -0.4)
-        elif b>=2 and b<5:
-            add(None,t0+BEAT/2,hat(False),0.6+0.1*b,0.15)
-            if b>=3 and q in (1,3): add(None,t0,clap(),0.4)
-        elif b==21 and q==0:
-            for f,pn in ((220,-0.5),(261.6,-0.2),(329.6,0.2),(392,0.5),(493.9,0.0)): add(None,t0,pluck(f,1.8)*1.8,1.0,pn)
-        elif b>=20 and b<21 and q in (1,3):
-            add(None,t0+BEAT/2,hat(False),0.6,0.15)
+            if n>=36 and q in (1,3): add(None,t0+BEAT*0.5,pluck([220,261.6,329.6,392][(b+q)%4]),0.9,0.4 if q==1 else -0.4)
+        elif 8<=n<24:
+            add(None,t0+BEAT/2,hat(False),0.5+0.02*n,0.15)
+            if n>=16 and q in (1,3): add(None,t0,clap(),0.4)
 # riser compases 4-5 (bars index 3,4)
 t=t_(2*BAR); nz=rng.standard_normal(len(t)); ris=np.zeros_like(nz)
 for kk in range(0,len(t),2048):
@@ -79,11 +69,11 @@ for kk in range(0,len(t),2048):
 ris*=np.linspace(0,1,len(t))**2.2*0.5
 # corte de silencio justo antes del drop
 cut=int((drop-BEAT*0.5)*SR); 
-add(None,3*BAR,ris[:len(t)],1.0)
+add(None,4*BAR,ris[:len(t)],1.0)
 # whoosh en los barridos de escena (±0.17 s)
 for b in [2,5,8,11,14,17,19,21][1:]:
     pass
-sc=[2*BAR,8*BAR,11*BAR,14*BAR,17*BAR,19*BAR,21*BAR]
+sc=[10*BEAT,34*BEAT,40*BEAT,48*BEAT,56*BEAT,68*BEAT,78*BEAT]
 for s in sc: add(None,s-0.2,whoosh(0.45,True),0.7)
 # impacto del drop
 imp=t_(1.2); ni=rng.standard_normal(len(imp)); add(None,drop,sosfilt(butter(2,2500,'low',fs=SR,output='sos'),ni)*np.exp(-imp*4)*0.35,1.0)
