@@ -54,3 +54,8 @@ La cuenta informa y enseña; la venta viene después. Cada pieza se escribe para
 - "Ojo de diseñador" es un eslogan de marca: **no va como texto ni en la voz de las piezas**. El criterio se muestra en el resultado.
 - En las piezas de atraer/nutrir no se dice "te animamos con IA" ni se ofrece el servicio: se explica por qué algo funciona.
 - Voz de Mauricio: frases cortas, calidez ("Mirá qué cambia…"), pausas con `[pause]`, etiqueta `[warmly]` al inicio, una explicación por frase.
+
+## 8. Audio (confirmado por Jona, 16/12)
+- Voz siempre Mauricio (`jIgvw3W75cbd6IP0JYwL`, `eleven_v4`). Música siempre techno / minimal house a 124 BPM, baja bajo la voz.
+- Efectos solo realistas y pocos (clic de lápiz, papel, golpe suave). **Nada de sonidos típicos de IA**: dings, campanitas, brillos/sparkles, blips, acordes de "logro".
+- Fuente del plan vigente: PDF "Lumen Blu plan editorial de 14 contenidos" (reemplaza a las 50 ideas). Reglas: sin personajes, IA no es el tema, etiqueta "Ejemplo ilustrativo" (sin sello DEMO), mascota solo en el cierre, sin usuario de Instagram en pantalla hasta confirmarlo.

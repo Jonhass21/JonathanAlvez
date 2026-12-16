@@ -62,15 +62,11 @@ for t0,g in kicks:
     i=int(t0*SR); kb[i:i+len(k)]+=k[:N-i]*g
 # pad suave de inicio
 t=t_(b(15)); pad=(np.sin(2*np.pi*110*t)+0.5*np.sin(2*np.pi*164.8*t))*0.04*np.minimum(1,t*2); pad*=np.concatenate([np.ones(len(t)-int(0.6*SR)),np.linspace(1,0,int(0.6*SR))]); add(0,pad,1.0)
-# ---------- efectos ----------
-for t0 in (T2,T3,T4,T5,T6): add(t0-0.15,whoosh(0.5),0.8)
-add(T2L,pencil(),1.0,0.2)                          # el logo "firma"
-for i,t0 in enumerate(PE): add(t0,pop_(480+50*i),0.9,-0.3+0.15*i)
-add(T4+0.05,thud(.7),1.0)
-add(T5+0.02,crumple(0.75),1.0,0.0)                 # papel que se arruga (desorden de 19 s)
+# ---------- efectos (solo los del plan, realistas) ----------
+add(T2L,pencil(),1.0,0.2)                          # clic de lápiz: el logo "firma"
+add(T5+0.02,crumple(0.75),1.0,0.0)                 # papel que se arruga en el desorden de 19 s
 for i in range(5): add(T5+0.3+i*0.38,crumple(0.25)*0.7,0.7,-0.4+0.2*i)
-add(T6,thud(.8),1.0); add(T7,thud(1.0),1.0)         # reorden y golpe suave al cerrar
-for f,p in ((261.6,-.3),(329.6,0),(392,.3)): add(T7+0.1,pluck(f,1.4)*1.6,0.8,p)
+add(T7,thud(1.0),1.0)                              # golpe suave al cerrar
 # ---------- mezcla ----------
 duck=np.ones(N)
 for t0,g in kicks:
