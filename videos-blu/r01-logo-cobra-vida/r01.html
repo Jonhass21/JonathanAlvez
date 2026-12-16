@@ -41,12 +41,8 @@ html,body{margin:0;background:#fff}
 
 <!-- ============ ESCENAS 2 y 3: fondo + logo ============ -->
 <div class="layer" id="m" style="display:none">
- <img id="bgG" src="img/granos.jpg" class="a" style="left:0;top:0;width:1080px;height:1920px;transform-origin:540px 900px">
- <img id="bgT" src="img/taza.jpg" class="a" style="left:0;top:0;width:1080px;height:1920px;transform-origin:540px 1300px;display:none">
- <div class="a" id="ov" style="left:0;top:0;width:1080px;height:1920px;background:rgba(18,8,3,.6)"></div>
- <div class="a" id="ovT" style="left:0;top:0;width:1080px;height:1920px;background:linear-gradient(180deg,rgba(10,5,2,.72) 0%,rgba(10,5,2,.35) 34%,rgba(10,5,2,0) 52%,rgba(10,5,2,.12) 100%);display:none"></div>
- <div class="a" style="left:0;top:0;width:1080px;height:1920px;background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,0) 45%,rgba(0,0,0,.55) 100%)"></div>
- <svg class="a" id="steamT" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+ <div class="a" id="bgC" style="left:0;top:0;width:1080px;height:1920px;background:radial-gradient(ellipse at 50% 42%,#7a3a1c 0%,#4a2212 45%,#2a120a 100%)"></div>
+ <svg class="a" id="dec" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
  <svg class="a" id="emb" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
  <!-- logo Café Lumbre -->
  <div class="layer" id="L" style="transform-origin:540px 770px">
@@ -67,7 +63,7 @@ html,body{margin:0;background:#fff}
   <div class="a" id="wm2" style="left:0;top:884px;width:1080px;text-align:center;white-space:nowrap;font:900 188px Fraunces,serif;letter-spacing:-0.01em;color:#f6e7d0;text-shadow:0 8px 34px rgba(0,0,0,.5);line-height:1.1"></div>
  </div>
  <svg class="a" id="gsv2" style="left:0;top:0;pointer-events:none" width="1080" height="1920" viewBox="0 0 1080 1920"><g id="G2"></g></svg>
- <div class="a T" id="s3t" style="left:0;top:700px;width:1080px;font-size:96px;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.55);display:none"></div>
+ <div class="a T" id="s3t" style="left:0;top:1160px;width:1080px;font-size:96px;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.55);display:none"></div>
  <div class="demo" id="seal" style="display:none">DEMO · LUMEN BLU</div>
 </div>
 
@@ -154,7 +150,6 @@ function mkSteam(parent,n,x0,y0,len,spread,w){const o=[];for(let k=0;k<n;k++){co
  o.push({p:svgEl('path',{fill:'none',stroke:'url(#'+id+')','stroke-width':w,'stroke-linecap':'round',filter:'url(#blur6)'},parent),x0:x0+(k-(n-1)/2)*spread,y0,len,seed:k*2.3+1})}return o}
 function drawSteam(S,t,a,t0){S.forEach(w=>{const grow=clamp((t-t0)/0.9);let d='';const N=36;for(let i=0;i<=N;i++){const s=i/N*grow;const y=w.y0-s*w.len;const x=w.x0+Math.sin(s*7+t*2.3+w.seed)*34*s+Math.sin(s*3-t*1.4+w.seed*2)*20*s;d+=(i?'L':'M')+x.toFixed(1)+','+y.toFixed(1)}w.p.setAttribute('d',d);w.p.setAttribute('opacity',a)})}
 const stBean=mkSteam($('steam'),3,540,420,300,56,12);
-const stCup=mkSteam($('steamT'),2,545,1120,230,40,9);
 
 /* ---------- semilla (bean) ---------- */
 function beanState(t){ // devuelve y relativo, sx, sy (stop-motion a 12 fps)
@@ -173,6 +168,19 @@ function beanState(t){ // devuelve y relativo, sx, sy (stop-motion a 12 fps)
 function initPos(){const sh=[$('m'),$('s4')].map(e=>e.style.display);$('m').style.display='block';
  pos=ALL.map(o=>{const r=o.e.getBoundingClientRect();return {cx:r.left+r.width/2,cy:r.top+r.height*0.55}});
  $('m').style.display=sh[0]}
+
+/* ---------- decoración vectorial del fondo ---------- */
+const dec=$('dec'),RB=rng(21),FB=[];
+for(let i=0;i<16;i++){const g=svgEl('g',{},dec);svgEl('ellipse',{rx:22,ry:32,fill:'none',stroke:'#f6e7d0','stroke-width':3},g);svgEl('path',{d:'M0,-30 C10,-14 -10,-6 0,6 C6,16 -2,22 0,30',fill:'none',stroke:'#f6e7d0','stroke-width':3,'stroke-linecap':'round'},g);
+ FB.push({g,x:RB()*1080,sp:.025+RB()*.04,ph:RB(),sc:.6+RB()*1.1,rt:RB()*360,rs:(RB()-.5)*50})}
+const RG=[];for(let i=0;i<6;i++)RG.push(svgEl('circle',{fill:'none',stroke:'#ff9a4a','stroke-width':4},dec));
+function decor(t){
+ FB.forEach(f=>{const u=((t*f.sp+f.ph)%1);const y=2000-u*2200;f.g.setAttribute('transform',`translate(${f.x+Math.sin(u*7+f.ph*9)*40},${y}) rotate(${f.rt+t*f.rs}) scale(${f.sc})`);f.g.setAttribute('opacity',.1*Math.sin(Math.PI*u)+.03)});
+ // anillos: uno por cada choque de la semilla y uno por compás desde el corte
+ const ev=[...IMP.map(x=>[x,540,760+0]),[B12,540,700]];for(let k=0;b(12+4*k)<TW2;k++)if(k>0)ev.push([b(12+4*k),540,700]);
+ RG.forEach(r=>r.setAttribute('opacity',0));
+ let n=0;ev.forEach(([t0,x,y])=>{const u=(t-t0)/0.9;if(u>0&&u<1&&n<RG.length){const r=RG[n++];r.setAttribute('cx',x);r.setAttribute('cy',y);r.setAttribute('r',60+eo(u)*520);r.setAttribute('opacity',(1-u)*.5);r.setAttribute('stroke-width',8*(1-u)+1)}});
+}
 /* ---------- render ---------- */
 function render(t){
  T=t;
@@ -199,15 +207,11 @@ function render(t){
  /* ---- S2 / S3 ---- */
  if(inM){
   const s3=t>=B12;
-  $('bgG').style.display=s3?'none':'block';$('bgT').style.display=s3?'block':'none';
-  $('ov').style.display=s3?'none':'block';$('ovT').style.display=s3?'block':'none';
   $('seal').style.display='block';
-  const e12=eob(P(t,B12,B12+0.6),1.3);
-  if(!s3){const z=lerp(1.14,1.26,P(t,TW1,B12));$('bgG').style.transform=`scale(${z})`}
-  else{const z=lerp(1.2,1.06,eo(P(t,B12,B12+0.9)))+0.02*P(t,B12+.9,TW2);$('bgT').style.transform=`scale(${z})`}
+  decor(t);
   // logo
   const L=$('L');const e=eoE(P(t,B12,B12+0.5));
-  L.style.transform=`translate(0px,${lerp(150,-300,e)}px) scale(${lerp(1,.6,e)})`;
+  L.style.transform=`translate(0px,${lerp(150,-70,e)}px) scale(${lerp(1,.86,e)})`;
   // semilla
   const bs=beanState(t);const bean=$('bean');
   bean.setAttribute('transform',`translate(540,${600+bs.y}) scale(${bs.sx},${bs.sy})`);bean.setAttribute('opacity',bs.vis);
@@ -216,7 +220,6 @@ function render(t){
   $('lglow').setAttribute('opacity',clamp((t-IMP[2])*2)*(.5+.3*pulse));
   // vapor
   drawSteam(stBean,t,clamp((t-T_STEAM)*2)*(1-e),T_STEAM);
-  drawSteam(stCup,t,s3?clamp((t-B12-.3)*1.5)*.8:0,B12+.2);
   // letras
   const sp=$('sp');sp.innerHTML='';
   const xs=lerp(150,950,P(t,b(4)+b(6),b(4)+b(8)));
@@ -237,7 +240,7 @@ function render(t){
   $('s3t').style.display=s3?'block':'none';
   if(s3)popWords(s3s,t,B12+0.3,0.17,.45,50);
   // destello de corte
-  const fl=P(t,B12,B12+0.16);$('flash').style.opacity=t>=B12&&fl<1?(1-fl)*.85:0;
+  const fl=P(t,B12,B12+0.16);$('flash').style.opacity=t>=B12&&fl<1?(1-fl)*.4:0;
  }else $('flash').style.opacity=0;
 
  /* ---- S4 ---- */
