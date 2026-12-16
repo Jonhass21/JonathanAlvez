@@ -43,3 +43,14 @@ Referencia de calidad: publicidad de TV, radio y YouTube de grandes marcas (nive
 - **Usar:** una verdad humana y concreta (algo que le pasa a un dueño de negocio todos los días), contraste corto ("Tu negocio nunca para. Tu logo, sí."), imágenes cotidianas, verbos de oficio. Una sola idea por pieza y una línea final que se recuerde.
 - **Atraer ≠ vender duro:** se muestra el nivel del trabajo y se invita a conversar (comentar el rubro); el servicio se entiende por lo que se ve.
 - **Look del último promo (Reels 1):** títulos en mayúsculas Sora 800, última línea en azul, rótulo chico "01 / 02 / 03", sello DEMO arriba a la izquierda, tarjetas con sombra suave, mascota chica como compañera abajo a la derecha (gris y triste en el problema, azul en la solución), celulares con feed simulado, el logo del café ficticio pasando de gris a azul. Las demos usan la paleta azul de marca.
+
+## 7. Línea de comunicación por buyer persona (hipótesis a validar)
+La cuenta informa y enseña; la venta viene después. Cada pieza se escribe para una persona.
+| Persona | Qué le importa | Cómo se le habla | Ejemplo de entrada |
+|---|---|---|---|
+| **Lucía** (comercio local, prioridad) | Que su local se vea bien y se note en Instagram, sin perder tiempo | Cálido, práctico, con ejemplos de su rubro. Explica el porqué de cada cosa | "Este logo está aburrido… y un logo aburrido no vende." |
+| **Martín** (profesional independiente) | Verse serio y transmitir confianza | Sobrio, pausado, sin chistes; ritmo lento y paleta seria | "Lo primero que ven de vos es tu presentación." |
+| **Camila** (emprendedora con lanzamiento) | Contenido rápido y llamativo para lanzar con poco presupuesto | Ágil, con formatos y tendencias; ritmo alto | "Lanzás en una semana. Con una foto alcanza." |
+- "Ojo de diseñador" es un eslogan de marca: **no va como texto ni en la voz de las piezas**. El criterio se muestra en el resultado.
+- En las piezas de atraer/nutrir no se dice "te animamos con IA" ni se ofrece el servicio: se explica por qué algo funciona.
+- Voz de Mauricio: frases cortas, calidez ("Mirá qué cambia…"), pausas con `[pause]`, etiqueta `[warmly]` al inicio, una explicación por frase.

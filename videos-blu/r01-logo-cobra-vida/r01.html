@@ -31,7 +31,8 @@ html,body{margin:0;background:#fff}
 <!-- ============ ESCENA 1: gancho ============ -->
 <div class="layer" id="s1">
  <div class="a" style="left:-300px;top:200px;width:1680px;height:1680px;border-radius:50%;background:radial-gradient(circle,#e6edff 0%,rgba(230,237,255,.55) 40%,rgba(230,237,255,0) 70%)"></div>
- <div class="a T" id="s1t" style="left:0;top:250px;width:1080px;font-size:104px"></div>
+ <div class="a T" id="s1t" style="left:0;top:250px;width:1080px;font-size:98px"></div>
+ <div class="a T blue" id="s1u" style="left:0;top:520px;width:1080px;font-size:50px"></div>
  <div class="a" id="bl" style="left:150px;top:700px;width:780px;height:470px;border-radius:30px;background:#fff;border:2px solid #e4e7ec;box-shadow:0 14px 40px rgba(3,18,54,.07)">
   <svg class="a" style="left:310px;top:56px" width="160" height="190" viewBox="-80 -95 160 190"><g transform="rotate(25)"><ellipse rx="52" ry="78" fill="#a3a9b3"/><path d="M0,-74 C14,-40 -14,-10 0,20 C10,44 -4,58 0,74" stroke="#fff" stroke-width="8" fill="none"/></g></svg>
   <div class="a" style="left:0;top:290px;width:780px;text-align:center;font:400 96px Arial,'Liberation Sans',Helvetica,sans-serif;color:#9097a1;letter-spacing:0">Café Lumbre</div>
@@ -63,26 +64,28 @@ html,body{margin:0;background:#fff}
   <div class="a" id="wm2" style="left:0;top:884px;width:1080px;text-align:center;white-space:nowrap;font:900 188px Fraunces,serif;letter-spacing:-0.01em;color:#f6e7d0;text-shadow:0 8px 34px rgba(0,0,0,.5);line-height:1.1"></div>
  </div>
  <svg class="a" id="gsv2" style="left:0;top:0;pointer-events:none" width="1080" height="1920" viewBox="0 0 1080 1920"><g id="G2"></g></svg>
- <div class="a T" id="s3t" style="left:0;top:1160px;width:1080px;font-size:96px;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.55);display:none"></div>
- <div class="demo" id="seal" style="display:none">DEMO · LUMEN BLU</div>
-</div>
+ <div class="a T" id="s3t" style="left:0;top:1190px;width:1080px;font-size:88px;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.55);display:none"></div>
+ <div class="a" id="lab" style="left:0;top:175px;width:1080px;text-align:center"><div id="labN" style="font:600 30px Mont;letter-spacing:.5em;padding-left:.5em;color:#ff9a4a;height:44px"></div><div class="T" id="labT" style="font-size:74px;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.5)"></div><div class="M" id="labS" style="font-size:34px;color:#ffe9cc;font-weight:600;margin-top:20px;text-transform:none;letter-spacing:.12em"></div></div>
+ </div>
 
 <!-- ============ ESCENA 4: cierre ============ -->
 <div class="layer" id="s4" style="display:none">
  <div class="a" style="left:-300px;top:120px;width:1680px;height:1680px;border-radius:50%;background:radial-gradient(circle,#e6edff 0%,rgba(230,237,255,.55) 40%,rgba(230,237,255,0) 70%)"></div>
  <svg class="a" id="gsv4" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920"><g id="G4"></g></svg>
- <div class="a T" id="s4t" style="left:0;top:790px;width:1080px;font-size:112px"></div>
+ <div class="a T" id="s4t" style="left:0;top:790px;width:1080px;font-size:108px"></div>
  <div class="a M" id="s4s1" style="left:0;top:1060px;width:1080px;font-size:30px;line-height:1.7"></div>
+ <div class="a M" id="s4f" style="left:0;top:1560px;width:1080px;font-size:28px;letter-spacing:.16em;text-transform:none;color:#2f5bff;font-weight:600"></div>
  <div class="a" id="s4h" style="left:200px;top:1250px;width:680px;height:120px;border-radius:60px;background:linear-gradient(90deg,#1fdcff,#2f5bff);box-shadow:0 20px 50px rgba(47,91,255,.4);display:flex;align-items:center;justify-content:center;font:800 46px Sora;color:#fff;letter-spacing:-0.01em">@lumenblu_agencia</div>
- <img id="s4logo" src="../comun/lumen-blu_horizontal_claro.png" class="a" style="left:300px;top:1400px;width:480px;mix-blend-mode:multiply">
+ <img id="s4logo" src="../comun/lumen-blu_horizontal_claro.png" class="a" style="left:300px;top:1390px;width:480px;mix-blend-mode:multiply">
 </div>
 
+<div class="demo" id="seal">DEMO · LUMEN BLU</div>
 <!-- mascota escena 1 -->
 <svg class="a" id="gsv1" style="left:0;top:0;pointer-events:none;z-index:20" width="1080" height="1920" viewBox="0 0 1080 1920"><g id="G1"></g></svg>
 <div id="wipe"></div><div id="flash"></div>
 </div>
 <script>
-const W=1080,H=1920,BEAT=60/124,TOTAL=21*BEAT,b=n=>n*BEAT;
+const W=1080,H=1920,BEAT=60/124,TOTAL=47*BEAT,b=n=>n*BEAT,VO=0.09; // VO: la voz entra 0,09 s después para caer en el beat
 const clamp=(x,a=0,c=1)=>Math.min(c,Math.max(a,x)),P=(t,a,c)=>clamp((t-a)/(c-a)),lerp=(a,c,x)=>a+(c-a)*x;
 const eo=x=>1-Math.pow(1-x,3),eoE=x=>x>=1?1:1-Math.pow(2,-10*x),eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
 const eob=(x,c=1.70158)=>{const y=x-1;return 1+(c+1)*y*y*y+c*y*y};
@@ -93,11 +96,12 @@ function svgEl(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(co
 function words(el,txt,cls){el.innerHTML=txt.split(' ').map(w=>'<span class="w '+(cls||'')+'">'+w+'</span>').join(' ');return [...el.children]}
 function popWords(sp,t,t0,gap,dur=.42,dist=44){sp.forEach((s,i)=>{const e=eob(P(t,t0+i*gap,t0+i*gap+dur),2);s.style.opacity=clamp((t-(t0+i*gap))*14);s.style.transform='translateY('+((1-e)*dist)+'px) scale('+(0.85+0.15*e)+')'})}
 
-/* ---------- tiempos (segundos) ---------- */
-const TW1=b(4), TW2=b(17), B12=b(12);
-const IMP=[b(4)+b(1),b(4)+b(1.5),b(4)+b(1.75)]; // choques de la semilla (sonido de taza)
-const T_STEAM=b(4)+b(2), T_CAFE=b(4)+b(3), T_LUMB=b(4)+b(4), GAP=BEAT/4;
-
+/* ---------- tiempos (segundos; frases de la voz + VO) ---------- */
+const TW1=b(10), TM=b(34), TW2=b(38), WIPE=0.9;           // cortina 1 · logo sube · cortina 2
+const B12=TM;
+const IMP=[b(16),b(16.5),b(16.75)];                         // la semilla rebota ("rebota")
+const T_STEAM=10.62, T_CAFE=13.32, GAP=0.16, T_LUMB=14.0;   // vapor · letras "de a una"
+const T_GLINT=15.3, T_LINE=14.95;
 /* ---------- mascota ---------- */
 function mkGhost(g){
  g.innerHTML=`<ellipse class="hh" cx="100" cy="125" rx="190" ry="190" fill="url(#gh)"/>
@@ -124,16 +128,27 @@ const G1=$('G1'),G2=$('G2'),G4=$('G4');[G1,G2,G4].forEach(mkGhost);
 svgEl('clipPath',{id:'gc'},document.querySelector('defs')).innerHTML='<use href="#gpath"/>';
 
 /* ---------- texto ---------- */
-const s1w=words($('s1t'),'Este logo está aburrido.');
-$('s1t').innerHTML='<span class="w">Este</span> <span class="w">logo</span><br><span class="w">está</span> <span class="w blue">aburrido.</span>';
+$('s1t').innerHTML='<span class="w">ESTE</span> <span class="w">LOGO</span><br><span class="w">ESTÁ</span> <span class="w blue">ABURRIDO.</span>';
 const s1s=[...$('s1t').querySelectorAll('.w')];
-$('s3t').innerHTML='<span class="w">¿Y</span> <span class="w">si</span> <span class="w">el</span> <span class="w">tuyo</span><br><span class="w" style="color:#ff9a4a">hiciera</span> <span class="w" style="color:#ff9a4a">esto?</span>';
+$('s1u').innerHTML='<span class="w">Y</span> <span class="w">UN</span> <span class="w">LOGO</span> <span class="w">ABURRIDO</span> <span class="w">NO</span> <span class="w">VENDE.</span>';
+const s1u=[...$('s1u').querySelectorAll('.w')];
+$('s3t').innerHTML='<span class="w">¿Y</span> <span class="w">SI</span> <span class="w">EL</span> <span class="w">TUYO</span><br><span class="w" style="color:#ff9a4a">HICIERA</span> <span class="w" style="color:#ff9a4a">ESTO?</span>';
 const s3s=[...$('s3t').querySelectorAll('.w')];
-$('s4t').innerHTML='<span class="w">Comentá</span><br><span class="w blue">tu rubro.</span>';
+$('s4t').innerHTML='<span class="w">COMENTÁ</span><br><span class="w blue">TU RUBRO.</span>';
 const s4s=[...$('s4t').querySelectorAll('.w')];
-$('s4s1').innerHTML='<span class="w">Animamos un logo</span><br><span class="w">de ese rubro en el próximo reel</span>';
+$('s4s1').innerHTML='<span class="w">Y animamos un logo de ese rubro</span><br><span class="w">en el próximo reel</span>';
 const s4m=[...$('s4s1').querySelectorAll('.w')];
-
+$('s4f').textContent='Hagamos brillar tu marca.';
+const LABS=[ // [t0,t1,num,título,sub]
+ [4.95,7.15,'','MIRÁ QUÉ CAMBIA<br>CUANDO SE MUEVE.',''],
+ [7.27,10.45,'01','EL GRANO<br>REBOTA.','Le da carácter.'],
+ [10.55,13.0,'02','EL VAPOR.','Cuenta de qué rubro es.'],
+ [13.1,16.3,'03','LAS LETRAS ENTRAN<br>DE A UNA.','Así se leen mejor.']];
+const labN=$('labN'),labT=$('labT'),labS=$('labS');let labIdx=-1,labSp=[];
+function setLab(t){let k=-1;LABS.forEach((l,i)=>{if(t>=l[0]&&t<l[1])k=i});
+ $('lab').style.display=k<0?'none':'block';if(k<0){labIdx=-1;return}
+ if(k!==labIdx){labIdx=k;const l=LABS[k];labN.textContent=l[2];labT.innerHTML=l[3].split('<br>').map(r=>r.split(' ').map(w=>'<span class="w">'+w+'</span>').join(' ')).join('<br>');labS.textContent=l[4];labSp=[...labT.querySelectorAll('.w')]}
+ const l=LABS[k];popWords(labSp,t,l[0],0.13,.42,40);const e=P(t,l[0]+.35,l[0]+.8);labN.style.opacity=e;labS.style.opacity=e;labS.style.transform=`translateY(${(1-e)*14}px)`}
 /* ---------- letras del logo ---------- */
 function letters(el,txt,t0,rot){el.innerHTML=txt.split('').map(c=>'<span class="lt">'+c+'</span>').join('');return [...el.children].map((e,i)=>({e,t0:t0+i*GAP,r:rot[i%rot.length]}))}
 const L1=letters($('wm1'),'CAFÉ',T_CAFE,[-9,7,-6,10]);
@@ -149,13 +164,13 @@ function mkSteam(parent,n,x0,y0,len,spread,w){const o=[];for(let k=0;k<n;k++){co
  g.innerHTML='<stop offset="0" stop-color="#fff3df" stop-opacity="0"/><stop offset=".25" stop-color="#fff3df" stop-opacity=".75"/><stop offset=".7" stop-color="#fff3df" stop-opacity=".3"/><stop offset="1" stop-color="#fff3df" stop-opacity="0"/>';
  o.push({p:svgEl('path',{fill:'none',stroke:'url(#'+id+')','stroke-width':w,'stroke-linecap':'round',filter:'url(#blur6)'},parent),x0:x0+(k-(n-1)/2)*spread,y0,len,seed:k*2.3+1})}return o}
 function drawSteam(S,t,a,t0){S.forEach(w=>{const grow=clamp((t-t0)/0.9);let d='';const N=36;for(let i=0;i<=N;i++){const s=i/N*grow;const y=w.y0-s*w.len;const x=w.x0+Math.sin(s*7+t*2.3+w.seed)*34*s+Math.sin(s*3-t*1.4+w.seed*2)*20*s;d+=(i?'L':'M')+x.toFixed(1)+','+y.toFixed(1)}w.p.setAttribute('d',d);w.p.setAttribute('opacity',a)})}
-const stBean=mkSteam($('steam'),3,540,420,300,56,12);
+const stBean=mkSteam($('steam'),3,540,430,190,56,12);
 
 /* ---------- semilla (bean) ---------- */
 function beanState(t){ // devuelve y relativo, sx, sy (stop-motion a 12 fps)
  const q=sq(t,12),t0=IMP[0]-0.38;
  let y=0,sx=1,sy=1,vis=1;
- if(q<t0){vis=0;y=-420}
+ if(q<t0){vis=t>=TW1?.14:0;y=0}
  else if(q<IMP[0]){const u=(q-t0)/0.38;y=-420*(1-u*u);sx=.93;sy=1.1}
  else if(q<IMP[1]){const u=(q-IMP[0])/(IMP[1]-IMP[0]);y=-110*4*u*(1-u)}
  else if(q<IMP[2]){const u=(q-IMP[1])/(IMP[2]-IMP[1]);y=-34*4*u*(1-u)}
@@ -177,7 +192,7 @@ const RG=[];for(let i=0;i<6;i++)RG.push(svgEl('circle',{fill:'none',stroke:'#ff9
 function decor(t){
  FB.forEach(f=>{const u=((t*f.sp+f.ph)%1);const y=2000-u*2200;f.g.setAttribute('transform',`translate(${f.x+Math.sin(u*7+f.ph*9)*40},${y}) rotate(${f.rt+t*f.rs}) scale(${f.sc})`);f.g.setAttribute('opacity',.1*Math.sin(Math.PI*u)+.03)});
  // anillos: uno por cada choque de la semilla y uno por compás desde el corte
- const ev=[...IMP.map(x=>[x,540,760+0]),[B12,540,700]];for(let k=0;b(12+4*k)<TW2;k++)if(k>0)ev.push([b(12+4*k),540,700]);
+ const ev=[...IMP.map(x=>[x,540,760]),[b(12),540,760],[b(14),540,760],[b(22),540,760],[b(27),540,760],[TM,540,700]];
  RG.forEach(r=>r.setAttribute('opacity',0));
  let n=0;ev.forEach(([t0,x,y])=>{const u=(t-t0)/0.9;if(u>0&&u<1&&n<RG.length){const r=RG[n++];r.setAttribute('cx',x);r.setAttribute('cy',y);r.setAttribute('r',60+eo(u)*520);r.setAttribute('opacity',(1-u)*.5);r.setAttribute('stroke-width',8*(1-u)+1)}});
 }
@@ -186,29 +201,28 @@ function render(t){
  T=t;
  const inS1=t<TW1,inS4=t>=TW2,inM=!inS1&&!inS4;
  $('s1').style.display=inS1?'block':'none';$('m').style.display=inM?'block':'none';$('s4').style.display=inS4?'block':'none';
- $('gsv1').style.display=inS1?'block':'none';
+ $('gsv1').style.display=inS1?'block':'none';$('seal').style.display=t<TW2?'block':'none';
 
  /* ---- S1 ---- */
  if(inS1){
-  popWords(s1s,t,0.05,0.16,.4,50);
-  const yawn=Math.sin(Math.PI*P(t,0.55,1.3));
-  const wake=eo(P(t,b(3),b(3)+0.2));
+  popWords(s1s,t,0.36,0.17,.42,50);popWords(s1u,t,2.35,0.17,.4,30);
+  const yawn=Math.sin(Math.PI*P(t,1.3,2.5));
+  const wake=eo(P(t,3.95,4.2));$('G1').style.filter=`grayscale(${1-wake})`;
   setGhost(G1,{x:860,y:1470,s:1.0,rot:lerp(-4,6,wake),eye:lerp(.55,1.25,wake),look:lerp(-1,-.6,wake),smile:lerp(0,1,wake),yawn:yawn*(1-wake),glow:lerp(.35,1,wake)});
   // rayo de luz del fantasma al logo
   const fx=$('s1fx');fx.innerHTML='';
-  const k=P(t,b(3)+0.08,b(3.55));
+  const k=P(t,4.05,4.5);
   if(k>0&&k<1){const x1=770,y1=1380,x2=540,y2=985;const px=lerp(x1,x2,eo(k)),py=lerp(y1,y2,eo(k));
    svgEl('path',{d:`M${x1},${y1} L${px},${py}`,stroke:'#1fdcff','stroke-width':10,'stroke-linecap':'round',opacity:.9,filter:'url(#blur6)'},fx);
    svgEl('path',{d:`M${x1},${y1} L${px},${py}`,stroke:'#fff','stroke-width':4,'stroke-linecap':'round'},fx)}
-  const cardGlow=P(t,b(3.55),b(4));
+  const cardGlow=P(t,4.4,4.8)*(1-P(t,5.0,5.3));
   $('bl').style.boxShadow=`0 14px 40px rgba(3,18,54,.07), 0 0 ${cardGlow*120}px ${cardGlow*20}px rgba(31,220,255,${cardGlow*.6})`;
  }
 
  /* ---- S2 / S3 ---- */
  if(inM){
   const s3=t>=B12;
-  $('seal').style.display='block';
-  decor(t);
+  decor(t);setLab(t);
   // logo
   const L=$('L');const e=eoE(P(t,B12,B12+0.5));
   L.style.transform=`translate(0px,${lerp(150,-70,e)}px) scale(${lerp(1,.86,e)})`;
@@ -219,26 +233,26 @@ function render(t){
   $('crG').setAttribute('opacity',.55+.4*pulse);
   $('lglow').setAttribute('opacity',clamp((t-IMP[2])*2)*(.5+.3*pulse));
   // vapor
-  drawSteam(stBean,t,clamp((t-T_STEAM)*2)*(1-e),T_STEAM);
+  drawSteam(stBean,t,clamp((t-T_STEAM)*2)*(1-.25*e),T_STEAM);
   // letras
   const sp=$('sp');sp.innerHTML='';
-  const xs=lerp(150,950,P(t,b(4)+b(6),b(4)+b(8)));
+  const xs=lerp(150,950,P(t,T_GLINT,T_GLINT+0.8));
   ALL.forEach((o,i)=>{
    const q=sq(t,12),p=P(q,o.t0,o.t0+0.3),ee=eob(p,2.2);
-   o.e.style.opacity=q>=o.t0?1:0;
-   o.e.style.transform=`translateY(${(1-ee)*-70}px) scale(${.35+.65*ee}) rotate(${(1-ee)*o.r}deg)`;
-   if(i>=4){const g=Math.exp(-Math.pow((pos[i].cx-xs)/110,2))*(t>b(4)+b(6)&&t<b(4)+b(8.4)?1:0);o.e.style.color=g>.05?`rgb(${246+9*g|0},${231+24*g|0},${208+47*g|0})`:'';o.e.style.textShadow=g>.05?`0 0 ${40*g}px rgba(255,200,120,${g})`:''}
+   o.e.style.opacity=q>=o.t0?1:(t>=TW1?.12:0);
+   o.e.style.transform=q<o.t0?'none':`translateY(${(1-ee)*-70}px) scale(${.35+.65*ee}) rotate(${(1-ee)*o.r}deg)`;
+   if(i>=4){const g=Math.exp(-Math.pow((pos[i].cx-xs)/110,2))*(t>T_GLINT&&t<T_GLINT+0.9?1:0);o.e.style.color=g>.05?`rgb(${246+9*g|0},${231+24*g|0},${208+47*g|0})`:'';o.e.style.textShadow=g>.05?`0 0 ${40*g}px rgba(255,200,120,${g})`:''}
    // chispas
    const u=(t-o.t0)/0.38;if(u>0&&u<1&&pos[i]){const r=rng(i*13+5);for(let k=0;k<6;k++){const a=r()*6.28,d=(30+r()*60)*eo(u);const lx=(pos[i].cx-540)/(1)+0,ly=0;
      const cx=(pos[i].cx),cy=(pos[i].cy)-(s3?0:0);svgEl('circle',{cx:cx+Math.cos(a)*d,cy:cy+Math.sin(a)*d,r:5*(1-u),fill:k%2?'#ffd98a':'#ff9a4a',opacity:1-u},sp)}}
   });
-  const lw=P(t,b(4)+b(5.2),b(4)+b(6));$('ln').setAttribute('x',540-lw*190);$('ln').setAttribute('width',lw*380);
-  embers(t,clamp((t-T_STEAM)*1.2));
+  const lw=P(t,T_LINE,T_LINE+0.5);$('ln').setAttribute('x',540-lw*190);$('ln').setAttribute('width',lw*380);
+  embers(t,clamp((t-IMP[2])*1.2));
   // mascota cameo (S2)
-  if(!s3){const flash=Math.max(0,1-Math.abs(t-IMP[0])/0.2);setGhost(G2,{x:900,y:1480,s:.78,rot:-6,eye:1.1,look:-1,smile:1,glow:1,op:eo(P(t,TW1+.3,TW1+.7))})}else setGhost(G2,{x:900,y:1480,s:.78,op:0});
+  if(!s3){const flash=Math.max(0,1-Math.abs(t-IMP[0])/0.2);setGhost(G2,{x:900,y:1480,s:.78,rot:-6,eye:1.1,look:-1,smile:1,glow:1,op:eo(P(t,TW1+.3,TW1+.7))})}else setGhost(G2,{x:900,y:1480,s:.78,rot:-6,eye:1.1,look:-1,smile:1,glow:1,op:1});
   // texto S3
   $('s3t').style.display=s3?'block':'none';
-  if(s3)popWords(s3s,t,B12+0.3,0.17,.45,50);
+  if(s3)popWords(s3s,t,TM+0.02,0.2,.45,50);
   // destello de corte
   const fl=P(t,B12,B12+0.16);$('flash').style.opacity=t>=B12&&fl<1?(1-fl)*.4:0;
  }else $('flash').style.opacity=0;
@@ -246,14 +260,14 @@ function render(t){
  /* ---- S4 ---- */
  if(inS4){
   setGhost(G4,{x:540,y:520,s:1.75,rot:0,eye:1.1,look:0,smile:1,glow:1});
-  popWords(s4s,t,TW2+0.18,0.16,.45,50);
-  popWords(s4m,t,TW2+0.55,0.12,.45,34);
-  const hp=eob(P(t,TW2+0.7,TW2+1.1),2);$('s4h').style.opacity=clamp((t-TW2-0.7)*10);$('s4h').style.transform=`scale(${.8+.2*hp})`;
-  $('s4logo').style.opacity=clamp((t-TW2-1.0)*6);
+  popWords(s4s,t,18.55,0.42,.45,50);
+  popWords(s4m,t,19.75,0.5,.45,34);
+  const hp=eob(P(t,20.5,20.9),2);$('s4h').style.opacity=clamp((t-20.5)*10);$('s4h').style.transform=`scale(${.8+.2*hp})`;
+  $('s4logo').style.opacity=clamp((t-21.0)*6);$('s4f').style.opacity=clamp((t-21.5)*5);
  }
 
  /* ---- cortinas ---- */
- const wp=c=>P(t,c-0.29,c+0.29);const w1=wp(TW1),w2=wp(TW2);
+ const wp=c=>P(t,c-WIPE/2,c+WIPE/2);const w1=wp(TW1),w2=wp(TW2);
  const wp_=(w1>0&&w1<1)?w1:((w2>0&&w2<1)?w2:-1);
  const wipe=$('wipe');
  if(wp_>0){wipe.style.display='block';wipe.style.top=lerp(1920,-2300,eio(wp_))+'px'}else wipe.style.display='none';
