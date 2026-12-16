@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:M;font-weight:200;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-200-normal.woff2)}
+@font-face{font-family:M;font-weight:300;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-300-normal.woff2)}
+@font-face{font-family:M;font-weight:400;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-400-normal.woff2)}
+:root{ --violeta:#7A247B; --violeta-osc:#5A165C; --amarillo:#F2A71B; }
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--violeta)}
+body{font-family:M,sans-serif;font-weight:300;color:#fff;position:relative}
+.abs{position:absolute}
+.blob{border-radius:50%;filter:blur(80px)}
+.msg{left:0;right:0;text-align:center;font-weight:200;line-height:1.15}
+.ln{display:block}
+.am{color:var(--amarillo);font-weight:300}
+
+/* Logo Agencia: el isologo de Agendate sin "eventos", con "agencia" */
+.alogo{position:absolute;width:var(--w)}
+.alogo img{width:100%;display:block;filter:brightness(0) invert(1);clip-path:polygon(0 0,100% 0,100% 66%,47% 66%,47% 100%,0 100%)}
+.alogo span{position:absolute;left:52%;top:64%;font-size:calc(var(--w)*.072);font-weight:400;color:var(--amarillo);letter-spacing:.02em;line-height:1}
+
+/* Esquineros amarillos */
+.frame{position:absolute}
+.frame i{position:absolute;width:70px;height:70px;border-color:var(--amarillo);border-style:solid;border-width:0}
+.frame i:nth-child(1){left:-26px;top:-26px;border-left-width:6px;border-top-width:6px}
+.frame i:nth-child(2){right:-26px;top:-26px;border-right-width:6px;border-top-width:6px}
+.frame i:nth-child(3){left:-26px;bottom:-26px;border-left-width:6px;border-bottom-width:6px}
+.frame i:nth-child(4){right:-26px;bottom:-26px;border-right-width:6px;border-bottom-width:6px}
+
+#q{top:640px;font-size:96px}
+#squig{left:0;top:0;width:1080px;height:1920px}
+#voz{top:1150px;font-size:60px}
+#wave{left:0;right:0;top:1330px;height:160px;display:flex;align-items:center;justify-content:center;gap:16px}
+#wave i{width:14px;border-radius:7px;display:block;background:#fff}
+
+/* Servicios */
+.srv{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.srv .num{position:absolute;left:100px;top:330px;font-size:150px;font-weight:200;color:var(--amarillo);line-height:1}
+.srv h2{position:absolute;left:100px;right:80px;top:500px;font-size:78px;font-weight:300;line-height:1.08;letter-spacing:.01em;text-transform:uppercase}
+.srv .ph{position:absolute;left:140px;top:820px;width:800px;height:820px;overflow:hidden;background:#222}
+.srv .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.srv .fr{left:140px;top:820px;width:800px;height:820px}
+.srv .sub{position:absolute;left:100px;top:1720px;font-size:38px;font-weight:200;color:#EBD6EC}
+#flashW{inset:0;background:#fff}
+
+/* Trafficker: gráfico */
+#chart{left:140px;top:860px;width:800px;height:620px;border-radius:30px;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.16)}
+#chart svg{position:absolute;left:0;top:0}
+.tchip{position:absolute;top:1540px;font-size:40px;padding:20px 46px;border-radius:50px;border:2px solid rgba(255,255,255,.5)}
+#kpi{left:190px;top:900px;font-size:30px;color:#EBD6EC;letter-spacing:4px}
+#kpiN{left:190px;top:950px;font-size:96px;font-weight:200}
+
+/* Equipo */
+#eqph{left:0;top:700px;width:1080px;height:585px;object-fit:cover}
+#eqshade{left:0;top:700px;width:1080px;height:585px;background:linear-gradient(180deg,rgba(122,36,123,.0) 40%,rgba(122,36,123,.85))}
+#eq1{top:420px;font-size:80px}
+#eq2{top:1360px;font-size:60px}
+
+/* Cierre */
+#svlist{left:0;right:0;top:1250px;text-align:center;font-size:34px;line-height:1.9;color:#EBD6EC;font-weight:200}
+#cta{left:50%;top:1540px;white-space:nowrap;font-size:42px;color:var(--violeta);background:var(--amarillo);padding:28px 62px;border-radius:80px;font-weight:400}
+</style></head>
+<body>
+  <div class="abs blob" id="b1" style="width:800px;height:800px;background:#9A3A9C;left:-300px;top:-260px;opacity:.55"></div>
+  <div class="abs blob" id="b2" style="width:700px;height:700px;background:var(--violeta-osc);right:-260px;bottom:-160px;opacity:.8"></div>
+
+  <svg class="abs" id="squig" viewBox="0 0 1080 1920"><path id="sq" d="M-40 1120 C 160 1000, 260 1240, 420 1140 S 600 880, 720 1010 S 900 1260, 1120 1080" fill="none" stroke="#F2A71B" stroke-width="5" stroke-linecap="round"/></svg>
+
+  <!-- Hook -->
+  <div class="abs msg" id="q">
+    <span class="ln">¿Tenés una</span>
+    <span class="ln"><span class="am">marca</span>,</span>
+    <span class="ln">un <span class="am">negocio</span></span>
+    <span class="ln">o un <span class="am">evento</span>?</span>
+  </div>
+
+  <!-- Marca + voz -->
+  <div class="alogo" id="logo" style="--w:860px;left:110px;top:760px"><img src="logo.svg"><span>agencia</span></div>
+  <div class="frame abs" id="logofr" style="left:90px;top:700px;width:900px;height:360px"><i></i><i></i><i></i><i></i></div>
+  <div class="abs msg" id="voz"><span class="ln">le da <span class="am">voz</span></span><span class="ln">a tu proyecto</span></div>
+  <div class="abs" id="wave"></div>
+
+  <div id="srvs"></div>
+
+  <!-- Trafficker -->
+  <div class="abs" id="chart"><svg width="800" height="620" viewBox="0 0 800 620">
+    <g stroke="rgba(255,255,255,.12)" stroke-width="2"><path d="M60 520H760M60 400H760M60 280H760M60 160H760"/></g>
+    <path id="lineO" d="M60 500 C 160 480, 220 450, 300 430 S 440 380, 520 330 S 660 250, 760 200" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+    <path id="lineP" d="M60 510 C 160 470, 240 420, 320 360 S 460 240, 560 170 S 700 90, 760 70" fill="none" stroke="#F2A71B" stroke-width="8" stroke-linecap="round"/>
+    <circle id="dotP" r="16" fill="#F2A71B"/>
+  </svg></div>
+  <div class="abs" id="kpi">ALCANCE</div>
+  <div class="abs" id="kpiN">+0%</div>
+  <div class="tchip" id="tc1" style="left:190px">Orgánico</div>
+  <div class="tchip" id="tc2" style="left:560px">Pago</div>
+
+  <!-- Equipo -->
+  <div class="abs msg" id="eq1"><span class="ln">Un <span class="am">equipo</span>,</span><span class="ln">un <span class="am">objetivo</span></span></div>
+  <img class="abs" id="eqph" src="img/ag_equipo.jpg">
+  <div class="abs" id="eqshade"></div>
+  <div class="abs msg" id="eq2"><span class="ln">que tu marca <span class="am">conecte</span></span><span class="ln">con las personas</span></div>
+
+  <div class="abs" id="flashW"></div>
+
+  <!-- Cierre -->
+  <div class="alogo" id="endlogo" style="--w:860px;left:110px;top:640px"><img src="logo.svg"><span>agencia</span></div>
+  <div class="abs" id="svlist">Foto y video · Contenido · Community management<br>Trafficker · Conducción · Comunicación estratégica</div>
+  <div class="abs" id="cta">Escribinos y hagámoslo juntos</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const p=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const lerp=(a,b,x)=>a+(b-a)*x;
+const vis=(el,o)=>{el.style.opacity=o;el.style.visibility=o>0.001?'visible':'hidden';};
+
+// Locución desplazada +0.6 s; drop de la música sobre "Agendate" (3.64 s)
+const V=0.6, w=s=>s+V;
+const DROP=w(3.04), BEAT=0.4839;
+const beat=t=>t<DROP-.02?0:Math.exp(-(((t-DROP)/BEAT)%1)*7);
+
+// Servicios: [n, título, foto, entra, sale, bajada]
+const SRV=[
+  ['01','Producción de<br>foto y video','ag_foto',w(6.1),w(7.95),'Fotografía, video y edición'],
+  ['02','Contenido y<br>community<br>management','ag_contenido',w(8.0),w(10.6),'Ideas, piezas y gestión de redes'],
+  ['03','Trafficker','',w(10.62),w(14.55),'Campañas orgánicas y pagas'],
+  ['04','Conducción<br>de eventos','ag_conduccion',w(14.58),w(16.1),'La voz de tu evento'],
+  ['05','Comunicación<br>estratégica','ag_comunicacion',w(16.12),w(19.15),'Marketing que conecta'],
+];
+$('srvs').innerHTML=SRV.map(([n,h,img,,,sub],i)=>`<div class="srv" id="s${i}"><div class="num">${n}</div><h2>${h}</h2>
+  ${img?`<div class="ph"><img src="img/${img}.jpg"></div><div class="frame fr"><i></i><i></i><i></i><i></i></div>`:''}<div class="sub">${sub}</div></div>`).join('');
+
+const waves=[];
+for(let i=0;i<19;i++){const e=document.createElement('i');if(i%3===1)e.style.background='#F2A71B';$('wave').appendChild(e);waves.push(e);}
+const sq=$('sq'), SQL=sq.getTotalLength(); sq.style.strokeDasharray=SQL;
+const lO=$('lineO'), lP=$('lineP'), LO=lO.getTotalLength(), LP=lP.getTotalLength();
+lO.style.strokeDasharray=LO; lP.style.strokeDasharray=LP;
+
+function lines(el,t,tin,tout,dy=50){
+  [...el.querySelectorAll('.ln')].forEach((l,i)=>{
+    const k=eo(p(t,tin+i*.13,tin+i*.13+.45)), o=eio(p(t,tout+i*.04,tout+i*.04+.35));
+    l.style.opacity=k*(1-o);
+    l.style.transform=`translateY(${(1-k)*dy - o*60}px)`;
+    l.style.filter=`blur(${(1-k)*8+o*6}px)`;
+  });
+}
+function frameAnim(fr,k){ // los esquineros se abren desde el centro
+  [...fr.children].forEach((c,i)=>{const sx=i%2?1:-1, sy=i<2?-1:1;
+    c.style.transform=`translate(${(1-k)*-sx*60}px,${(1-k)*-sy*60}px)`;c.style.opacity=k;});
+}
+
+window.render=function(t){
+  const bt=beat(t);
+  $('b1').style.transform=`translate(${Math.sin(t*.6)*50}px,${Math.cos(t*.5)*40}px) scale(${1+bt*.08})`;
+  $('b2').style.transform=`translate(${Math.cos(t*.5)*50}px,${Math.sin(t*.6)*40}px) scale(${1+bt*.08})`;
+
+  // ── Hook: "¿Tenés una marca, un negocio o un evento?"
+  [...$('q').querySelectorAll('.ln')].forEach((l,i)=>{
+    const s=[w(.1),w(.5),w(1.25),w(2.05)][i];
+    const k=back(p(t,s,s+.4)), o=eio(p(t,DROP-.35+i*.03,DROP-.05+i*.03));
+    l.style.opacity=cl(p(t,s,s+.15))*(1-o);
+    l.style.transform=`translateY(${(1-k)*60 - o*80}px) scale(${1-o*.1})`;
+  });
+  const sqk=eio(p(t,.2,3.4)), sqo=p(t,DROP-.3,DROP);
+  sq.style.strokeDashoffset=SQL*(1-sqk);
+  vis($('squig'),1-sqo);
+
+  // ── Drop: logo Agencia + "le da voz a tu proyecto"
+  const L=back(p(t,DROP,DROP+.4)), lout=eio(p(t,w(5.9),w(6.15)));
+  vis($('logo'),cl(p(t,DROP,DROP+.08))*(1-lout));
+  $('logo').style.transform=`scale(${(.5+.5*L)*(1+bt*.04)}) translateY(${-lout*80}px)`;
+  frameAnim($('logofr'),eo(p(t,DROP+.15,DROP+.55))*(1-lout));
+  lines($('voz'),t,w(4.25),w(5.85));
+  const wi=eo(p(t,w(4.6),w(5.0)))*(1-eio(p(t,w(5.85),w(6.15))));
+  vis($('wave'),wi);
+  waves.forEach((e,i)=>{const env=Math.sin((i+.5)/waves.length*Math.PI);
+    e.style.height=((18+env*120*(.35+.65*Math.abs(Math.sin(t*5.2+i*.9)*Math.cos(t*2.3+i*.4))))*wi)+'px';});
+
+  // ── Servicios: entran desde la derecha, salen hacia la izquierda
+  SRV.forEach(([,, img,S,E],i)=>{
+    const el=$('s'+i), ki=eo(p(t,S,S+.35)), ko=eio(p(t,E-.25,E+.05));
+    vis(el,(t>=S&&t<=E+.05)?1:0);
+    el.style.transform=`translateX(${(1-ki)*1080 - ko*1080}px)`;
+    const num=el.querySelector('.num'), h=el.querySelector('h2'), sub=el.querySelector('.sub');
+    const nk=back(p(t,S+.05,S+.4)); num.style.transform=`scale(${.6+.4*nk})`;num.style.transformOrigin='0 100%';
+    h.style.transform=`translateY(${(1-eo(p(t,S+.1,S+.45)))*40}px)`;
+    sub.style.opacity=eo(p(t,S+.35,S+.7));
+    const ph=el.querySelector('.ph');
+    if(ph){const z=p(t,S,E); ph.querySelector('img').style.transform=`scale(${1.12-z*.1})`;
+      ph.style.clipPath=`inset(${(1-eo(p(t,S+.1,S+.55)))*50}% 0 ${(1-eo(p(t,S+.1,S+.55)))*50}% 0)`;
+      frameAnim(el.querySelector('.fr'),eo(p(t,S+.3,S+.7)));}
+  });
+  // flash de cámara en "foto"
+  const fl=p(t,w(6.8),w(7.1));
+  vis($('flashW'),fl>0&&fl<1?Math.pow(1-fl,2)*.85:0);
+
+  // Trafficker: gráfico dentro del slide 03
+  const [, , , TS, TE]=SRV[2];
+  const tIn=(t>=TS&&t<=TE+.05), tx=$('s2').style.transform;
+  ['chart','kpi','kpiN','tc1','tc2'].forEach(id=>{vis($(id),tIn?1:0);$(id).style.transform=tx;});
+  const go=eio(p(t,w(11.96),w(12.6))), gp=eio(p(t,w(12.72),w(13.5)));
+  lO.style.strokeDashoffset=LO*(1-go); lP.style.strokeDashoffset=LP*(1-gp);
+  const pt=lP.getPointAtLength(LP*gp); $('dotP').setAttribute('cx',pt.x);$('dotP').setAttribute('cy',pt.y);
+  $('dotP').style.opacity=gp>0?1:0;
+  $('kpiN').textContent='+'+Math.round(go*80+gp*240)+'%';
+  [[ 'tc1',w(11.96),'#fff','#7A247B'],['tc2',w(12.72),'#F2A71B','#7A247B']].forEach(([id,s,bg,fg])=>{
+    const k=p(t,s,s+.15); const e=$(id);
+    e.style.background=k>.5?bg:'transparent';e.style.color=k>.5?fg:'#fff';e.style.borderColor=k>.5?bg:'rgba(255,255,255,.5)';
+    e.style.transform+=` scale(${1+Math.sin(p(t,s,s+.3)*Math.PI)*.12})`;});
+
+  // ── "Un equipo, un objetivo: que tu marca conecte con las personas."
+  lines($('eq1'),t,w(19.2),w(23.6));
+  const pk=eo(p(t,w(19.25),w(19.8))), po=eio(p(t,w(23.55),w(23.85)));
+  vis($('eqph'),pk*(1-po)); vis($('eqshade'),pk*(1-po));
+  $('eqph').style.clipPath=`inset(0 ${(1-pk)*50}% 0 ${(1-pk)*50}%)`;
+  $('eqph').style.transform=`scale(${1.08-p(t,w(19.2),w(23.8))*.08})`;
+  lines($('eq2'),t,w(21.2),w(23.6));
+
+  // ── Cierre: "Agendate Agencia. Escribinos y hagámoslo juntos."
+  const C=w(23.84), ek=back(p(t,C,C+.45));
+  vis($('endlogo'),cl(p(t,C,C+.08)));
+  $('endlogo').style.transform=`scale(${(.5+.5*ek)*(1+bt*.04)})`;
+  const lk=eo(p(t,C+.5,C+1.0));
+  vis($('svlist'),lk); $('svlist').style.transform=`translateY(${(1-lk)*30}px)`;
+  const ck=back(p(t,w(25.1),w(25.5)));
+  vis($('cta'),cl(p(t,w(25.1),w(25.2))));
+  $('cta').style.transform=`translateX(-50%) scale(${(.5+.5*ck)*(1+bt*.03)})`;
+};
+render(0);
+</script></body></html>
