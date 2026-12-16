@@ -1,0 +1,7 @@
+# R3 · El marketing es mucho más que publicar (Pilar C · Marketing y estrategia · 26 s + 2,5 s de cierre)
+Guion propuesto por Jona (reemplaza al del plan editorial). Voz: Mauricio (eleven_v4, 1 toma). 1080×1920, 30 fps.
+
+Voz:
+Mito: publicar todos los días significa hacer marketing. Realidad: publicar es solamente una parte de la estrategia. Antes hay preguntas que tu marca necesita responder. ¿A quién querés llegar? ¿Qué problema resolvés? ¿Por qué deberían elegirte? ¿Dónde busca soluciones tu cliente? Publicar es lo que se ve. La estrategia es todo lo que lo sostiene.
+
+Pantalla: ¿Publicar todos los días es hacer marketing? → Publicar es solo una parte. → Lo que no se ve. → 4 conceptos con íconos (diana, bombilla, estrella, lupa) → Publicar es lo que se ve. / La estrategia es todo lo que lo sostiene. → cierre: fantasmita + Lumen Blu + Estudio creativo.

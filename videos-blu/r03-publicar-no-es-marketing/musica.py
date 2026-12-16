@@ -3,7 +3,7 @@ Acelerada al inicio, más espaciada y apagada bajo el agua, "ruidosa" en la part
 Efectos realistas: lápiz al escribir, borrador, clic al tildar, golpe suave al cerrar. Sin dings. Uso: python3 musica.py [salida.wav]"""
 import sys, wave, numpy as np
 from scipy.signal import butter, sosfilt
-SR=44100; BEAT=60/124; NB=64; TOTAL=NB*BEAT; b=lambda n:n*BEAT
+SR=44100; BEAT=60/124; NB=60; TOTAL=NB*BEAT; b=lambda n:n*BEAT
 N=int((TOTAL+1.2)*SR); rng=np.random.default_rng(3)
 L=np.zeros(N); R=np.zeros(N)
 def t_(d): return np.arange(int(d*SR))/SR
@@ -36,8 +36,8 @@ def swipe(d=0.45): # borrador / papel
 def bubble():         # burbuja sutil bajo el agua
     t=t_(0.09); f=350+900*t/0.09; return (np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-t*45)*0.5+bp(rng.standard_normal(len(t)),500,2500)*np.exp(-t*60)*0.2)*0.5
 # ---------- tiempos (espejo de r03.html) ----------
-T2=b(10); T3=b(18); T5=b(40); T6=b(51.5); T7=28.8
-QT=[[12.33,13.44],[13.64,15.48],[15.53,18.12],[18.15,19.2]]
+T2=b(10); T3=b(20.5); T5=b(44.5); T6=T5; T7=26.9
+QS=[13.77,15.24,17.0,19.08]
 # ---------- groove por sección ----------
 kicks=[]; k=kick()
 def sec(n):
@@ -45,7 +45,6 @@ def sec(n):
     if t<T2: return 'fast'
     if t<T3: return 'mid'
     if t<T5: return 'deep'
-    if t<T6: return 'noise'
     if t<T7: return 'clean'
     return 'end'
 for n in range(NB):
@@ -76,10 +75,10 @@ kb=np.zeros(N)
 for t0,g in kicks:
     i=int(t0*SR); kb[i:i+len(k)]+=k[:N-i]*g
 # ---------- efectos ----------
-for i,tb in enumerate(np.linspace(T3+0.35,T3+2.4,7)): add(tb,bubble(),0.6+0.2*(i%3==0),-0.4+0.15*i)   # al sumergirse
-for a,b2 in QT: add(a,scratch(b2-a-0.12),1.0,-0.2)                                                       # lápiz escribiendo cada pregunta
-add(T5,swipe(0.45),1.0)                                                                                  # se borran
-for i in range(4): add(T6+0.9+i*0.42,click(0.9),1.0,-0.3+0.2*i)                                          # tildes
+for i,tb in enumerate(np.linspace(T3+0.3,T3+2.2,6)): add(tb,bubble(),0.55+0.2*(i%3==0),-0.4+0.15*i)     # al cruzar la superficie
+add(T3+0.05,swipe(0.5),0.7)                                                                              # salpicadura suave
+for a in QS: add(a,thud(.6),1.0); add(a+0.05,click(.8),1.0)                                              # cada concepto se apoya
+add(T5,thud(.7),1.0)                                                                                     # vista completa
 add(T7,thud(1.0),1.0)                                                                                    # golpe suave al cerrar
 # ---------- mezcla ----------
 duck=np.ones(N)
