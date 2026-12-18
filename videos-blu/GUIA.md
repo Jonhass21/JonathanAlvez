@@ -81,3 +81,8 @@ Cada vez que se entrega un video, reel o carrusel, el mensaje trae **el copy lis
 - Prueba antes de aprobar un guion: ¿qué hace el dueño mañana, con qué, en cuánto tiempo y sin gastar? Si la respuesta es vaga ("elegí algo solo tuyo"), el guion no pasa.
 - No depender de la fecha: la idea tiene que servir también para Día de la Madre, Reyes u otras fechas.
 - Evitar en voz y texto las palabras "scroll" y "seguidores".
+
+## 14. REGLA DE CRÉDITOS: no generar nada sin orden explícita (Jona, 18/12)
+- **Nunca** generar voz, imágenes, video ni música en ElevenLabs (ni en ningún servicio que cueste) hasta que: (1) la idea esté centrada, (2) el guion esté aprobado por Jona y (3) Jona diga expresamente "generá". Una aprobación del guion no alcanza: se pregunta aparte y se espera el sí.
+- Lo que no cuesta (animación, música por código, render) se puede preparar, pero solo si Jona lo pidió.
+- Cada gasto se anota en `CREDITOS.md`. Los créditos gastados en vano no se recuperan: por eso esta regla.
