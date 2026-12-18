@@ -86,3 +86,8 @@ Cada vez que se entrega un video, reel o carrusel, el mensaje trae **el copy lis
 - **Nunca** generar voz, imágenes, video ni música en ElevenLabs (ni en ningún servicio que cueste) hasta que: (1) la idea esté centrada, (2) el guion esté aprobado por Jona y (3) Jona diga expresamente "generá". Una aprobación del guion no alcanza: se pregunta aparte y se espera el sí.
 - Lo que no cuesta (animación, música por código, render) se puede preparar, pero solo si Jona lo pidió.
 - Cada gasto se anota en `CREDITOS.md`. Los créditos gastados en vano no se recuperan: por eso esta regla.
+
+## 15. LÍNEA ESTÉTICA: NO NEGOCIABLE (Jona, 18/12)
+- La marca no cambió: mismas tipografías (Sora 800 / Montserrat 300), mismos colores, mismo estilo de los primeros videos. **Solo cambió lo que se cuenta** en cada reel.
+- **Texto destacado:** letras en azul noche `#031236` y la palabra clave en **azul fuerte `#2f5bff` (cambio de color de la letra)**. **Nunca una caja o fondo de color detrás de las letras** (ni en subtítulos ni en titulares ni en ningún resaltado). Esto reemplaza lo que dice el documento de la fórmula sobre "caja celeste".
+- El reel de Navidad (N1) queda como está, ya entregado: no se vuelve a renderizar.
