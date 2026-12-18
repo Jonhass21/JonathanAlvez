@@ -75,3 +75,9 @@ Cada vez que se entrega un video, reel o carrusel, el mensaje trae **el copy lis
 ## 12. Piezas publicadas y fuente de las reglas (17/12)
 - **Publicadas, no se tocan:** R1 (Tu logo no es tu marca), C2 (Si no se lee, no existe) y R3 (El marketing es mucho más que publicar).
 - Las próximas piezas traen **características nuevas**. Otra sesión de Claude está actualizando la skill `videosparablu` con condiciones a respetar. **Si algo de esta guía contradice a la skill actualizada o a lo que pida Jona en la lista nueva, manda la skill / Jona** y se corrige la guía. Antes de cada pieza nueva se vuelve a leer la skill.
+
+## 13. Cada reel tiene que dar algo para hacer (Jona, 18/12)
+- La historia del caso es solo el soporte. El centro de cada reel es **una acción concreta, gratuita y aplicable al día siguiente** que el dueño haga distinto (ej.: en vez de poner ofertas en la vidriera, armar un combo o pack regalo).
+- Prueba antes de aprobar un guion: ¿qué hace el dueño mañana, con qué, en cuánto tiempo y sin gastar? Si la respuesta es vaga ("elegí algo solo tuyo"), el guion no pasa.
+- No depender de la fecha: la idea tiene que servir también para Día de la Madre, Reyes u otras fechas.
+- Evitar en voz y texto las palabras "scroll" y "seguidores".
