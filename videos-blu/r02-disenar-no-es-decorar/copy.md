@@ -1,26 +1,15 @@
-# R2 · Diseñar no es decorar · Copy para Instagram
+# R2 · Diseñar no es decorar · Copy para Instagram (complementa el reel, no lo repite)
 
-Un flyer con muchas cosas no comunica más. Muchas veces comunica menos.
+El flyer del reel es un ejemplo, pero la regla sirve para cualquier pieza de tu marca: el menú, el posteo, la historia, la vidriera.
 
-Decorar es sumar elementos para que algo se vea lindo. Diseñar es decidir qué tiene que entender la persona y en qué orden: primero qué ofrecés, después cuándo, después cómo conseguirlo.
+Tres cosas para revisar antes de publicar:
 
-Hacé la prueba con tu último flyer: mostráselo a alguien durante 3 segundos y preguntale qué entendió. Si no sabe qué ofrecés, ahí hay trabajo para hacer.
+1. El logo es la firma, no el título. Va chico y al pie. Lo más grande es lo que ofrecés.
+2. Una sola tipografía en dos pesos y los colores de tu marca. Cada elemento de más le quita lugar al mensaje.
+3. El aire también comunica. Un espacio vacío le dice a la persona dónde mirar.
 
-Guardalo para revisar tu próximo diseño.
+Una marca se construye con decisiones chicas que se repiten: cómo ordenás, qué destacás y qué dejás afuera.
 
-#diseño #comunicacionvisual #jerarquiavisual #marketingparapymes #comercios
+Guardalo y usá estas tres preguntas con tu próxima pieza.
 
----
-# Opción B · con el ángulo de marca y logo
-
-Tu logo puede ser impecable y aun así tu flyer no se entiende.
-
-Decorar es sumar elementos para que algo se vea lindo. Diseñar es decidir qué tiene que entender la persona y en qué orden: primero qué ofrecés, después cuándo, después cómo conseguirlo.
-
-Cuidar tu marca no es solo tener un buen logo: es que cada pieza se entienda de un vistazo y hable en el mismo idioma.
-
-Hacé la prueba con tu último flyer: mostráselo a alguien durante 3 segundos y preguntale qué entendió.
-
-Guardalo para revisar tu próximo diseño.
-
-#diseño #branding #identidaddemarca #comunicacionvisual #jerarquiavisual #pymes
+#diseño #branding #identidaddemarca #comunicacionvisual #marketingparapymes
