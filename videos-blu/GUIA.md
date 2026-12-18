@@ -91,3 +91,17 @@ Cada vez que se entrega un video, reel o carrusel, el mensaje trae **el copy lis
 - La marca no cambió: mismas tipografías (Sora 800 / Montserrat 300), mismos colores, mismo estilo de los primeros videos. **Solo cambió lo que se cuenta** en cada reel.
 - **Texto destacado:** letras en azul noche `#031236` y la palabra clave en **azul fuerte `#2f5bff` (cambio de color de la letra)**. **Nunca una caja o fondo de color detrás de las letras** (ni en subtítulos ni en titulares ni en ningún resaltado). Esto reemplaza lo que dice el documento de la fórmula sobre "caja celeste".
 - El reel de Navidad (N1) queda como está, ya entregado: no se vuelve a renderizar.
+
+## 16. Colores: marca fija + paleta de apoyo libre (Jona, 18/12)
+- **Siempre con la marca (no se tocan):** subtítulos y titulares (azul noche + palabra clave en azul fuerte), logo, cierre, Blu y el fondo blanco con halo.
+- **Ilustraciones, objetos, íconos y comparaciones:** se pueden y se deben usar otros colores para que llamen la atención y se vea la diferencia. No todo azul (error del reel de Navidad, que quedó todo en azules).
+- Paleta de apoyo, que combina con los azules de la marca:
+  | Uso | Color | Hex |
+  |---|---|---|
+  | Error, "antes", lo que no conviene, precio tachado | Rojo coral | `#ff5a5f` |
+  | Bien, "después", lo que conviene, tilde | Verde menta | `#1fbf7a` |
+  | Destacado, oferta, alerta suave | Amarillo | `#ffc83d` |
+  | Calidez, comida, productos | Naranja | `#ff8a3d` |
+  | Categoría extra, variedad | Violeta | `#8a5cff` |
+  | Neutros de objetos | Crema / gris claro | `#f5efe0` / `#dfe7f7` |
+- Regla práctica: 2 o 3 colores de apoyo por escena, como máximo. En las comparaciones A/B, un lado en coral y el otro en verde, para que se lea al instante. En fechas (Navidad, etc.) se usan los colores de la fecha (rojo, verde, dorado) en los objetos.
