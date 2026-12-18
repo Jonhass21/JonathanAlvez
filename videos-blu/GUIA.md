@@ -62,3 +62,9 @@ La cuenta informa y enseña; la venta viene después. Cada pieza se escribe para
 
 ## 9. Cierre estándar (confirmado por Jona, 16/12)
 Mascota + **Lumen Blu** + **AGENCIA CREATIVA CON IA** + **Hagamos brillar tu marca.** (azul fuerte) + **@lumenblu_agencia**. Lumen Blu **no es un "estudio creativo"**: nunca escribir "Estudio creativo". Todos los videos y reels cierran igual. En los carruseles, la firma lleva mascota + Lumen Blu + "Agencia creativa con IA" (falta confirmar si también llevan la frase y el usuario).
+
+## 10. Estado de los planes de contenido (17/12/2026)
+- **Descartados por Jona:** el banco de 50 ideas y el plan editorial de 14 contenidos. No se produce nada más de esas listas (C6, R2, C4, R4 a R7, etc. quedan sin hacer).
+- **Pendiente:** Jona va a pasar una lista nueva de contenidos; se empieza de cero con ella.
+- **Se mantiene** (reglas de producción que no dependen de la lista): voz Mauricio, techno / minimal house a 124 BPM, efectos realistas sin sonidos de IA, cierre estándar (sección 9), todo vectorial sin mezclar fotos con vectores, guion y fotogramas aprobados antes de renderizar, comunicación al nivel de publicidad de marcas grandes, copy que complementa y no repite el video.
+- Las piezas ya renderizadas (R1, C2 y R3) quedan en el repositorio hasta que Jona diga lo contrario.
