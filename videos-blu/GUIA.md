@@ -71,3 +71,7 @@ Mascota + **Lumen Blu** + **AGENCIA CREATIVA CON IA** + **Hagamos brillar tu mar
 
 ## 11. Entrega: video + copy juntos (pedido de Jona, 17/12)
 Cada vez que se entrega un video, reel o carrusel, el mensaje trae **el copy listo para pegar** debajo del archivo (texto + hashtags), además del `copy.md` en la carpeta de la pieza. El copy complementa el video (ejercicio, criterio o dato útil con fuente) y no cuenta lo que ya dice; cierra con guardar, compartir o revisar. Sin cifras ni estudios sin fuente.
+
+## 12. Piezas publicadas y fuente de las reglas (17/12)
+- **Publicadas, no se tocan:** R1 (Tu logo no es tu marca), C2 (Si no se lee, no existe) y R3 (El marketing es mucho más que publicar).
+- Las próximas piezas traen **características nuevas**. Otra sesión de Claude está actualizando la skill `videosparablu` con condiciones a respetar. **Si algo de esta guía contradice a la skill actualizada o a lo que pida Jona en la lista nueva, manda la skill / Jona** y se corrige la guía. Antes de cada pieza nueva se vuelve a leer la skill.
