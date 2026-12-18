@@ -11,3 +11,4 @@
 
 **Gastados sin uso: 1.355 créditos** (818 + 176 + 217 + 144). Todos por generar antes de que la idea y el guion estuvieran aprobados.
 Saldo medido el 17/12: unos 21.000 antes de la última generación.
+| 18/12 | Voz N1 pack regalo, versión 2 (guion v2, orden explícita "armá el reel") | 164 | En uso |
