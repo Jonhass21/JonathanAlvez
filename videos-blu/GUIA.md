@@ -68,3 +68,6 @@ Mascota + **Lumen Blu** + **AGENCIA CREATIVA CON IA** + **Hagamos brillar tu mar
 - **Pendiente:** Jona va a pasar una lista nueva de contenidos; se empieza de cero con ella.
 - **Se mantiene** (reglas de producción que no dependen de la lista): voz Mauricio, techno / minimal house a 124 BPM, efectos realistas sin sonidos de IA, cierre estándar (sección 9), todo vectorial sin mezclar fotos con vectores, guion y fotogramas aprobados antes de renderizar, comunicación al nivel de publicidad de marcas grandes, copy que complementa y no repite el video.
 - Las piezas ya renderizadas (R1, C2 y R3) quedan en el repositorio hasta que Jona diga lo contrario.
+
+## 11. Entrega: video + copy juntos (pedido de Jona, 17/12)
+Cada vez que se entrega un video, reel o carrusel, el mensaje trae **el copy listo para pegar** debajo del archivo (texto + hashtags), además del `copy.md` en la carpeta de la pieza. El copy complementa el video (ejercicio, criterio o dato útil con fuente) y no cuenta lo que ya dice; cierra con guardar, compartir o revisar. Sin cifras ni estudios sin fuente.
