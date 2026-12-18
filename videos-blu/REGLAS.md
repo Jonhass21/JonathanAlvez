@@ -37,6 +37,8 @@
 - **Cierre estándar:** Blu + "Lumen Blu" + "AGENCIA CREATIVA CON IA" (Montserrat 300 con tracking) + "Hagamos brillar tu marca." en azul fuerte + "@lumenblu_agencia". **Lumen Blu no es un "estudio creativo": nunca escribirlo.**
 - Instagram confirmado: **@lumenblu_agencia**.
 
+- **Composición "comercial" (Jona, 18/12, ver GUIA §17):** zonas fijas que no se pisan (título arriba, una imagen protagonista grande en el medio, fuente chica y subtítulo abajo, Blu en su rincón); carteles y etiquetas dentro de la imagen, nunca cruzando textos; nada de muñequitos chicos ni objetos sueltos; cortina de marca entre capítulos; entradas y salidas con desenfoque. Antes de entregar, revisar la hoja de fotogramas buscando cualquier cruce de texto con imagen.
+
 ## 5. Sonido
 - Música **techno / minimal house a 124 BPM** compuesta por código, baja bajo la voz (≈ -18 dB) con ducking.
 - Efectos pocos y realistas (golpes secos, clics, papel, madera). **Nada de sonidos típicos de IA:** dings, campanitas, brillos, blips, acordes de "logro".

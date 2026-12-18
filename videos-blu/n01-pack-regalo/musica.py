@@ -46,14 +46,23 @@ for n in range(int(TOTAL/BEAT)+1):
 kb=np.zeros(N)
 for t0,g in kicks:
     i=int(t0*SR); kb[i:i+len(k)]+=k[:N-i]*g
-# efectos sincronizados con las palabras de la voz
-add(W(1.52)-0.25,knock(),1.0,-0.2)                       # Lucía cuelga el cartel (puso)
-add(W(4.4),click(.6),0.8,0.3)                            # duda del comprador
-add(W(6.96),thud(.7),1.0)                                # aparece el pack
-for tt in (W(10.32)-0.05,W(10.56)+0.05,W(11.04)+0.2): add(tt,land(),1.0,0.0)   # tres productos
-add(W(13.4)-0.1,click(),1.0,0.2)                         # precio
-add(W(14.96)-0.1,click(.8),1.0,-0.2); add(W(16.0)-0.1,click(.8),1.0,0.2)       # para ella / amigo invisible
-add(W(19.44)-0.2,knock(),1.0,0.0)                        # cartel de pedidos
+# efectos sincronizados con la animación v3 (pocos y realistas: madera, papel, golpes secos, aire)
+def whoosh(d=0.6,g=1.0):   # aire de la cortina de marca
+    t=t_(d); n=bp(rng.standard_normal(len(t)),300,2600); e=np.sin(np.pi*np.minimum(1,t/d))**2; return n*e*0.16*g
+def paper(g=1.0):
+    t=t_(0.18); return bp(rng.standard_normal(len(t)),900,5000)*np.exp(-t*30)*0.25*g
+T2=W(5.68)-0.1
+for k,tt in enumerate((0.55,1.15,W(1.88)+0.05)): add(tt,knock(.8),1.0,(-0.3,0,0.3)[k])   # carteles de oferta
+add(W(4.4)-0.05,click(.6),0.8,0.0)                       # aparece la duda
+add(T2-0.32,whoosh(),1.0)                                # cortina: la solución
+add(W(6.96)+0.1,thud(.6),1.0)                            # el pack salta
+for k in range(3): add(W(8.2)+k*0.14,click(.55),1.0,-0.3+0.3*k)   # 01 02 03
+for tt in (W(10.32),W(10.56),W(11.04)-0.05): add(tt+0.12,land(),1.0,0.0)   # tres productos caen en la caja
+add(W(13.4)+0.05,thud(.5),1.0,-0.2)                      # sticker de precio
+add(W(13.92)+0.1,paper(),1.0,0.3)                        # etiqueta colgante
+add(W(16.0)-0.1,paper(.8),1.0,0.3)                       # la etiqueta gira
+add(W(19.44)+0.1,knock(),1.0,0.0)                        # cartel de pedidos
+add(T_END-0.32,whoosh(),1.0)                             # cortina al cierre
 add(T_END,thud(1.0),1.0)                                 # cierre de marca
 duck=np.ones(N)
 for t0,g in kicks:

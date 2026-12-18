@@ -90,7 +90,7 @@ Cada vez que se entrega un video, reel o carrusel, el mensaje trae **el copy lis
 ## 15. LÍNEA ESTÉTICA: NO NEGOCIABLE (Jona, 18/12)
 - La marca no cambió: mismas tipografías (Sora 800 / Montserrat 300), mismos colores, mismo estilo de los primeros videos. **Solo cambió lo que se cuenta** en cada reel.
 - **Texto destacado:** letras en azul noche `#031236` y la palabra clave en **azul fuerte `#2f5bff` (cambio de color de la letra)**. **Nunca una caja o fondo de color detrás de las letras** (ni en subtítulos ni en titulares ni en ningún resaltado). Esto reemplaza lo que dice el documento de la fórmula sobre "caja celeste".
-- El reel de Navidad (N1) queda como está, ya entregado: no se vuelve a renderizar.
+- ~~El reel de Navidad (N1) queda como está~~ → el 18/12 Jona pidió rehacer N1 y R1 Lucía con la calidad de Reels 1 (ver sección 17).
 
 ## 16. Colores: marca fija + paleta de apoyo libre (Jona, 18/12)
 - **Siempre con la marca (no se tocan):** subtítulos y titulares (azul noche + palabra clave en azul fuerte), logo, cierre, Blu y el fondo blanco con halo.
@@ -105,3 +105,13 @@ Cada vez que se entrega un video, reel o carrusel, el mensaje trae **el copy lis
   | Categoría extra, variedad | Violeta | `#8a5cff` |
   | Neutros de objetos | Crema / gris claro | `#f5efe0` / `#dfe7f7` |
 - Regla práctica: 2 o 3 colores de apoyo por escena, como máximo. En las comparaciones A/B, un lado en coral y el otro en verde, para que se lea al instante. En fechas (Navidad, etc.) se usan los colores de la fecha (rojo, verde, dorado) en los objetos.
+
+## 17. Calidad "comercial": la línea de Reels 1 y del iceberg (Jona, 18/12)
+Jona marcó que N1 y R1 Lucía (v2) perdieron profesionalismo: dibujos cruzados con letras, carteles encimados (el de oferta sobre el kiosco; la mostaza bajo una letra con un cartelito arriba), muñequitos chicos y "cartelitos moviéndose de acá para allá". Las referencias buenas son **Reels 1 (promo)** y **R3 (iceberg)**. Lo que tienen y se volvió regla:
+- **Grilla fija por zonas, nada se encima:** rótulo + título arriba (y 250-560), escenario con UNA imagen protagonista (y 580-1380, recortado a su zona), fuente chica (y 1392-1452, máximo 2 líneas) y subtítulo (y 1478-1640). Blu chico en la esquina inferior derecha del escenario; las escenas dejan ese rincón libre.
+- **Una imagen grande por escena** (como la zapatilla, la botella o el iceberg), no varios objetos chicos ni muñequitos de palito. Los carteles y etiquetas van DENTRO de la imagen (en el vidrio, colgando del producto), nunca flotando sobre el texto.
+- **Títulos en mayúsculas Sora 800, última línea en azul fuerte**, rótulo chico con tracking arriba (PASO 01, EL PROBLEMA, LA SOLUCIÓN). El título viejo sale antes de que entre el nuevo.
+- **Movimiento:** entradas con escala + desenfoque que se aclara, salidas con desenfoque; cámara que acerca suave; cortina de marca (degradé celeste-azul) entre capítulos (problema → solución → cierre); objetos que caen o cuelgan con rebote amortiguado.
+- **Dibujo sin contornos negros**, volumen con degradés, brillos y sombras suaves (más cerca de un render que de un dibujo).
+- Motor común: `comun/lb-motion.js` (grilla, títulos, subtítulos, cortina, Blu y cierre). Cada pieza solo define sus escenas.
+- Pendiente de decisión de Jona: pasar los objetos a **imágenes realistas generadas** (como la botella y la zapatilla de Reels 1). Cuesta créditos (~409 por imagen): no se genera sin orden explícita.

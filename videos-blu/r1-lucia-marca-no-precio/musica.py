@@ -53,13 +53,20 @@ def chalk(d=0.5):   # tiza sobre pizarra
     t=t_(d); n=bp(rng.standard_normal(len(t)),1800,6500); m=(np.sin(2*np.pi*11*t)>-0.3)*np.minimum(1,t*30)*np.minimum(1,(d-t)*30); return n*m*0.14
 def paper(g=1.0):
     t=t_(0.18); return bp(rng.standard_normal(len(t)),900,5000)*np.exp(-t*30)*0.25*g
-add(W(1.16)-0.2,knock(),1.0,-0.2)                        # cartel -20%
-add(W(5.28),glass(),1.0,-0.3); add(W(5.44),glass(.9),1.0,0.3)   # los dos vasos
-add(W(6.96),paper(),1.0,-0.2)                            # etiqueta "Coca"
-for i in range(3): add(W(9.44)+i*0.15,click(.7),1.0,-0.3+0.3*i) # tildes 3 de 4
-add(W(13.48),chalk(0.6),1.0,0.1); add(W(14.6)-0.2,chalk(0.7),1.0,-0.1)  # tachar y escribir en la pizarra
-add(W(16.04)-0.2,paper(),1.0,-0.3); add(W(16.36)-0.2,paper(),1.0,0.3)  # notas
-add(W(17.44)-0.3,thud(.7),1.0); add(W(18.0)-0.1,land(),1.0,0.3)        # sello y salsa
+def whoosh(d=0.6,g=1.0):   # aire de la cortina de marca
+    t=t_(d); n=bp(rng.standard_normal(len(t)),300,2600); e=np.sin(np.pi*np.minimum(1,t/d))**2; return n*e*0.16*g
+T4=W(12.44)-0.1
+add(0.3,paper(.8),1.0,0.3)                               # aparece el precio
+add(W(1.16)+0.05,thud(.55),1.0,0.3)                      # sticker -20%
+add(W(1.84),click(.6),1.0,0.2)                           # barra de ventas
+add(W(3.36)+0.05,glass(),1.0,-0.3); add(W(3.36)+0.23,glass(.9),1.0,0.3)   # los dos vasos
+add(W(7.28)-0.1,paper(),1.0,-0.2)                        # etiqueta "Coca"
+add(T4-0.32,whoosh(),1.0)                                # cortina: los pasos
+add(W(14.2)-0.1,chalk(0.4),1.0,0.1); add(W(14.6)-0.1,chalk(0.7),1.0,-0.1)  # tachar y escribir en la pizarra
+add(W(15.6)-0.05,paper(.7),1.0,-0.3)                     # despiece de la hamburguesa
+add(W(17.44)+0.05,knock(.8),1.0,0.2)                     # banderita de la casa
+add(W(19.68)-0.1,paper(.8),1.0,0.3); add(W(20.8)-0.1,click(.7),1.0,0.3)   # precio entero y tilde
+add(T_END-0.32,whoosh(),1.0)                             # cortina al cierre
 add(T_END,thud(1.0),1.0)                                 # cierre de marca
 duck=np.ones(N)
 for t0,g in kicks:
