@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Panel de sorteos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<style>
+.sel{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.sel select{width:auto;flex:1 1 240px;max-width:420px}
+.top .sel select{border-color:transparent}
+.split{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
+.link{display:flex;gap:8px;flex-wrap:wrap}.link input{flex:1 1 220px;width:auto}
+td .act{display:flex;gap:6px;flex-wrap:wrap}td .act button,td .act a{min-height:36px;padding:4px 10px;font-size:14px}
+.login{max-width:380px;margin:8vh auto}
+</style>
+</head>
+<body>
+<section id="vLogin" class="band" hidden><div class="box login">
+  <h1 style="font-size:32px;margin-bottom:14px">Panel de sorteos</h1>
+  <form id="fLogin" class="form">
+    <label class="full">Email<input type="email" id="lEmail" autocomplete="username" required></label>
+    <label class="full">Contraseña<input type="password" id="lPass" autocomplete="current-password" required></label>
+    <div class="full err" id="lErr"></div>
+    <div class="full"><button class="pri" type="submit" style="width:100%">Entrar</button></div>
+  </form>
+</div></section>
+
+<div id="vApp" hidden>
+<header class="top band"><div class="wrap">
+  <div style="flex:1 1 320px">
+    <div class="sel"><select id="pick" aria-label="Elegir sorteo"></select><button type="button" id="nuevo">Nuevo sorteo</button><button type="button" id="salir">Salir</button></div>
+    <h1 id="title" style="margin-top:14px">Sorteo</h1>
+    <p class="meta" id="meta"></p>
+  </div>
+  <div class="count">
+    <div><strong id="cTaken">–</strong><span>reservados</span></div>
+    <div><strong id="cPaid">–</strong><span>pagados</span></div>
+    <div><strong id="cMoney">–</strong><span>cobrado</span></div>
+    <div><strong id="cOwed">–</strong><span>por cobrar</span></div>
+  </div>
+  <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
+</div></header>
+
+<main>
+<section class="band"><div class="wrap">
+  <div id="status" class="warn" hidden></div>
+  <div id="winBox"></div>
+  <div class="link" style="margin-bottom:16px"><input type="text" id="share" readonly aria-label="Link para compartir"><button type="button" id="copyLink" class="pri">Copiar link para la gente</button><a class="btn" id="openLink" target="_blank" rel="noopener">Ver página</a></div>
+  <div class="grid" id="grid" aria-label="Números"></div>
+  <div class="legend"><span><i></i>Libre</span><span><i class="lt"></i>Reservado, sin pagar</span><span><i class="lm"></i>Pagado</span></div>
+</div></section>
+
+<section class="band lower"><div class="wrap split">
+  <div>
+    <h2>Reservas</h2>
+    <div class="tools">
+      <input type="search" id="q" placeholder="Buscar nombre, número o teléfono" aria-label="Buscar">
+      <select id="fEstado" aria-label="Filtrar"><option value="">Todas</option><option value="no">Sin pagar</option><option value="si">Pagadas</option></select>
+    </div>
+    <div id="list"></div>
+    <div class="row"><button type="button" id="csv">Descargar Excel (CSV)</button><button type="button" id="copyList">Copiar lista</button></div>
+  </div>
+  <div>
+    <h2>Configuración</h2>
+    <form class="form box" id="cfg">
+      <label class="full">Nombre del sorteo<input type="text" id="fTitulo" maxlength="80" required></label>
+      <label class="full">Premio<input type="text" id="fPremio" maxlength="120"></label>
+      <label>Precio por número<input type="number" id="fPrecio" min="0" step="0.01"></label>
+      <label>Fecha del sorteo<input type="date" id="fFecha"></label>
+      <label>Desde<input type="number" id="fDesde" min="0" max="999" required></label>
+      <label>Hasta<input type="number" id="fHasta" min="0" max="999" required></label>
+      <label class="full">Cómo pagar (alias, CBU, etc.)<textarea id="fPago" maxlength="400" placeholder="Alias: mi.alias.mp&#10;Titular: Nombre Apellido"></textarea></label>
+      <label class="full">Tu WhatsApp para recibir comprobantes<input type="tel" id="fWa" maxlength="30" placeholder="Con código de país, ej: 5493764123456"></label>
+      <label class="full">Link corto (solo minúsculas, números y guiones)<input type="text" id="fSlug" maxlength="40" required pattern="[a-z0-9\-]{2,40}"></label>
+      <label class="chk full"><input type="checkbox" id="fAbierto"> Reservas abiertas</label>
+      <div class="full err" id="cfgErr"></div>
+      <div class="full row" style="margin:0"><button class="pri" type="submit">Guardar</button><button type="button" id="draw" class="red">Sortear entre pagados</button></div>
+    </form>
+  </div>
+</div></section>
+</main>
+</div>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="dNum"><div class="dlg">
+  <p class="big" id="dNum">00</p>
+  <div id="dBody"></div>
+  <div class="err" id="dErr"></div>
+  <div class="row" id="dBtns"></div>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="comun.js"></script>
+<script>
+{
+const {$, esc, range, fmtDate, fmtTs, money, waLink, toast} = S;
+let sb = null, lista = [], s = null, res = {}, dlgN = null, busy = false;
+const pad = n => S.pad(n, s ? s.hasta : 50);
+const NUEVO = {titulo: 'Nuevo sorteo', premio: '', precio: 0, desde: 0, hasta: 50, fecha: null, info_pago: '', whatsapp: '', abierto: true, ganador: null};
+function status(m) { const e = $('status'); e.hidden = !m; e.textContent = m || ''; }
+const shareUrl = () => new URL('index.html?s=' + encodeURIComponent(s.slug), location.href).href;
+
+function render() {
+  if (!s) return;
+  $('title').textContent = s.titulo;
+  const bits = [];
+  if (s.premio) bits.push('Premio: <b>' + esc(s.premio) + '</b>');
+  if (s.fecha) bits.push(esc(fmtDate(s.fecha)));
+  bits.push(s.abierto ? 'Reservas abiertas' : 'Reservas cerradas');
+  $('meta').innerHTML = bits.join(' · ');
+  const all = range(s), taken = all.filter(n => res[n]), paid = taken.filter(n => res[n].pagado);
+  const precio = Number(s.precio) || 0;
+  $('cTaken').textContent = taken.length + '/' + all.length; $('cPaid').textContent = paid.length;
+  $('cMoney').textContent = money(paid.length * precio); $('cOwed').textContent = money((taken.length - paid.length) * precio);
+  $('barFill').style.width = (all.length ? taken.length / all.length * 100 : 0) + '%';
+  $('share').value = shareUrl(); $('openLink').href = shareUrl();
+  $('grid').innerHTML = all.map(n => {
+    const r = res[n];
+    const cls = 't ' + (r ? (r.pagado ? 'paid' : 'taken') : 'free') + (s.ganador === n ? ' win' : '');
+    return '<button type="button" class="' + cls + '" data-n="' + n + '" aria-label="' + esc('Número ' + pad(n) + (r ? ', ' + r.nombre + (r.pagado ? ', pagado' : ', sin pagar') : ', libre')) + '"><span class="n">' + pad(n) + '</span><span class="w">' + (r ? esc(r.nombre) : 'libre') + '</span></button>';
+  }).join('');
+  const q = $('q').value.trim().toLowerCase(), fe = $('fEstado').value;
+  const rows = Object.values(res).filter(r => (!fe || (fe === 'si') === r.pagado) && (!q || pad(r.numero).includes(q) || r.nombre.toLowerCase().includes(q) || r.telefono.includes(q))).sort((a, b) => a.numero - b.numero);
+  $('list').innerHTML = rows.length ? '<table class="stack"><thead><tr><th>Número</th><th>Nombre</th><th>WhatsApp</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>' + rows.map(r =>
+    '<tr><td class="num">' + pad(r.numero) + '</td><td>' + esc(r.nombre) + (r.nota ? '<br><span class="note">' + esc(r.nota) + '</span>' : '') + '<br><span class="note">' + esc(fmtTs(r.created_at)) + '</span></td><td>' + esc(r.telefono) + '</td><td><span class="pill ' + (r.pagado ? 'ok">Pagado' : 'no">Sin pagar') + '</span></td>' +
+    '<td><div class="act"><button type="button" data-pay="' + r.numero + '">' + (r.pagado ? 'Desmarcar' : 'Marcar pagado') + '</button>' + (r.telefono ? '<a class="btn wa" target="_blank" rel="noopener" href="' + esc(waLink(r.telefono, 'Hola ' + r.nombre + '! Te escribo por el número ' + pad(r.numero) + ' del sorteo "' + s.titulo + '".')) + '">WhatsApp</a>' : '') + '<button type="button" data-edit="' + r.numero + '">Editar</button></div></td></tr>').join('') + '</tbody></table>'
+    : '<div class="empty">' + (Object.keys(res).length ? 'Ninguna reserva coincide con el filtro.' : 'Todavía no hay reservas. Compartí el link de arriba.') + '</div>';
+  const g = s.ganador;
+  $('winBox').innerHTML = g != null ? '<div class="winner">Número ganador<strong>' + esc(pad(g)) + (res[g] ? ' · ' + esc(res[g].nombre) : '') + '</strong>' + (res[g]?.telefono ? esc(res[g].telefono) : '') + '</div>' : '';
+  const out = Object.keys(res).map(Number).filter(n => n < s.desde || n > s.hasta);
+  status(out.length ? 'Ojo: hay ' + out.length + ' reserva(s) fuera del rango actual (' + out.map(pad).join(', ') + '). Ampliá el rango o borralas.' : '');
+}
+function fillForm() {
+  if (!s) return;
+  $('fTitulo').value = s.titulo; $('fPremio').value = s.premio; $('fPrecio').value = s.precio; $('fFecha').value = s.fecha || '';
+  $('fDesde').value = s.desde; $('fHasta').value = s.hasta; $('fPago').value = s.info_pago; $('fWa').value = s.whatsapp; $('fSlug').value = s.slug; $('fAbierto').checked = s.abierto;
+  $('cfgErr').textContent = '';
+}
+function renderPick() { $('pick').innerHTML = lista.map(x => '<option value="' + esc(x.id) + '"' + (s && x.id === s.id ? ' selected' : '') + '>' + esc(x.titulo) + (x.abierto ? '' : ' (cerrado)') + '</option>').join(''); }
+
+async function loadAll(keepId) {
+  const r = await sb.from('sorteos').select('*').order('created_at', {ascending: false});
+  if (r.error) { status('No se pudieron cargar los sorteos: ' + r.error.message); return; }
+  lista = r.data;
+  const id = keepId || s?.id || localStorage.getItem('panel-sorteo');
+  s = lista.find(x => x.id === id) || lista[0] || null;
+  renderPick();
+  if (!s) { $('title').textContent = 'Todavía no hay sorteos'; $('meta').textContent = 'Tocá "Nuevo sorteo" para crear el primero.'; $('grid').innerHTML = ''; $('list').innerHTML = ''; return; }
+  try { localStorage.setItem('panel-sorteo', s.id); } catch (e) {}
+  fillForm(); await loadRes();
+}
+async function loadRes() {
+  if (!s) return;
+  const r = await sb.from('reservas').select('*').eq('sorteo_id', s.id);
+  if (r.error) { status('No se pudieron cargar las reservas: ' + r.error.message); return; }
+  res = {}; for (const x of r.data) res[x.numero] = x;
+  render();
+}
+
+$('pick').addEventListener('change', () => { s = lista.find(x => x.id === $('pick').value); try { localStorage.setItem('panel-sorteo', s.id); } catch (e) {} fillForm(); loadRes(); });
+$('nuevo').addEventListener('click', async () => {
+  const slug = 'sorteo-' + Math.random().toString(36).slice(2, 7);
+  const r = await sb.from('sorteos').insert({...NUEVO, slug}).select().single();
+  if (r.error) return toast('No se pudo crear: ' + r.error.message);
+  await loadAll(r.data.id); toast('Sorteo creado. Completá la configuración.'); $('fTitulo').focus(); $('fTitulo').select();
+});
+$('salir').addEventListener('click', async () => { await sb.auth.signOut(); location.reload(); });
+$('q').addEventListener('input', render); $('fEstado').addEventListener('change', render);
+$('copyLink').addEventListener('click', async () => { try { await navigator.clipboard.writeText(shareUrl()); toast('Link copiado.'); } catch (e) { $('share').select(); toast('Copialo a mano.'); } });
+
+$('cfg').addEventListener('submit', async e => {
+  e.preventDefault(); if (!s) return;
+  const d = Number($('fDesde').value), h = Number($('fHasta').value);
+  if (!Number.isInteger(d) || !Number.isInteger(h) || d < 0 || h > 999 || d > h) { $('cfgErr').textContent = 'El rango va de 0 a 999 y "desde" no puede ser mayor que "hasta".'; return; }
+  const upd = {titulo: $('fTitulo').value.trim() || 'Sorteo', premio: $('fPremio').value.trim(), precio: Number($('fPrecio').value) || 0, fecha: $('fFecha').value || null, desde: d, hasta: h,
+    info_pago: $('fPago').value.trim(), whatsapp: $('fWa').value.trim(), slug: $('fSlug').value.trim().toLowerCase(), abierto: $('fAbierto').checked};
+  const r = await sb.from('sorteos').update(upd).eq('id', s.id).select().single();
+  if (r.error) { $('cfgErr').textContent = r.error.code === '23505' ? 'Ese link corto ya lo usa otro sorteo.' : 'No se pudo guardar: ' + r.error.message; return; }
+  $('cfgErr').textContent = ''; await loadAll(s.id); toast('Guardado.');
+});
+$('draw').addEventListener('click', async () => {
+  const pag = range(s).filter(n => res[n]?.pagado);
+  if (!pag.length) return toast('No hay números pagados para sortear.');
+  const g = pag[Math.floor(Math.random() * pag.length)];
+  const r = await sb.from('sorteos').update({ganador: g, abierto: false}).eq('id', s.id);
+  if (r.error) return toast('No se pudo guardar el ganador.');
+  await loadAll(s.id); toast('Ganador: ' + pad(g) + ' · ' + res[g].nombre);
+});
+
+async function setPaid(n, v) {
+  const r = await sb.from('reservas').update({pagado: v}).eq('id', res[n].id);
+  if (r.error) return toast('No se pudo actualizar.');
+  res[n] = {...res[n], pagado: v}; render(); toast(pad(n) + (v ? ' marcado como pagado.' : ' marcado como sin pagar.'));
+}
+$('list').addEventListener('click', e => {
+  const p = e.target.closest('[data-pay]'); if (p) { const n = Number(p.dataset.pay); setPaid(n, !res[n].pagado); return; }
+  const ed = e.target.closest('[data-edit]'); if (ed) openDlg(Number(ed.dataset.edit));
+});
+$('grid').addEventListener('click', e => { const b = e.target.closest('.t'); if (b) openDlg(Number(b.dataset.n)); });
+
+function openDlg(n) {
+  dlgN = n; const r = res[n]; $('dNum').textContent = pad(n); $('dErr').textContent = '';
+  $('dBody').innerHTML = (r ? '<p class="note">Reservado ' + esc(fmtTs(r.created_at)) + '</p>' : '<p>Número libre. Podés anotar a alguien a mano.</p>') +
+    '<label class="fl">Nombre<input type="text" id="dName" maxlength="60"></label><label class="fl">WhatsApp<input type="tel" id="dTel" maxlength="30"></label>' +
+    '<label class="fl">Nota (solo la ves vos)<input type="text" id="dNota" maxlength="200"></label><label class="chk"><input type="checkbox" id="dPag"> Pagado</label>';
+  $('dName').value = r?.nombre || ''; $('dTel').value = r?.telefono || ''; $('dNota').value = r?.nota || ''; $('dPag').checked = !!r?.pagado;
+  $('dBtns').innerHTML = (r ? '<button type="button" data-a="del">Liberar número</button>' : '') + '<button type="button" data-a="x">Cancelar</button><button type="button" class="pri" data-a="ok">Guardar</button>';
+  $('ov').classList.add('on'); $('dName').focus();
+}
+function closeDlg() { $('ov').classList.remove('on'); dlgN = null; }
+$('dBtns').addEventListener('click', async e => {
+  const b = e.target.closest('button'); const a = b?.dataset.a; if (!a || busy) return;
+  if (a === 'x') return closeDlg();
+  const n = dlgN, r = res[n]; busy = true; b.disabled = true;
+  try {
+    if (a === 'del') {
+      if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = '¿Seguro? Tocá de nuevo'; return; }
+      const x = await sb.from('reservas').delete().eq('id', r.id);
+      if (x.error) { $('dErr').textContent = 'No se pudo liberar.'; return; }
+      delete res[n]; render(); closeDlg(); toast('El ' + pad(n) + ' quedó libre.'); return;
+    }
+    const nombre = $('dName').value.trim().replace(/\s+/g, ' ');
+    if (!nombre) { $('dErr').textContent = 'Escribí un nombre.'; return; }
+    const data = {nombre, telefono: $('dTel').value.trim(), nota: $('dNota').value.trim(), pagado: $('dPag').checked};
+    const x = r ? await sb.from('reservas').update(data).eq('id', r.id) : await sb.from('reservas').insert({...data, sorteo_id: s.id, numero: n});
+    if (x.error) { $('dErr').textContent = x.error.code === '23505' ? 'Alguien lo reservó recién.' : 'No se pudo guardar: ' + x.error.message; await loadRes(); return; }
+    closeDlg(); await loadRes(); toast('Guardado.');
+  } finally { busy = false; b.disabled = false; }
+});
+$('ov').addEventListener('click', e => { if (e.target === $('ov')) closeDlg(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('ov').classList.contains('on')) closeDlg(); });
+
+function filas() { return range(s).map(n => res[n] ? [pad(n), res[n].nombre, res[n].telefono, res[n].pagado ? 'Pagado' : 'Sin pagar', res[n].nota] : [pad(n), '', '', 'Libre', '']); }
+$('csv').addEventListener('click', () => {
+  const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  const txt = '﻿' + [['Número', 'Nombre', 'WhatsApp', 'Estado', 'Nota'], ...filas()].map(r => r.map(q).join(';')).join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], {type: 'text/csv;charset=utf-8'})); a.download = (s.slug || 'sorteo') + '.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+});
+$('copyList').addEventListener('click', async () => {
+  const t = s.titulo + '\n' + filas().map(r => r[0] + ' – ' + (r[1] ? r[1] + (r[3] === 'Pagado' ? ' ✔' : '') : 'libre')).join('\n');
+  try { await navigator.clipboard.writeText(t); toast('Lista copiada.'); } catch (e) { toast('No se pudo copiar.'); }
+});
+
+async function start() {
+  const {data} = await sb.auth.getSession();
+  if (!data.session) { $('vLogin').hidden = false; $('vApp').hidden = true; return; }
+  const ad = await sb.rpc('es_admin');
+  if (ad.error || !ad.data) { $('vLogin').hidden = false; $('vApp').hidden = true; $('lErr').textContent = 'Esta cuenta no tiene permiso de organizador.'; await sb.auth.signOut(); return; }
+  $('vLogin').hidden = true; $('vApp').hidden = false;
+  await loadAll();
+  setInterval(() => { if (!document.hidden && !$('ov').classList.contains('on')) loadRes(); }, 20000);
+}
+$('fLogin').addEventListener('submit', async e => {
+  e.preventDefault(); $('lErr').textContent = '';
+  const r = await sb.auth.signInWithPassword({email: $('lEmail').value.trim(), password: $('lPass').value});
+  if (r.error) { $('lErr').textContent = 'Email o contraseña incorrectos.'; return; }
+  start();
+});
+
+sb = S.client();
+if (!sb) { $('vLogin').hidden = false; $('lErr').textContent = 'Falta completar config.js con los datos de Supabase.'; }
+else start();
+}
+</script>
+</body>
+</html>
