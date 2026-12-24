@@ -3,7 +3,7 @@
 body{margin:0;background:#FF751F}canvas{display:block}</style><canvas id=c width=1080 height=1920></canvas><script>
 // Cierre navideño Agendate Eventos. render(t) dibuja el segundo t; todo es determinista.
 const DUR=7.5, NARANJA='#FF751F', W=1080,H=1920, C=document.getElementById('c'),g=C.getContext('2d');
-const T={sube:.25,arriba:2.55,logo:2.95,texto:3.85};
+const T={sube:.25,arriba:2.55,logo:3.12,texto:3.93};
 let sd=7;const R=()=>(sd=(sd*16807)%2147483647)/2147483647;
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),pr=(t,a,d)=>cl((t-a)/d),TAU=Math.PI*2;
 const out=x=>1-(1-x)**3,io=x=>x<.5?4*x**3:1-(-2*x+2)**3/2,back=x=>x<=0?0:1+2.4*(x-1)**3+1.4*(x-1)**2;
@@ -95,7 +95,7 @@ function arbol(t,cx,base,esc){
  for(const c of chispas){const e=t-T.arriba;if(e<0||e>c.l)continue;const k=e/c.l,d=c.v*(1-Math.exp(-3*e))/2.2;luz(top.x+Math.cos(c.a)*d*esc,top.y-34*esc+(Math.sin(c.a)*d+90*e*e)*esc,c.z*4.5*(1-k*.6),(1-k)*1.2)}
 }
 function render(t){g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.fillStyle=NARANJA;g.fillRect(0,0,W,H);
- const m=io(pr(t,T.arriba+.15,.85)),esc=1.12-.3*m,base=1420-410*m,cy=base-430*esc;
+ const m=io(pr(t,T.arriba+.08,.72)),esc=1.12-.3*m,base=1420-410*m,cy=base-430*esc;
  const crece=out(pr(t,T.sube,2.3)),fl=Math.exp(-Math.max(0,t-T.arriba)*3.2)*(t>=T.arriba);
  luz(540,cy,(560+260*crece)*(1+.02*Math.sin(t*2)),.62*crece+.35*fl,HALO);
  for(const a of aire){const y=(a.y+a.v*t)%H,o=a.o*(.55+.45*Math.sin(t*1.7+a.f))*pr(t,.3,1.2);luz(a.x+14*Math.sin(t*.7+a.f),y,a.z*4,o)}
