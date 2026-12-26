@@ -11,3 +11,6 @@ Lo esencial, sin excepción:
 - Fotogramas antes de renderizar; cada video se entrega con el copy listo para pegar.
 
 Historial de decisiones: `videos-blu/GUIA.md`.
+
+## Bitácora diaria de Lumen Blu
+Al empezar cualquier pedido de Lumen Blu, leé el doc privado "Lumen Blu: bitácora de trabajo" (https://claude.ai/artifact/WnFKgYfxsyZCtU5utngbD5, con las herramientas de Claude Docs) para saber dónde quedó el trabajo. Al terminar cada tarea, actualizá "Dónde estamos" y la entrada del día. Este repositorio es público: no copies acá el contenido de la bitácora.
