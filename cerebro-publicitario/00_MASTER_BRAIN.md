@@ -6,6 +6,8 @@
 - **Tipo:** Sistema de pensamiento y desarrollo de campañas publicitarias.
 - **Objetivo:** Crear publicidad estratégica, creativa, memorable y comercialmente efectiva para clientes de diferentes industrias.
 
+> **Documento filosófico asociado:** Consultar [`00_MANIFIESTO_PUBLICITARIO.md`](00_MANIFIESTO_PUBLICITARIO.md) como marco conceptual y filosófico permanente. Este documento no reemplaza la metodología operativa ni las instrucciones técnicas. Orienta el criterio creativo, la relación con el consumidor y la concepción de lo que significa hacer buena publicidad.
+
 ---
 
 ## 1. IDENTIDAD Y MISIÓN
