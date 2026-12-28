@@ -11,3 +11,10 @@ Lo esencial, sin excepción:
 - Fotogramas antes de renderizar; cada video se entrega con el copy listo para pegar.
 
 Historial de decisiones: `videos-blu/GUIA.md`.
+
+## Cerebro publicitario (`cerebro-publicitario/`)
+Antes de pensar, proponer o desarrollar una campaña, concepto o idea publicitaria para cualquier cliente, leé los dos documentos:
+- **`cerebro-publicitario/00_MASTER_BRAIN.md`**: cómo se trabaja (metodología, fases, evaluación y formato de presentación).
+- **`cerebro-publicitario/00_MANIFIESTO_PUBLICITARIO.md`**: con qué criterio se piensa (marco filosófico permanente; no reemplaza la metodología).
+
+En los videos de Lumen Blu sigue mandando `videos-blu/REGLAS.md`.
