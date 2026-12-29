@@ -1,0 +1,1 @@
+const{chromium}=require('playwright');(async()=>{const b=await chromium.launch();for(const[h,H,n]of[['',1350,'feed'],['#s',1920,'historia']]){const p=await b.newPage({viewport:{width:1080,height:H}});await p.goto('file://'+__dirname+'/flyer.html'+h);await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(500);await p.screenshot({path:n+'.png'});}await b.close()})()

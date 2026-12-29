@@ -1,0 +1,29 @@
+<!doctype html><meta charset=utf-8><style>
+@import url(node_modules/@fontsource/montserrat/900.css);@import url(node_modules/@fontsource/montserrat/400.css);@import url(node_modules/@fontsource/poppins/400.css);
+*{margin:0;box-sizing:border-box}body{width:1080px;height:var(--h);position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#3d1206 0,#1a0703 45%,#050201 80%);font-family:Montserrat;color:#fff;text-align:center}
+canvas{position:absolute;inset:0}.y{position:absolute;left:0;right:0;bottom:0;height:var(--g);background:linear-gradient(to top,#FDC80B 0,#FDC80Bcc 22%,#FDC80B00)}
+.n{position:absolute;top:var(--n);left:0;right:0;height:340px;display:flex;justify-content:center;align-items:center;gap:10px}
+.d{position:relative;font-weight:900;font-size:350px;line-height:340px;letter-spacing:-8px}
+.d i{font-style:normal;position:absolute;inset:0}.d b{font-weight:900;position:relative;background:linear-gradient(#fff3b0 18%,#FFD02e 42%,#FEBA00 60%,#e08a00 84%);-webkit-background-clip:text;color:transparent}
+.n img{width:318px;filter:drop-shadow(0 14px 18px #000b);position:relative;z-index:2}
+.t{position:absolute;left:0;right:0;top:var(--t);text-shadow:0 3px 12px #000c}
+h1{font-weight:900;font-size:80px;color:#FEBA00;line-height:1.1}p{font-weight:400;font-size:46px;margin-top:20px}p+p{font-size:40px;margin-top:10px}
+.l{position:absolute;left:0;right:0;bottom:var(--l);font-family:Poppins;font-size:32px}.l span{display:table;margin:0 auto 18px;background:#e81a10e0;border-radius:6px;padding:0 21px;line-height:49px}
+</style><body><canvas id=c></canvas><div class=y></div>
+<div class=n><div class=d data-t=2></div><img src=logo.png><div class=d data-t=27></div></div>
+<div class=t><h1>¡FELIZ AÑO NUEVO!</h1><p>Gracias por elegirnos todo el año.</p><p>Que nunca falten motivos para juntarnos.</p></div>
+<div class=l><span>Av. Bartolomé Mitre 1299 casi Máximo Paz</span><span>Whatsapp +54 9 3764 281994</span></div>
+<script>
+const st=location.hash=='#s',H=st?1920:1350,r=document.body.style;
+for(const[k,v]of Object.entries(st?{h:1920,g:430,n:660,t:1070,l:240}:{h:1350,g:330,n:370,t:745,l:96}))r.setProperty('--'+k,v+'px');
+document.querySelectorAll('.d').forEach(e=>{let s='';for(let i=16;i>0;i--)s+=`<i style="top:${i}px;color:${i>13?'#5a0d06':'#b3170d'}${i==16?';text-shadow:0 12px 22px #000c':''}">${e.dataset.t}</i>`;e.innerHTML=s+`<b>${e.dataset.t}</b>`});
+c.width=1080;c.height=H;const x=c.getContext('2d');let s=7;const R=()=>(s=(s*16807)%2147483647)/2147483647;
+x.globalCompositeOperation='lighter';x.lineCap='butt';
+function fw(cx,cy,rad,col,n){let g=x.createRadialGradient(cx,cy,0,cx,cy,rad*1.2);g.addColorStop(0,col+'55');g.addColorStop(1,col+'00');x.fillStyle=g;x.fillRect(0,0,1080,H);
+ for(let k=0;k<3;k++)for(let i=0;i<n;i++){const a=i/n*6.283+R()*.12+k*.2,l=rad*[1,.7,.42][k]*(.88+R()*.2);let px=cx+Math.cos(a)*l*.16,py=cy+Math.sin(a)*l*.16;
+ for(let j=1;j<=22;j++){const t=.16+.84*j/22,nx=cx+Math.cos(a)*l*t,ny=cy+Math.sin(a)*l*t+rad*.2*t*t;x.strokeStyle=col;x.globalAlpha=.08+.85*t*t;x.lineWidth=1+2.6*t;x.beginPath();x.moveTo(px,py);x.lineTo(nx,ny);x.stroke();px=nx;py=ny}
+ x.globalAlpha=1;x.fillStyle='#fff6d0';x.shadowColor=col;x.shadowBlur=14;x.beginPath();x.arc(px,py,2.6+R()*2,0,7);x.fill();x.shadowBlur=0}}
+const o=st?150:0;
+fw(540,185+o*1.6,215,'#ffa51a',34);fw(170,250+o,165,'#ff3b25',28);fw(925,235+o,175,'#ff3b25',28);if(st){fw(300,170,120,'#ffe9a8',24);fw(800,130,110,'#ffa51a',22)}
+for(let i=0;i<(st?230:170);i++){const t=R(),y=H-60-t*t*H*.75,z=1+R()*3.2*(1-t*.5),T=st?1070:745;const X=R()*1080;if(y>T-20&&y<T+240&&X>60&&X<1020)continue;x.globalAlpha=.25+.7*R()*(1-t*.6);x.fillStyle=R()<.5?'#ff8a1e':'#ffcf4a';x.shadowColor='#ff6a00';x.shadowBlur=12;x.beginPath();x.ellipse(X,y,z,z*(1+R()*1.6),R()-.5,0,7);x.fill()}
+</script>
